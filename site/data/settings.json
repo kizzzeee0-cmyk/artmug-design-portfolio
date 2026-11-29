@@ -302,9 +302,9 @@
       "enabled": true,
       "portfolioOnly": true,
       "displayWidth": 1920,
-      "displayHeight": 1080,
+      "displayHeight": 850,
       "uploadWidth": 1920,
-      "uploadHeight": 1080,
+      "uploadHeight": 850,
       "strictSize": true,
       "formats": [
         "png",
