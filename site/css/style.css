@@ -8997,3 +8997,17 @@ body.artmug-part-portfolio .work-schedule-unified,body.artmug-part-portfolio .no
  #workScheduleUnified:has(>.schedule-card:not([hidden])):has(>.availability-calendar-card:not([hidden])){grid-template-columns:minmax(210px,25%) minmax(0,1fr);grid-template-areas:"heading heading" "start calendar";column-gap:26px;row-gap:22px}
 }
 @media(max-width:680px){#workScheduleUnified{gap:13px}}
+
+/* Keep month navigation clear of the floating right quick-navigation iframe.
+   Both arrows remain together with the month label, within the calendar. */
+#workScheduleUnified .availability-calendar-nav{
+  grid-template-columns:34px max-content 34px!important;
+  justify-content:center;
+  align-items:center;
+}
+#workScheduleUnified .availability-calendar-nav strong{min-width:76px;pointer-events:none}
+#workScheduleUnified .availability-calendar-nav button{position:relative;z-index:1;pointer-events:auto;touch-action:manipulation}
+@media(max-width:680px){
+  #workScheduleUnified .availability-calendar-nav{grid-template-columns:30px max-content 30px!important}
+  #workScheduleUnified .availability-calendar-nav strong{min-width:64px}
+}
