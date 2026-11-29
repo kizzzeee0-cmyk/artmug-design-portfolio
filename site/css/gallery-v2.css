@@ -13,10 +13,10 @@
 }
 .portfolio-all-section-v2{
   padding:clamp(20px,3vw,32px);
-  border:1px solid rgba(143,201,232,.17);
+  border:1px solid rgba(184,213,139,.17);
   border-radius:28px;
   background:#fff;
-  box-shadow:0 10px 28px rgba(70,126,158,.055);
+  box-shadow:0 10px 28px rgba(101,127,67,.055);
 }
 .showcase-section-v2>h2,
 .portfolio-all-section-v2>.v2-section-heading h2{
@@ -114,13 +114,13 @@
 .v2-inline-status.is-sold{
   padding:0 9px;
   background:#eff2f5;
-  color:#556575;
+  color:#3d4834;
   box-shadow:none;
   font-size:10px;
   letter-spacing:.025em;
 }
 .v2-mobile-status{display:none}
-.v2-editable-note{display:block;margin-top:2px;color:#7b909c;font-size:9.5px}
+.v2-editable-note{display:block;margin-top:2px;color:#68725e;font-size:9.5px}
 .v2-show-all{
   display:block;
   margin:14px auto 0;
@@ -156,7 +156,7 @@
   border:1px solid var(--line);
   border-radius:999px;
   background:#fff;
-  color:#71818c;
+  color:#68725E;
   font-size:10.5px;
   font-weight:700;
 }
@@ -168,7 +168,7 @@
 .v2-type-guide summary{
   width:max-content;
   cursor:pointer;
-  color:#6c8492;
+  color:#68725e;
   font-size:11px;
   font-weight:700;
 }
@@ -184,13 +184,13 @@
   gap:9px;
   align-items:center;
   padding:9px 10px;
-  border:1px solid rgba(143,201,232,.2);
+  border:1px solid rgba(184,213,139,.2);
   border-radius:12px;
   background:#fbfeff;
 }
 .v2-type-guide-item img{width:64px;height:48px;object-fit:contain;border-radius:8px}
 .v2-type-guide-item strong{font-size:11px}
-.v2-type-guide-item p{margin:2px 0 0;color:#71818c;font-size:10px;line-height:1.45}
+.v2-type-guide-item p{margin:2px 0 0;color:#68725E;font-size:10px;line-height:1.45}
 .v2-type-guide-item span{display:block;margin-top:3px;color:var(--accent-deep);font-size:10px;font-weight:700}
 
 .v2-cat-grid{
@@ -237,8 +237,8 @@
   padding:0 6px;
   border-radius:999px;
   background:rgba(255,255,255,.94);
-  color:#5d7685;
-  border:1px solid rgba(143,201,232,.28);
+  color:#68725e;
+  border:1px solid rgba(184,213,139,.28);
   font-size:8px;
   font-weight:800;
 }
@@ -305,7 +305,7 @@
   border:1px solid var(--line);
   border-radius:9px;
   background:#fff;
-  color:#71818c;
+  color:#68725E;
   font-size:11px;
   font-weight:700;
 }
@@ -337,7 +337,7 @@
 .v2-product-grid button.is-selected{
   border-color:var(--accent-strong);
   background:var(--accent-soft);
-  box-shadow:0 0 0 2px rgba(143,201,232,.14);
+  box-shadow:0 0 0 2px rgba(184,213,139,.14);
 }
 .v2-product-grid button:disabled{opacity:.48;cursor:not-allowed}
 .v2-product-grid img{
@@ -347,7 +347,7 @@
   border-radius:8px;
 }
 .v2-product-grid span{font-size:10px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.v2-product-grid em{font-style:normal;font-size:9px;color:#64748b}
+.v2-product-grid em{font-style:normal;font-size:9px;color:#68725e}
 .v2-hidden-field{display:none!important}
 .v2-banner-type-fields{display:grid;gap:10px}
 
@@ -377,7 +377,7 @@
     border-radius:999px;
     background:var(--accent);
     color:#fff;
-    box-shadow:0 3px 10px rgba(90,145,177,.22);
+    box-shadow:0 3px 10px rgba(120,150,79,.22);
     font-size:8px;
     font-weight:800;
     line-height:1;
@@ -387,7 +387,7 @@
   .v2-mobile-status.is-reserved,
   .v2-mobile-status.is-sold{
     background:#eff2f5;
-    color:#556575;
+    color:#3d4834;
     box-shadow:none;
     letter-spacing:.025em;
   }
@@ -419,10 +419,10 @@ body.artmug-part-portfolio #inquirySection{
 /* 2026-10-10: clear showcase frame, readable status and compact category navigation */
 .showcase-section-v2{
   padding:clamp(20px,3vw,32px)!important;
-  border:1px solid rgba(143,201,232,.24)!important;
+  border:1px solid rgba(184,213,139,.24)!important;
   border-radius:28px!important;
   background:#fff!important;
-  box-shadow:0 10px 28px rgba(70,126,158,.055)!important;
+  box-shadow:0 10px 28px rgba(101,127,67,.055)!important;
 }
 .showcase-section-v2>h2{
   margin:0 0 20px!important;
@@ -432,7 +432,7 @@ body.artmug-part-portfolio #inquirySection{
 .v2-showcase-description{
   margin:0 0 15px;
   min-height:2.8em;
-  color:#526a79;
+  color:#3d4834;
   text-align:center;
   font-size:12px;
   line-height:1.55;
@@ -442,10 +442,10 @@ body.artmug-part-portfolio #inquirySection{
 .v2-showcase-empty{
   display:flex;align-items:center;justify-content:center;
   min-height:155px;
-  border:1px dashed #dcecf4;
+  border:1px dashed #DCE5D2;
   border-radius:14px;
   background:#f9fcfe;
-  color:#879ba8;
+  color:#7a8274;
   font-size:13px;
 }
 .v2-showcase-columns:not(.is-single){grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -456,8 +456,8 @@ body.artmug-part-portfolio #inquirySection{
   min-height:32px;
   padding:7px 16px;
   border-radius:999px;
-  background:#E5F3FC;
-  color:#387B9D;
+  background:#eaf2dd;
+  color:#657f43;
   font-size:16px;
   font-weight:800;
   line-height:1.3;
@@ -483,9 +483,9 @@ body.artmug-part-portfolio #inquirySection{
   box-shadow:none;
 }
 .v2-work-tags .v2-fixed-badge{
-  background:#EAF4FF;
-  border-color:#C9E5F7;
-  color:#377C9D;
+  background:#EAF2DD;
+  border-color:#dce5d2;
+  color:#657f43;
 }
 .v2-pagination{
   gap:9px;
@@ -508,13 +508,13 @@ body.artmug-part-portfolio #inquirySection{
   padding:0;
   border:0;
   border-radius:999px;
-  background:#D1E4F2;
+  background:#dce5d2;
   box-shadow:none;
   cursor:pointer;
 }
 .v2-pagination .v2-page-dot.is-active{
   width:18px;
-  background:#76B5DB;
+  background:#a6c477;
   border:0;
 }
 .v2-pagination .v2-page-arrow{
@@ -527,22 +527,22 @@ body.artmug-part-portfolio #inquirySection{
   height:29px;
   padding:0;
   border-radius:50%;
-  background:#F2F9FD;
-  border:1px solid #D4E7F3;
-  color:#619FC4;
+  background:#f7f9f3;
+  border:1px solid #dce5d2;
+  color:#78964f;
   font-size:22px;
   line-height:1;
 }
 .v2-pagination .v2-page-counter{
   flex:0 0 auto;
-  color:#71818C;
+  color:#68725E;
   font-size:11px;
   font-weight:600;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
 .v2-pagination button:focus-visible{
-  outline:2px solid #69add2;
+  outline:2px solid #78964F;
   outline-offset:3px;
 }
 @media(max-width:680px){
@@ -569,9 +569,9 @@ body.artmug-part-portfolio #inquirySection{
   padding:14px 10px;
   text-align:center;
   background:#f7fbfe;
-  border:1px dashed #dcecf4;
+  border:1px dashed #DCE5D2;
   border-radius:10px;
-  color:#71818c;
+  color:#68725E;
   font-size:12px;
 }
 
@@ -617,7 +617,7 @@ body.artmug-part-portfolio #inquirySection{
 .v2-product-select[data-product-kind="preset"] .v2-product-grid button.is-selected{
   border-color:var(--primary-action,var(--accent))!important;
   background:var(--accent-soft)!important;
-  box-shadow:0 0 0 2px rgba(143,201,232,.18)!important;
+  box-shadow:0 0 0 2px rgba(184,213,139,.18)!important;
 }
 .v2-product-select[data-product-kind="preset"] .v2-product-grid button:not(:disabled){
   min-height:112px;
@@ -627,8 +627,8 @@ body.artmug-part-portfolio #inquirySection{
 .v2-work-tags .v2-type-badge,
 .v2-work-tags .v2-fixed-badge{
   background:rgba(255,255,255,.94)!important;
-  color:#5d7685!important;
-  border:1px solid rgba(143,201,232,.28)!important;
+  color:#68725e!important;
+  border:1px solid rgba(184,213,139,.28)!important;
   border-radius:999px!important;
   box-shadow:none!important;
   line-height:1!important;
@@ -995,10 +995,10 @@ body.artmug-part-portfolio #inquirySection{
    ========================================================= */
 .showcase-section-v2{
   padding:clamp(20px,3vw,30px)!important;
-  border:1px solid rgba(143,201,232,.20)!important;
+  border:1px solid rgba(184,213,139,.20)!important;
   border-radius:26px!important;
   background:#fff!important;
-  box-shadow:0 10px 28px rgba(70,126,158,.045)!important;
+  box-shadow:0 10px 28px rgba(101,127,67,.045)!important;
 }
 .showcase-section-v2>h2{
   margin:0!important;
@@ -1009,7 +1009,7 @@ body.artmug-part-portfolio #inquirySection{
 .v2-showcase-main-description{
   margin:8px auto 20px;
   max-width:760px;
-  color:#71818c;
+  color:#68725E;
   font-size:12px;
   line-height:1.65;
   text-align:center;
@@ -1278,7 +1278,7 @@ body.artmug-part-portfolio #inquirySection{
   width:max-content!important;
   max-width:100%!important;
   margin:0!important;
-  color:#465e6d!important;
+  color:#4e6235!important;
   font-size:16.5px!important;
   font-weight:500!important;
   line-height:1.6!important;
@@ -1504,10 +1504,10 @@ body.artmug-part-portfolio #inquirySection{
 /* Fixed-template showcase: independent from the ordinary preset section. */
 .seasonal-fixed-section{
   padding:clamp(20px,3vw,30px);
-  border:1px solid rgba(143,201,232,.22);
+  border:1px solid rgba(184,213,139,.22);
   border-radius:26px;
   background:#fff;
-  box-shadow:0 10px 28px rgba(70,126,158,.05);
+  box-shadow:0 10px 28px rgba(101,127,67,.05);
   text-align:center;
 }
 .seasonal-fixed-section[hidden],body.artmug-part-inquiry .seasonal-fixed-section{
@@ -1515,7 +1515,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .seasonal-fixed-section>h2{
   margin:0 0 9px;
-  color:#344651;
+  color:#3D4834;
   font-size:23px;
   font-weight:800;
   line-height:1.3;
@@ -1527,7 +1527,7 @@ body.artmug-part-portfolio #inquirySection{
   font-size:var(--public-help-size)!important;
   font-weight:400!important;
   line-height:1.55!important;
-  color:#687685!important;
+  color:#68725E!important;
   text-align:center!important;
   white-space:pre-line;
   overflow-wrap:anywhere;
@@ -1539,7 +1539,7 @@ body.artmug-part-portfolio #inquirySection{
   display:none!important;
 }
 .seasonal-fixed-pagination button:focus-visible{
-  outline:2px solid #69add2;
+  outline:2px solid #78964F;
   outline-offset:2px;
 }
 .seasonal-fixed-grid{
@@ -1555,7 +1555,7 @@ body.artmug-part-portfolio #inquirySection{
   align-items:center;
   gap:5px;
   padding:9px;
-  border:1px solid #e3eef6;
+  border:1px solid #eaf2dd;
   border-radius:16px;
   background:#fff;
 }
@@ -1578,14 +1578,14 @@ body.artmug-part-portfolio #inquirySection{
 }
 .seasonal-fixed-name{
   max-width:100%;
-  color:#344651;
+  color:#3D4834;
   font-size:12.5px!important;
   font-weight:600!important;
   overflow-wrap:anywhere;
   line-height:1.45;
 }
 .seasonal-fixed-price{
-  color:#4f8fb3;
+  color:#657F43;
   font-size:13px;
   font-weight:800;
   font-variant-numeric:tabular-nums;
@@ -1599,7 +1599,7 @@ body.artmug-part-portfolio #inquirySection{
    font-size:12.5px!important;
    font-weight:400!important;
    line-height:1.5!important;
-   color:#687685!important;
+   color:#68725E!important;
    text-align:center!important;
    white-space:normal!important;
  }
@@ -1627,7 +1627,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-preset-filter-label{
   padding-top:7px;
-  color:#6f8795;
+  color:#68725e;
   font-size:11.5px;
   font-weight:700;
   text-align:right;
@@ -1651,10 +1651,10 @@ body.artmug-part-portfolio #inquirySection{
 .v2-preset-filter-button{
   min-height:30px;
   padding:4px 13px;
-  border:1px solid #d7e9f4;
+  border:1px solid #dce5d2;
   border-radius:999px;
   background:#fff;
-  color:#6797b2;
+  color:#78964f;
   font:inherit;
   font-size:11.5px;
   font-weight:650;
@@ -1663,13 +1663,13 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-preset-filter-button:hover,
 .v2-preset-filter-button:focus-visible{
-  border-color:#a9d7ed;
-  background:#f3f9fd;
+  border-color:#b8d58b;
+  background:#f7f9f3;
   outline:none;
 }
 .v2-preset-filter-button.is-active{
-  border-color:#8fc9e8;
-  background:#8fc9e8;
+  border-color:#B8D58B;
+  background:#B8D58B;
   color:#fff;
 }
 .v2-preset-category-layout.is-stacked{
@@ -1729,7 +1729,7 @@ body.artmug-part-portfolio #inquirySection{
   padding:3px 7px;
   border:1px solid transparent;
   border-radius:999px;
-  background:#8fc9e8;
+  background:#B8D58B;
   color:#fff;
   font-size:8.8px;
   font-weight:750;
@@ -1739,18 +1739,18 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-preset-badge.is-reserved{
   background:#eff2f5;
-  border-color:#e2e7eb;
-  color:#556575;
+  border-color:#dce5d2;
+  color:#3d4834;
 }
 .v2-preset-badge.is-reservable{
-  background:#eef8fd;
-  border-color:#cce8f6;
-  color:#528eaf;
+  background:#eaf2dd;
+  border-color:#dce5d2;
+  color:#78964f;
 }
 .v2-preset-badge.is-no-edit{
   background:#f4f2f7;
-  border-color:#e6e1ec;
-  color:#756b7f;
+  border-color:#dce5d2;
+  color:#68725e;
 }
 @media(max-width:680px){
   .v2-preset-filters{
@@ -1837,7 +1837,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .fixed-category-head h3{
   margin:0;
-  color:#4f8fb3;
+  color:#657F43;
   font-size:13px;
   font-weight:750;
 }
@@ -1879,7 +1879,7 @@ body.artmug-part-portfolio #inquirySection{
   gap:10px;
 }
 .fixed-product-filter-row>span{
-  color:#6f8795;
+  color:#68725e;
   font-size:11.5px;
   font-weight:700;
   text-align:right;
@@ -1897,10 +1897,10 @@ body.artmug-part-portfolio #inquirySection{
 .fixed-product-card{
   overflow:hidden;
   padding:22px;
-  border:1px solid rgba(143,201,232,.32);
+  border:1px solid rgba(184,213,139,.32);
   border-radius:22px;
   background:#fff;
-  box-shadow:0 7px 20px rgba(70,126,158,.06);
+  box-shadow:0 7px 20px rgba(101,127,67,.06);
   text-align:left;
 }
 .fixed-product-card-head{
@@ -1919,7 +1919,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .fixed-product-title-row h3{
   margin:0;
-  color:#344651;
+  color:#3D4834;
   font-size:19px;
   font-weight:800;
   line-height:1.3;
@@ -1928,7 +1928,7 @@ body.artmug-part-portfolio #inquirySection{
 .fixed-product-card-head p{
   max-width:720px;
   margin:0;
-  color:#687685;
+  color:#68725E;
   font-size:13px;
   font-weight:400;
   line-height:1.55;
@@ -1956,7 +1956,7 @@ body.artmug-part-portfolio #inquirySection{
   width:100%;
   min-height:0;
   overflow:hidden;
-  border:1px solid #e4eef4;
+  border:1px solid #eaf2dd;
   border-radius:14px;
   background:#f9fcfe;
 }
@@ -1978,7 +1978,7 @@ body.artmug-part-portfolio #inquirySection{
   text-align:center;
 }
 .fixed-product-preview figcaption strong{
-  color:#445b69;
+  color:#4e6235;
   font-size:11.5px;
   font-weight:600;
   line-height:1.35;
@@ -1989,8 +1989,8 @@ body.artmug-part-portfolio #inquirySection{
   min-height:19px;
   padding:2px 7px;
   border-radius:999px;
-  background:#eef8fd;
-  color:#5c93b1;
+  background:#eaf2dd;
+  color:#78964f;
   font-size:8.5px;
   font-weight:700;
   white-space:nowrap;
@@ -2001,7 +2001,7 @@ body.artmug-part-portfolio #inquirySection{
   gap:12px;
   margin-top:20px;
   padding-top:18px;
-  border-top:1px solid #e6eff4;
+  border-top:1px solid #eaf2dd;
 }
 .fixed-product-option-group{
   min-width:0;
@@ -2011,7 +2011,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .fixed-product-option-group h4{
   margin:0 0 10px;
-  color:#536b79;
+  color:#3d4834;
   font-size:11.5px;
   font-weight:800;
 }
@@ -2028,19 +2028,19 @@ body.artmug-part-portfolio #inquirySection{
   min-height:25px;
   padding:4px 10px;
   border-radius:999px;
-  background:#eaf7fd;
-  color:#4f8fb3;
+  background:#eaf2dd;
+  color:#657F43;
   font-size:10.5px;
   font-weight:700;
   line-height:1.25;
 }
 .fixed-product-option-group.is-fixed .fixed-product-option-pill{
   background:#eff2f5;
-  color:#65737d;
+  color:#68725e;
 }
 .fixed-product-option-item p{
   margin:5px 2px 0;
-  color:#71818c;
+  color:#68725E;
   font-size:10.5px;
   line-height:1.5;
 }
@@ -2055,10 +2055,10 @@ body.artmug-part-portfolio #inquirySection{
   align-items:center;
   min-height:21px;
   padding:3px 8px;
-  border:1px solid #d9eaf3;
+  border:1px solid #dce5d2;
   border-radius:999px;
   background:#fff;
-  color:#668291;
+  color:#68725e;
   font-size:9px;
   font-weight:600;
 }
@@ -2067,7 +2067,7 @@ body.artmug-part-portfolio #inquirySection{
   padding:10px 12px;
   border-radius:12px;
   background:#f8fbfd;
-  color:#687685;
+  color:#68725E;
   font-size:11px;
   line-height:1.55;
   text-align:center;
@@ -2080,7 +2080,7 @@ body.artmug-part-portfolio #inquirySection{
   margin-top:18px;
   padding:14px 16px;
   border-radius:16px;
-  background:#eef8fd;
+  background:#eaf2dd;
 }
 .fixed-product-price-box>div{
   grid-row:1 / span 2;
@@ -2090,19 +2090,19 @@ body.artmug-part-portfolio #inquirySection{
   white-space:nowrap;
 }
 .fixed-product-price-box>div span{
-  color:#7290a1;
+  color:#78964f;
   font-size:10px;
   font-weight:700;
 }
 .fixed-product-price-box strong{
-  color:#4f8fb3;
+  color:#657F43;
   font-size:18px;
   font-weight:800;
   letter-spacing:-.02em;
 }
 .fixed-product-price-box p{
   margin:0;
-  color:#687685;
+  color:#68725E;
   font-size:10.5px;
   line-height:1.45;
 }
@@ -2112,9 +2112,9 @@ body.artmug-part-portfolio #inquirySection{
 .fixed-product-empty{
   margin:10px 0 0;
   padding:24px 14px;
-  border:1px dashed #d8e8f1;
+  border:1px dashed #dce5d2;
   border-radius:16px;
-  color:#71818c;
+  color:#68725E;
   font-size:12px;
   text-align:center;
 }
@@ -2258,7 +2258,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .fixed-product-preview figcaption p{
   margin:2px 0 0;
-  color:#71818c;
+  color:#68725E;
   font-size:9.5px;
   font-weight:400;
   line-height:1.45;
@@ -2283,7 +2283,7 @@ body.artmug-part-portfolio #inquirySection{
   gap:10px;
 }
 .fixed-product-title-price{
-  color:#4f9fc9;
+  color:#78964f;
   font-size:15px;
   font-weight:800;
   line-height:1.25;
@@ -2295,7 +2295,7 @@ body.artmug-part-portfolio #inquirySection{
   justify-content:center;
   gap:3px 10px;
   max-width:720px;
-  color:#7b8c96;
+  color:#68725e;
   font-size:9.5px;
   font-weight:500;
   line-height:1.4;
@@ -2317,7 +2317,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .fixed-product-option-group h4{
   margin:0 0 6px!important;
-  color:#657783;
+  color:#68725e;
   font-size:10.5px!important;
   font-weight:800;
 }
@@ -2342,7 +2342,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .fixed-product-option-item p{
   margin:0!important;
-  color:#7a8b95;
+  color:#68725e;
   font-size:9px!important;
   line-height:1.4!important;
 }
@@ -2393,7 +2393,7 @@ body.artmug-part-portfolio #inquirySection{
   border:1px solid var(--line);
   border-radius:999px;
   background:#fff;
-  color:#526a79;
+  color:#3d4834;
   font-family:inherit;
   font-size:10.5px;
   font-weight:700;
@@ -2402,8 +2402,8 @@ body.artmug-part-portfolio #inquirySection{
 .v2-fixed-product-grid button.is-selected{
   border-color:var(--primary-action,var(--accent))!important;
   background:var(--accent-soft)!important;
-  color:#387b9d;
-  box-shadow:0 0 0 2px rgba(143,201,232,.15);
+  color:#657f43;
+  box-shadow:0 0 0 2px rgba(184,213,139,.15);
 }
 .v2-fixed-pattern-field{
   display:grid;
@@ -2418,7 +2418,7 @@ body.artmug-part-portfolio #inquirySection{
   align-items:center;
   gap:8px;
   margin-top:2px;
-  color:#607684;
+  color:#68725e;
   font-size:10.5px;
   font-weight:700;
 }
@@ -2506,7 +2506,7 @@ body.artmug-part-portfolio #inquirySection{
   gap:6px!important;
   margin-top:13px!important;
   padding-top:11px!important;
-  border-top:1px solid #e6eff4!important;
+  border-top:1px solid #eaf2dd!important;
 }
 .fixed-product-option-group{
   display:flex!important;
@@ -2526,8 +2526,8 @@ body.artmug-part-portfolio #inquirySection{
   min-height:22px;
   padding:3px 8px;
   border-radius:999px;
-  background:#eaf7fd;
-  color:#4f8fb3;
+  background:#eaf2dd;
+  color:#657F43;
   font-size:9.5px;
   font-weight:800;
   line-height:1.2;
@@ -2535,7 +2535,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .fixed-product-option-group.is-fixed .fixed-product-option-heading{
   background:#eff2f5;
-  color:#65737d;
+  color:#68725e;
 }
 .fixed-product-option-summary{
   display:flex;
@@ -2545,7 +2545,7 @@ body.artmug-part-portfolio #inquirySection{
   gap:0;
   min-width:0;
   padding-top:2px;
-  color:#536a78;
+  color:#3d4834;
   font-size:10.5px;
   font-weight:600;
   line-height:1.5;
@@ -2555,7 +2555,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .fixed-product-option-summary i{
   margin:0 5px;
-  color:#a7b5be;
+  color:#7a8274;
   font-style:normal;
   font-weight:500;
 }
@@ -2715,10 +2715,10 @@ body.artmug-part-portfolio #inquirySection{
   justify-content:center!important;
   gap:7px!important;
   padding:8px 14px!important;
-  border:1px solid #dce5ee!important;
+  border:1px solid #DCE5D2!important;
   border-radius:12px!important;
   background:#ffffff!important;
-  color:#687685!important;
+  color:#68725E!important;
   font-family:inherit!important;
   font-size:12.5px!important;
   font-weight:500!important;
@@ -2733,9 +2733,9 @@ body.artmug-part-portfolio #inquirySection{
   color:inherit!important;
 }
 .v2-fixed-product-grid .v2-fixed-product-choice.is-selected{
-  background:#eaf4ff!important;
-  border-color:#8fc8e8!important;
-  color:#477d9d!important;
+  background:#EAF2DD!important;
+  border-color:#B8D58B!important;
+  color:#657F43!important;
   box-shadow:none!important;
 }
 @media(min-width:681px){
@@ -2833,7 +2833,7 @@ body.artmug-part-portfolio #inquirySection{
   gap:6px!important;
   width:auto!important;
   margin:0!important;
-  color:#607684;
+  color:#68725e;
   font-size:10.5px;
   font-weight:600;
   white-space:nowrap!important;
@@ -3073,7 +3073,7 @@ body.artmug-part-portfolio #inquirySection{
   width:100%;
   height:1px;
   margin:22px 0;
-  background:#dcecf4;
+  background:#DCE5D2;
 }
 .fixed-product-group-card.is-grouped .fixed-product-card-head{
   margin-bottom:16px;
@@ -3223,7 +3223,7 @@ body.artmug-part-portfolio #inquirySection{
   border:1px solid var(--line)!important;
   border-radius:999px!important;
   background:var(--surface,#fff)!important;
-  color:#6f7f89!important;
+  color:#68725e!important;
   box-shadow:none!important;
   font-family:inherit!important;
   font-size:var(--inquiry-choice-size,13.5px)!important;
@@ -3239,20 +3239,20 @@ body.artmug-part-portfolio #inquirySection{
   font:inherit!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:has(input:checked){
-  background:#327CAA!important;
-  border-color:#327CAA!important;
+  background:#657f43!important;
+  border-color:#657f43!important;
   color:#fff!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:has(input:checked)>span{
   color:#fff!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:not(:has(input:checked)):hover{
-  background:#F2F8FC!important;
-  border-color:#8FC8E8!important;
-  color:#365F78!important;
+  background:#eaf2dd!important;
+  border-color:#B8D58B!important;
+  color:#4e6235!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:has(input:focus-visible){
-  outline:3px solid rgba(50,124,170,.22)!important;
+  outline:3px solid rgba(101,127,67,.22)!important;
   outline-offset:2px!important;
 }
 
@@ -3288,7 +3288,7 @@ body.artmug-part-portfolio #inquirySection{
   border:1px solid var(--line)!important;
   border-radius:999px!important;
   background:var(--surface)!important;
-  color:#6f7f89!important;
+  color:#68725e!important;
   box-shadow:none!important;
   font-family:inherit!important;
   font-size:var(--inquiry-choice-size,13.5px)!important;
@@ -3321,12 +3321,12 @@ body.artmug-part-portfolio #inquirySection{
 
 /* Same unchecked hover/focus treatment as the shared inquiry pills. */
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:not(:has(input:checked)):hover{
-  background:#F2F8FC!important;
+  background:#eaf2dd!important;
   border-color:var(--primary-action)!important;
-  color:#365F78!important;
+  color:#4e6235!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:has(input:focus-visible){
-  outline:3px solid rgba(50,124,170,.22)!important;
+  outline:3px solid rgba(101,127,67,.22)!important;
   outline-offset:2px!important;
 }
 
@@ -3381,11 +3381,11 @@ body.artmug-part-portfolio #inquirySection{
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
-  border:1px solid #cfe7f5!important;
+  border:1px solid #dce5d2!important;
   border-radius:8px!important;
   background:rgba(255,255,255,.96)!important;
-  color:#6eadd0!important;
-  box-shadow:0 3px 10px rgba(75,142,180,.14)!important;
+  color:#a6c477!important;
+  box-shadow:0 3px 10px rgba(120,150,79,.14)!important;
   cursor:pointer!important;
   line-height:1!important;
   font:inherit!important;
@@ -3400,9 +3400,9 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-preset-color-button:hover,
 .v2-preset-color-button.is-open{
-  background:#f3faff!important;
-  border-color:#8fc8e8!important;
-  box-shadow:0 4px 12px rgba(75,142,180,.2)!important;
+  background:#f7f9f3!important;
+  border-color:#B8D58B!important;
+  box-shadow:0 4px 12px rgba(120,150,79,.2)!important;
 }
 .v2-preset-color-popover{
   position:fixed!important;
@@ -3412,15 +3412,15 @@ body.artmug-part-portfolio #inquirySection{
   box-sizing:border-box!important;
   overflow:auto!important;
   overscroll-behavior:contain!important;
-  border:1px solid #d8ebf6!important;
+  border:1px solid #dce5d2!important;
   border-radius:12px!important;
   background:#fff!important;
-  box-shadow:0 10px 26px rgba(77,130,160,.18)!important;
+  box-shadow:0 10px 26px rgba(101,127,67,.18)!important;
   font-family:var(--font-paperlogy,'Paperlogy',sans-serif)!important;
 }
 .v2-preset-color-popover-title{
   padding:2px 5px 6px!important;
-  color:#7292a5!important;
+  color:#78964f!important;
   font-size:10.5px!important;
   font-weight:600!important;
   line-height:1.2!important;
@@ -3440,7 +3440,7 @@ body.artmug-part-portfolio #inquirySection{
   border:0!important;
   border-radius:8px!important;
   background:#fff!important;
-  color:#55758b!important;
+  color:#657f43!important;
   text-align:left!important;
   font:inherit!important;
   font-size:11px!important;
@@ -3449,7 +3449,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-preset-color-option:hover,
 .v2-preset-color-option.is-selected{
-  background:#f1f8fc!important;
+  background:#eaf2dd!important;
 }
 .v2-preset-color-thumb{
   width:28px!important;
@@ -3458,7 +3458,7 @@ body.artmug-part-portfolio #inquirySection{
   overflow:hidden!important;
   display:block!important;
   background:#f5f9fc!important;
-  border:1px solid #e1edf4!important;
+  border:1px solid #dce5d2!important;
 }
 .v2-preset-color-thumb img{
   width:100%!important;
@@ -3474,7 +3474,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-preset-color-check{
   opacity:0!important;
-  color:#75b9df!important;
+  color:#a6c477!important;
   font-size:13px!important;
   font-weight:800!important;
   text-align:center!important;
@@ -3563,11 +3563,11 @@ body.artmug-part-portfolio #inquirySection{
   min-width:24px!important;
   min-height:24px!important;
   padding:0!important;
-  border:1px solid #bcddec!important;
+  border:1px solid #d6e7bd!important;
   border-radius:50%!important;
   background:#fff!important;
-  color:#64a8cb!important;
-  box-shadow:0 2px 7px rgba(72,132,164,.16)!important;
+  color:#a6c477!important;
+  box-shadow:0 2px 7px rgba(101,127,67,.16)!important;
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
@@ -3593,8 +3593,8 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-showcase-media-wrap>.v2-preset-color-button:hover,
 .v2-showcase-media-wrap>.v2-preset-color-button.is-open{
-  background:#f5fbfe!important;
-  border-color:#8fc8e8!important;
+  background:#F7F9F3!important;
+  border-color:#B8D58B!important;
 }
 @media(max-width:680px){
   .v2-showcase-media-wrap>.v2-preset-color-button{
@@ -3735,7 +3735,7 @@ body.artmug-part-portfolio #inquirySection{
   white-space:normal!important;
 }
 .fixed-product-option-label{
-  color:#536a78!important;
+  color:#3d4834!important;
   font-weight:600!important;
 }
 .fixed-product-option-detail{
@@ -3743,7 +3743,7 @@ body.artmug-part-portfolio #inquirySection{
   align-items:baseline!important;
   gap:4px!important;
   margin-left:5px!important;
-  color:#83939d!important;
+  color:#7a8274!important;
   font-size:.92em!important;
   font-weight:450!important;
   line-height:inherit!important;
@@ -3751,14 +3751,14 @@ body.artmug-part-portfolio #inquirySection{
 }
 .fixed-product-option-detail>i{
   margin:0!important;
-  color:#b3c0c7!important;
+  color:#7a8274!important;
   font-style:normal!important;
   font-weight:400!important;
 }
 .fixed-product-option-separator{
   flex:0 0 auto!important;
   margin:0 6px!important;
-  color:#a7b5be!important;
+  color:#7a8274!important;
   font-style:normal!important;
   font-weight:500!important;
 }
@@ -3850,14 +3850,14 @@ body.artmug-part-portfolio #inquirySection{
   width:100%!important;
   margin:16px 0 0!important;
   padding:12px 12px 1px!important;
-  border-top:1px solid #e5eef4!important;
+  border-top:1px solid #eaf2dd!important;
   box-sizing:border-box!important;
   text-align:center!important;
 }
 .fixed-product-bottom-note p{
   margin:0!important;
   padding:0!important;
-  color:#5d7483!important;
+  color:#68725e!important;
   font-size:10.5px!important;
   font-weight:500!important;
   line-height:1.45!important;
@@ -3888,7 +3888,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .showcase-section-v2>h2{
   margin:0 0 18px!important;
-  color:#344651!important;
+  color:#3D4834!important;
   font-family:var(--font-paperlogy,'Paperlogy',sans-serif)!important;
   font-size:23px!important;
   font-weight:800!important;
@@ -3916,7 +3916,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-unified-group+.v2-unified-group{
   padding-left:22px;
-  border-left:1px solid rgba(143,201,232,.23);
+  border-left:1px solid rgba(184,213,139,.23);
 }
 .v2-unified-group-head{
   min-height:58px;
@@ -3925,7 +3925,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-unified-group-head h3{
   margin:0;
-  color:#3d5360;
+  color:#4e6235;
   font-family:var(--font-paperlogy,'Paperlogy',sans-serif);
   font-size:15px;
   font-weight:750;
@@ -3934,7 +3934,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-unified-group-head p{
   margin:6px auto 0;
-  color:#738795;
+  color:#68725e;
   font-family:var(--font-paperlogy,'Paperlogy',sans-serif);
   font-size:10.5px;
   font-weight:400;
@@ -3992,7 +3992,7 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-fixed-media-button:focus-visible,
 .v2-showcase-name-button:focus-visible{
-  outline:2px solid #8fc9e8;
+  outline:2px solid #B8D58B;
   outline-offset:3px;
   border-radius:12px;
 }
@@ -4004,7 +4004,7 @@ body.artmug-part-portfolio #inquirySection{
   overflow:hidden;
   border:0;
   background:transparent;
-  color:#344651;
+  color:#3D4834;
   font:inherit;
   font-size:14px;
   font-weight:600;
@@ -4016,20 +4016,20 @@ body.artmug-part-portfolio #inquirySection{
 .v2-unified-price{
   display:block;
   margin-top:3px;
-  color:#629dbc;
+  color:#78964f;
   font-size:10.5px;
   font-weight:700;
   line-height:1.35;
 }
 .v2-preset-badge.is-fixed-sale{
-  background:#eaf6fd!important;
-  border-color:#cce7f6!important;
-  color:#4b8fb4!important;
+  background:#eaf2dd!important;
+  border-color:#dce5d2!important;
+  color:#78964f!important;
 }
 .v2-preset-badge.is-limited-sale{
-  background:#f2effb!important;
-  border-color:#e2daf7!important;
-  color:#7868aa!important;
+  background:#eaf2dd!important;
+  border-color:#dce5d2!important;
+  color:#78964f!important;
 }
 .v2-unified-preset-filters{
   margin:-2px auto 11px!important;
@@ -4044,13 +4044,13 @@ body.artmug-part-portfolio #inquirySection{
 }
 .v2-unified-group .v2-page-counter{
   font-size:9.5px!important;
-  color:#8297a4!important;
+  color:#7a8274!important;
 }
 .v2-preset-color-thumb.is-animated{
   display:grid!important;
   place-items:center!important;
-  background:#f2f8fc!important;
-  color:#73a6c2!important;
+  background:#eaf2dd!important;
+  color:#a6c477!important;
 }
 .v2-preset-color-thumb.is-animated>span{
   font-size:7px!important;
@@ -4071,7 +4071,7 @@ body.v2-fixed-detail-open{
   justify-content:center;
   padding:24px;
   box-sizing:border-box;
-  background:rgba(41,64,78,.26);
+  background:rgba(61,72,52,.26);
   backdrop-filter:blur(3px);
 }
 .v2-fixed-detail-backdrop.is-anchored{
@@ -4091,10 +4091,10 @@ body.v2-fixed-detail-open{
   overflow:auto;
   box-sizing:border-box;
   padding:24px;
-  border:1px solid #d9ebf5;
+  border:1px solid #dce5d2;
   border-radius:24px;
   background:#fff;
-  box-shadow:0 22px 60px rgba(47,91,117,.2);
+  box-shadow:0 22px 60px rgba(78,98,53,.2);
   font-family:var(--font-paperlogy,'Paperlogy',sans-serif);
 }
 .v2-fixed-detail-close{
@@ -4108,10 +4108,10 @@ body.v2-fixed-detail-open{
   height:32px;
   margin:-6px -6px 0 8px;
   padding:0;
-  border:1px solid #dcebf4;
+  border:1px solid #dce5d2;
   border-radius:50%;
   background:#fff;
-  color:#7392a4;
+  color:#78964f;
   font-size:22px;
   line-height:1;
   cursor:pointer;
@@ -4122,14 +4122,14 @@ body.v2-fixed-detail-open{
 }
 .v2-fixed-detail-head h3{
   margin:0;
-  color:#344651;
+  color:#3D4834;
   font-size:21px;
   font-weight:800;
 }
 .v2-fixed-detail-price{
   display:block;
   margin-top:6px;
-  color:#4f91b4;
+  color:#78964f;
   font-size:16px;
   font-weight:800;
 }
@@ -4139,13 +4139,13 @@ body.v2-fixed-detail-open{
   justify-content:center;
   gap:5px 9px;
   margin-top:5px;
-  color:#748894;
+  color:#68725e;
   font-size:10.5px;
 }
 .v2-fixed-detail-head p{
   margin:8px auto 0;
   max-width:680px;
-  color:#667b88;
+  color:#68725e;
   font-size:11.5px;
   line-height:1.55;
   white-space:pre-line;
@@ -4193,14 +4193,14 @@ body.v2-fixed-detail-open{
 .v2-fixed-detail-options .fixed-product-option-group{
   margin:0!important;
   padding:9px 12px!important;
-  border:1px solid #e0eef6!important;
+  border:1px solid #dce5d2!important;
   border-radius:12px!important;
   background:#fbfdff!important;
 }
 .v2-fixed-detail-note{
   max-width:720px;
   margin:12px auto 0;
-  color:#6d818e;
+  color:#68725e;
   font-size:11px;
   line-height:1.55;
   text-align:center;
@@ -4235,7 +4235,7 @@ body.v2-fixed-detail-open{
   .v2-unified-group+.v2-unified-group{
     padding:16px 0 0;
     border-left:0;
-    border-top:1px solid rgba(143,201,232,.23);
+    border-top:1px solid rgba(184,213,139,.23);
   }
   .v2-unified-group-head{
     min-height:0;
@@ -4365,10 +4365,10 @@ body.v2-fixed-detail-open{
   position:relative!important;
   min-height:40px!important;
   padding:8px 14px!important;
-  border:1px solid #cfe4ef!important;
+  border:1px solid #dce5d2!important;
   border-radius:999px!important;
   background:#fff!important;
-  color:#60727d!important;
+  color:#68725e!important;
   box-shadow:none!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice>span{
@@ -4381,8 +4381,8 @@ body.v2-fixed-detail-open{
   box-shadow:none!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:has(input:checked){
-  border-color:var(--primary-action,#327CAA)!important;
-  background:var(--primary-action,#327CAA)!important;
+  border-color:var(--primary-action,#657f43)!important;
+  background:var(--primary-action,#657f43)!important;
   color:#fff!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:has(input:checked)>span{
@@ -4390,13 +4390,13 @@ body.v2-fixed-detail-open{
   color:#fff!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice>span::before{
-  border-color:#b9c9d5!important;
+  border-color:#b8d58b!important;
   background:#fff!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice>input:checked+span::before{
   border-color:#fff!important;
   background:#fff!important;
-  color:var(--primary-action,#327CAA)!important;
+  color:var(--primary-action,#657f43)!important;
 }
 @media(max-width:680px){
   .contact-form .v2-fixed-product-grid .v2-fixed-product-choice{
@@ -4558,10 +4558,10 @@ body.v2-fixed-detail-open{
 }
 .availability-day.is-reserved[data-reservation-date]:hover{
   transform:translateY(-1px);
-  box-shadow:0 3px 8px rgba(67,134,170,.16)!important;
+  box-shadow:0 3px 8px rgba(101,127,67,.16)!important;
 }
 .availability-day.is-reserved[data-reservation-date]:focus-visible{
-  outline:2px solid rgba(78,155,198,.42)!important;
+  outline:2px solid rgba(120,150,79,.42)!important;
   outline-offset:2px!important;
 }
 .availability-reservation-detail{
@@ -4572,14 +4572,14 @@ body.v2-fixed-detail-open{
   width:min(100%,520px);
   margin:10px auto 0;
   padding:9px 12px;
-  border:1px solid #d7eaf4;
+  border:1px solid #dce5d2;
   border-radius:12px;
   background:#f7fbfd;
-  color:#617783;
+  color:#68725e;
   text-align:center;
 }
 .availability-reservation-detail strong{
-  color:var(--schedule-date-color,#4E9BC6);
+  color:var(--schedule-date-color,#78964f);
   font-size:11.5px;
   font-weight:750;
   white-space:nowrap;
@@ -4644,7 +4644,7 @@ body.v2-fixed-detail-open{
 .showcase-section-v2 .v2-fixed-notice{
   margin:0 auto!important;
   padding:0!important;
-  color:#6f7f89!important;
+  color:#68725e!important;
   font-family:var(--font-paperlogy,'Paperlogy',sans-serif)!important;
   font-size:13px!important;
   font-weight:400!important;
@@ -4745,7 +4745,7 @@ body.v2-fixed-detail-open{
   gap:9px;
   padding:18px;
   text-align:center;
-  color:#6f8592;
+  color:#68725e;
   font-size:12px;
 }
 .v2-load-failed p{
@@ -4754,18 +4754,18 @@ body.v2-fixed-detail-open{
 .v2-load-failed button{
   min-height:34px;
   padding:6px 13px;
-  border:1px solid #b8dcef;
+  border:1px solid #d6e7bd;
   border-radius:999px;
   background:#fff;
-  color:#5794b8;
+  color:#78964f;
   font:inherit;
   font-weight:700;
   cursor:pointer;
 }
 .v2-load-failed button:hover,
 .v2-load-failed button:focus-visible{
-  background:#f2f9fd;
-  border-color:#8fc7e5;
+  background:#f7f9f3;
+  border-color:#b8d58b;
   outline:none;
 }
 .v2-media img.is-media-error{
@@ -4776,7 +4776,7 @@ body.v2-fixed-detail-open{
 /* Slow GIF placeholder: preserve a visible card while the real animation is queued. */
 .v2-work-card.is-profile .v2-media:has(img.is-gif-paused){
   background:#f5fafd;
-  border:1px solid rgba(143,201,232,.16);
+  border:1px solid rgba(184,213,139,.16);
 }
 .v2-work-card.is-profile img.is-gif-paused{
   opacity:0;
@@ -4792,10 +4792,10 @@ body.v2-fixed-detail-open{
   flex-wrap:wrap;
   margin:0 0 12px;
   padding:9px 12px;
-  border:1px solid rgba(143,201,232,.28);
+  border:1px solid rgba(184,213,139,.28);
   border-radius:13px;
   background:#f8fcfe;
-  color:#71818c;
+  color:#68725E;
   font-size:11px;
   line-height:1.45;
   text-align:center;
@@ -4803,7 +4803,7 @@ body.v2-fixed-detail-open{
 .portfolio-lite-notice a,
 .portfolio-lite-legacy-link a,
 .v2-load-failed a{
-  color:#5794b8;
+  color:#78964f;
   font-weight:800;
   text-decoration:none;
 }
@@ -4830,7 +4830,7 @@ body.v2-fixed-detail-open{
   align-items:center;
   min-height:34px;
   padding:6px 13px;
-  border:1px solid #c8e2f0;
+  border:1px solid #d6e7bd;
   border-radius:999px;
   background:#fff;
 }
@@ -4854,3 +4854,8 @@ body.v2-fixed-detail-open{
 .v2-layout-soop-banner-set{grid-template-columns:repeat(var(--v2-cols),minmax(0,1fr))!important}
 .v2-layout-soop-banner-set .v2-media{aspect-ratio:16/9;min-height:0!important}
 @media(max-width:680px){.v2-portfolio-menu{gap:6px;justify-content:flex-start;margin:12px 0 16px}.v2-portfolio-menu button{font-size:12px;min-height:40px;padding:6px 10px}.v2-cat-grid.v2-size-separated{gap:6px!important}.v2-layout-soop-banner-set{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Final shared theme contrast */
+.v2-cat-head h3,.v2-pagination .is-active,.v2-type-filter .is-active,.v2-section-heading h2,.v2-page-dot.is-active{color:#3D4834!important}
+.v2-portfolio-menu button.is-active{background:#B8D58B!important;color:#3D4834!important}
+.work-schedule-unified .schedule-message-box{background:#EAF2DD!important;padding:10px 14px!important;border-radius:10px!important}

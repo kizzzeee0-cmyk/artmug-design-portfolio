@@ -153,7 +153,7 @@ function artmugNavTarget(name){
 
   const map={
     top:document.querySelector('.site-shell'),
-    schedule:document.querySelector('.schedule-card'),
+    schedule:document.getElementById('workScheduleUnified')||document.querySelector('.schedule-card'),
     calendar:document.getElementById('availabilityCalendarSection')||document.querySelector('.availability-calendar-card'),
     notice:document.querySelector('.notice-card'),
     inquiry:document.getElementById('inquirySection')||document.querySelector('.form-card'),
@@ -180,7 +180,7 @@ function navigateArtmugSection(name){
 function initArtmugSectionNavigation(){
   const sectionMap=[
     ['.site-shell','page-top'],
-    ['.schedule-card','schedule-section'],
+    ['#workScheduleUnified','schedule-section'],
     ['#availabilityCalendarSection','calendar-section'],
     ['.notice-card','notice-section'],
     ['#inquirySection','inquiry-section'],
@@ -418,9 +418,10 @@ function availabilityAutoScheduleDate(s,minimumDate){
 }
 function renderSchedule(s){
   const card=document.querySelector('.schedule-card');
-  const dateColor=/^#[0-9a-f]{6}$/i.test(String(s.scheduleDateColor||''))?String(s.scheduleDateColor).toUpperCase():'#4E9BC6';
+  const dateColor=/^#[0-9a-f]{6}$/i.test(String(s.scheduleDateColor||''))?String(s.scheduleDateColor).toUpperCase():'#78964F';
   if(card)card.style.setProperty('--schedule-date-color',dateColor);
   const enabled=s.scheduleEnabled!==false;
+  const combined=$('workScheduleUnified');if(combined)combined.hidden=!enabled&&s.availabilityCalendar?.enabled!==true;
   if(card)card.hidden=!enabled;
   if(!enabled)return;
 
@@ -507,9 +508,10 @@ function renderAvailabilityCalendar(s){
   const root=$('availabilityCalendar');
   if(!card||!root)return;
   const cfg=s?.availabilityCalendar&&typeof s.availabilityCalendar==='object'?s.availabilityCalendar:{enabled:false,dates:{}};
-  const scheduleDateColor=/^#[0-9a-f]{6}$/i.test(String(s?.scheduleDateColor||''))?String(s.scheduleDateColor).toUpperCase():'#4E9BC6';
+  const scheduleDateColor=/^#[0-9a-f]{6}$/i.test(String(s?.scheduleDateColor||''))?String(s.scheduleDateColor).toUpperCase():'#78964F';
   card.style.setProperty('--schedule-date-color',scheduleDateColor);
   const enabled=cfg.enabled===true;
+  const combined=$('workScheduleUnified');if(combined)combined.hidden=!enabled&&s.scheduleEnabled===false;
   card.hidden=!enabled;
   if(!enabled){root.innerHTML='';availabilitySelectedReservationDate='';return}
   const today=koreaDate();
