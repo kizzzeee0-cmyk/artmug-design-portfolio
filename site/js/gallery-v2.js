@@ -114,7 +114,6 @@ function layoutKey(c){
  return id||'custom'
 }
 function catConfig(c){
- if(c.id==='soop-banner-set')return {columns:state.mobile?1:2,perPage:state.mobile?4:6};
  if(c.id==='bottom-split'||c.id==='bottom-three')return {columns:state.mobile?(c.id==='bottom-three'?2:1):Number(c.pcColumns||(c.id==='bottom-three'?4:2)),perPage:Math.max(1,Number(state.mobile?c.mobilePerPage||10:c.pcPerPage||10))};
  const k=layoutKey(c),d=defaults[k]||{pcColumns:4,pcPerPage:16,mobileColumns:2,mobilePerPage:10};
  const configured=state.mobile?Number(c.mobilePerPage||d.mobilePerPage):Number(c.pcPerPage||d.pcPerPage);
@@ -699,7 +698,7 @@ function refreshVisiblePortfolioCategoryEdges(){
 let selectedPortfolioGroup='',portfolioGroups=[],portfolioRenderVersion=0;
 let portfolioSnapshotAt=0,portfolioSnapshotSignature='',portfolioRefreshPromise=null,portfolioRefreshAttemptAt=0;
 const PORTFOLIO_RECHECK_MS=30000;
-const publicGroupOrder=[['profile','움짤프사'],['top-banner','상단배너'],['floating-banner','플로팅배너'],['bottom','하단배너'],['soop-banner-set','SOOP 배너세트'],['signature','시그풍'],['4cutframe','인생네컷'],['cheki','체키틀']];
+const publicGroupOrder=[['profile','움짤프사'],['top-banner','상단배너'],['floating-banner','플로팅배너'],['bottom','하단배너'],['signature','시그풍'],['4cutframe','인생네컷'],['cheki','체키틀']];
 function logicalPublicPortfolioId(x){const id=String(x?.category||'');return /^profile(?:-|$)/.test(id)?'profile':id==='bottom-split'&&Number(x.width)===720&&Number(x.height)===450?'bottom-three':id}
 function groupForPortfolioId(id){return ['bottom-split','bottom-three','bottom-banner'].includes(id)?'bottom':/^profile(?:-|$)/.test(id)?'profile':id}
 function drawPortfolioMenu(){
