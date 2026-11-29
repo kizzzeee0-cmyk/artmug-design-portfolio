@@ -206,7 +206,7 @@
         "webp"
       ],
       "emptyText": "등록된 시그니처풍 작업물이 아직 없습니다.",
-      "enabled": false,
+      "enabled": true,
       "pcColumns": 4,
       "pcPerPage": 16,
       "mobileColumns": 2,
@@ -256,7 +256,7 @@
     },
     {
       "id": "bottom-banner",
-      "label": "하단 배너 일반",
+      "label": "하단배너 1칸",
       "displayWidth": 720,
       "displayHeight": 150,
       "strictSize": true,
@@ -277,11 +277,11 @@
     },
     {
       "id": "bottom-split",
-      "label": "하단 배너 분할",
+      "label": "하단배너 6분할",
       "displayWidth": 1440,
       "displayHeight": 450,
       "strictSize": true,
-      "uploadWidth": 720,
+      "uploadWidth": 1440,
       "uploadHeight": 450,
       "formats": [
         "png",
@@ -292,6 +292,49 @@
       "emptyText": "등록된 하단 배너 분할 작업물이 아직 없습니다.",
       "enabled": true,
       "pcColumns": 2,
+      "pcPerPage": 10,
+      "mobileColumns": 2,
+      "mobilePerPage": 10
+    },
+    {
+      "id": "soop-banner-set",
+      "label": "SOOP 배너세트",
+      "enabled": true,
+      "portfolioOnly": true,
+      "displayWidth": 1920,
+      "displayHeight": 1080,
+      "uploadWidth": 1920,
+      "uploadHeight": 1080,
+      "strictSize": true,
+      "formats": [
+        "png",
+        "jpeg",
+        "gif",
+        "webp"
+      ],
+      "pcColumns": 2,
+      "pcPerPage": 6,
+      "mobileColumns": 1,
+      "mobilePerPage": 4,
+      "emptyText": "등록된 SOOP 배너세트 작업물이 아직 없습니다."
+    },
+    {
+      "id": "bottom-three",
+      "label": "하단배너 3분할",
+      "displayWidth": 720,
+      "displayHeight": 450,
+      "strictSize": true,
+      "uploadWidth": 720,
+      "uploadHeight": 450,
+      "formats": [
+        "png",
+        "jpeg",
+        "gif",
+        "webp"
+      ],
+      "emptyText": "등록된 3분할 작업물이 아직 없습니다.",
+      "enabled": true,
+      "pcColumns": 4,
       "pcPerPage": 10,
       "mobileColumns": 2,
       "mobilePerPage": 10
@@ -1423,7 +1466,7 @@
   },
   "bannerTypeEnabled": false,
   "authorName": "KIZE DESIGN",
-  "scheduleDateColor": "#69ADD2",
+  "scheduleDateColor": "#78964F",
   "fixedNotice": "배경 디자인 외 모든 요소는 자유롭게 변경 가능합니다.\n※ 완성된 틀만 별도로 판매하는 방식이 아닌, 해당 디자인을 기반으로 제작해드리는 상품입니다.",
   "fixedProducts": [
     {

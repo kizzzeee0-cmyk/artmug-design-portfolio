@@ -93,7 +93,7 @@ const PAUSED_MEDIA_SRC='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQ
 let presetSourcePromise=null;
 let fixedPage=1;
 const portfolioOrder=['profile','top-banner','floating-banner','bottom-banner','bottom-split','four-cut'];
-const bannerIds=new Set(['top-banner','floating-banner','bottom-banner','bottom-split']);
+const bannerIds=new Set(['top-banner','floating-banner','bottom-banner','bottom-split','bottom-three']);
 const defaults={
  profile:{pcColumns:6,pcPerPage:24,mobileColumns:4,mobilePerPage:16},
  'top-banner':{pcColumns:2,pcPerPage:18,mobileColumns:2,mobilePerPage:18},
@@ -108,11 +108,14 @@ function layoutKey(c){
  if(id==='top-banner'||label.includes('상단배너'))return'top-banner';
  if(id==='floating-banner'||label.includes('플로팅'))return'floating-banner';
  if(id==='bottom-banner'||label.includes('하단배너일반'))return'bottom-banner';
+ if(id==='bottom-three')return'bottom-three';
  if(id==='bottom-split'||label.includes('하단배너분할'))return'bottom-split';
  if(/four-cut|4cut/.test(id)||label.includes('인생네컷'))return'four-cut';
  return id||'custom'
 }
 function catConfig(c){
+ if(c.id==='soop-banner-set')return {columns:state.mobile?1:2,perPage:state.mobile?4:6};
+ if(c.id==='bottom-split'||c.id==='bottom-three')return {columns:state.mobile?(c.id==='bottom-three'?2:1):Number(c.pcColumns||(c.id==='bottom-three'?4:2)),perPage:Math.max(1,Number(state.mobile?c.mobilePerPage||10:c.pcPerPage||10))};
  const k=layoutKey(c),d=defaults[k]||{pcColumns:4,pcPerPage:16,mobileColumns:2,mobilePerPage:10};
  const configured=state.mobile?Number(c.mobilePerPage||d.mobilePerPage):Number(c.pcPerPage||d.pcPerPage);
  const slowCap=k==='profile'?8:k==='floating-banner'?10:k==='four-cut'?6:8;
@@ -660,15 +663,15 @@ async function renderPortfolioCategory(id,scroll,loadRemote=true){
   return
  }
  data.page=Math.min(Math.max(1,data.page||1),pages);
- if(k==='bottom-split'&&items.length)items=await preclassifyBottomSplit(items);
+ if(k==='bottom-split'||k==='bottom-three')items=items.map(x=>({...x,__v2SplitSlot:k==='bottom-three'?'three':'six'}));
  const guide=typeGuideConfig(k);
  const typeButtonLabel=v=>v==='ALL'?'전체':(k==='profile'?'움짤프사 '+v+' · '+String(guide[v]?.title||v):'TYPE '+v+' · '+String(guide[v]?.title||v));
  const controls=typeOn?'<div class="v2-type-filter">'+filterValues.map(v=>'<button type="button" data-v2-filter="'+id+':'+v+'" class="'+((data.filter||'ALL')===v?'is-active':'')+'">'+esc(typeButtonLabel(v))+'</button>').join('')+'</div>':'';
  sec.hidden=false;
- sec.innerHTML='<div class="v2-cat-head"><h3>'+esc(cat.label)+'</h3>'+controls+'</div>'+guideHtml(cat)+
+ sec.innerHTML='<div class="v2-cat-head"><h3>'+esc(cat.displayLabel||cat.label)+'</h3>'+controls+'</div>'+guideHtml(cat)+
   '<div class="v2-cat-grid v2-layout-'+k+' '+(k==='bottom-split'?'is-bottom-split':'')+'" style="--v2-cols:'+cfg.columns+'">'+items.map(x=>itemCard(x,cat)).join('')+'</div>'+
   pagination(id,pages,data.page);
- const grid=sec.querySelector('.v2-cat-grid');if(k==='bottom-split'&&grid&&items.length)arrangeSplit(grid);
+ const grid=sec.querySelector('.v2-cat-grid');if(grid&&(k==='bottom-split'||k==='bottom-three')){grid.classList.remove('is-bottom-split');grid.classList.add('v2-size-separated');grid.querySelectorAll('.v2-work-card').forEach(card=>splitCardLabel(card,k==='bottom-three'?'three':'six'))}
  bindPortfolioMediaFallbacks(sec);
  sec.querySelectorAll('[data-v2-filter]').forEach(b=>b.onclick=async()=>{
   const [,f]=b.dataset.v2Filter.split(':');data.filter=f;data.page=1;
@@ -692,130 +695,58 @@ function refreshVisiblePortfolioCategoryEdges(){
  const first=sections.find(x=>!x.hidden);
  if(first)first.classList.add('is-first-visible')
 }
+let selectedPortfolioGroup='',portfolioGroups=[],portfolioRenderVersion=0;
+const publicGroupOrder=[['profile','움짤프사'],['top-banner','상단배너'],['floating-banner','플로팅배너'],['bottom','하단배너'],['soop-banner-set','SOOP 배너세트'],['signature','시그풍'],['4cutframe','인생네컷'],['cheki','체키틀']];
+function logicalPublicPortfolioId(x){const id=String(x?.category||'');return /^profile(?:-|$)/.test(id)?'profile':id==='bottom-split'&&Number(x.width)===720&&Number(x.height)===450?'bottom-three':id}
+function groupForPortfolioId(id){return ['bottom-split','bottom-three','bottom-banner'].includes(id)?'bottom':/^profile(?:-|$)/.test(id)?'profile':id}
+function drawPortfolioMenu(){
+ const el=$('#portfolioCategoryMenu');if(!el)return;
+ el.innerHTML=portfolioGroups.map(x=>'<button type="button" data-portfolio-group="'+esc(x.id)+'" aria-pressed="'+String(x.id===selectedPortfolioGroup)+'" class="'+(x.id===selectedPortfolioGroup?'is-active':'')+'">'+esc(x.label)+'</button>').join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>selectPortfolioGroup(b.dataset.portfolioGroup,true))
+}
+async function selectPortfolioGroup(id,explicit=false,filter='ALL'){
+ const group=portfolioGroups.find(x=>x.id===id);if(!group)return;
+ const root=$('#portfolioAllSections');if(!root)return;
+ selectedPortfolioGroup=id;drawPortfolioMenu();
+ const version=++portfolioRenderVersion;
+ state.portfolio.forEach(d=>{d.page=1;d.filter='ALL'});
+ root.innerHTML=group.ids.map(cid=>'<section class="v2-portfolio-category" data-v2-cat="'+esc(cid)+'" id="portfolio-'+esc(cid)+'"><p class="v2-loading">작품을 불러오는 중…</p></section>').join('');
+ const load=async()=>{
+  if(version!==portfolioRenderVersion)return;
+  await Promise.all(group.ids.map(cid=>{const d=state.portfolio.get(cid);if(d&&['A','B'].includes(filter)&&typeEnabledForLayout(layoutKey(d.cat)))d.filter=filter;return renderPortfolioCategory(cid,false,false)}));
+  if(version===portfolioRenderVersion){sendDetailedSectionMap();requestHeight()}
+ };
+ if(SLOW_NETWORK&&!explicit){root.innerHTML='<div class="v2-load-failed"><p>저속 인터넷 환경에서는 작품 이미지를 자동으로 불러오지 않습니다.</p><button type="button" class="v2-group-load">이 카테고리 불러오기</button></div>';root.querySelector('button').onclick=()=>selectPortfolioGroup(id,true,filter)}
+ else await load();
+ announceActive('portfolio')
+}
 async function renderPortfolio(){
  const root=$('#portfolioAllSections');if(!root)return;
- state.portfolio.clear();
- portfolioHydrationObserver?.disconnect?.();
- portfolioHydrationObserver=null;
-
- let cats=visibleCats();
- const meta=state.settings?.portfolioMeta||{};
- const indexed=Array.isArray(state.portfolioIndex);
-
- if(indexed){
-  const counts={};
-  state.portfolioIndex.forEach(x=>{
-   if(x&&x.category&&(meta[x.file]||{}).enabled!==false)counts[x.category]=(counts[x.category]||0)+1
-  });
-  cats=cats.filter(cat=>{
-   if(layoutKey(cat)==='profile'){
-    return (state.settings.portfolioCategories||[])
-     .filter(c=>/^profile(?:-|$)/.test(String(c.id||'')))
-     .some(c=>Number(counts[c.id]||0)>0)
-   }
-   return Number(counts[cat.id]||0)>0
-  })
- }
-
- if(!cats.length){
-  root.innerHTML='';
-  $('#portfolioAllSectionV2').hidden=true;
-  return
- }
-
- $('#portfolioAllSectionV2').hidden=false;
- root.innerHTML=cats.map(cat=>
-  '<section class="v2-portfolio-category is-pending" data-v2-cat="'+esc(cat.id)+'" id="portfolio-'+esc(cat.id)+'">'+
-   '<p class="v2-loading">작품을 불러오는 중…</p>'+
-  '</section>'
- ).join('');
- refreshVisiblePortfolioCategoryEdges();
-
- const readyIds=[];
+ const section=$('#portfolioAllSectionV2');
+ section.hidden=false;
+ let menu=$('#portfolioCategoryMenu');if(!menu){menu=document.createElement('nav');menu.id='portfolioCategoryMenu';menu.className='v2-portfolio-menu';menu.setAttribute('aria-label','포트폴리오 카테고리');root.before(menu)}
+ const version=++portfolioRenderVersion;
+ if(!portfolioGroups.length){menu.innerHTML='';root.innerHTML='<p class="v2-loading">최신 포트폴리오를 불러오는 중…</p>'}
+ let index;
+ try{index=await api('/api/public/portfolio-index?fresh='+Date.now());if(!Array.isArray(index))throw Error('Invalid portfolio index')}
+ catch(e){if(version!==portfolioRenderVersion)return;menu.innerHTML='';root.innerHTML='<div class="v2-load-failed"><p>최신 포트폴리오를 불러오지 못했습니다.</p><button type="button" class="v2-group-load">다시 불러오기</button></div>';root.querySelector('button').onclick=()=>renderPortfolio();requestHeight();return}
+ if(version!==portfolioRenderVersion)return;
+ state.portfolioIndex=index;state.portfolio.clear();
+ const cats=(state.settings?.portfolioCategories||[]).filter(c=>c.enabled!==false&&!c.hiddenLegacy);
  for(const cat of cats){
-  const k=layoutKey(cat),sec=document.querySelector('[data-v2-cat="'+CSS.escape(cat.id)+'"]');
-  try{
-   if(indexed){
-    let items;
-    if(k==='profile'){
-     const physical=new Set((state.settings.portfolioCategories||[])
-      .filter(c=>/^profile(?:-|$)/.test(String(c.id||'')))
-      .map(c=>c.id));
-     items=state.portfolioIndex.filter(x=>physical.has(x.category))
-    }else{
-     items=state.portfolioIndex.filter(x=>x.category===cat.id)
-    }
-    items=portfolioNewestFirst(items).filter(x=>pmeta(x).enabled);
-    if(!items.length){if(sec)sec.hidden=true;continue}
-    state.portfolio.set(cat.id,{cat,items,page:1,filter:'ALL',remote:false});
-   }else{
-    state.portfolio.set(cat.id,{cat,items:[],page:1,filter:'ALL',remote:true,availableFilters:[]})
-   }
-   readyIds.push(cat.id)
-  }catch(e){
-   if(sec)sec.innerHTML='<div class="v2-load-failed"><p>작품을 불러오지 못했습니다.</p></div>'
-  }
+  const items=index.filter(x=>logicalPublicPortfolioId(x)===cat.id);
+  if(!items.length)continue;
+  const labels={'bottom-split':'6분할','bottom-three':'3분할','bottom-banner':'1칸'};
+  state.portfolio.set(cat.id,{cat:{...cat,displayLabel:labels[cat.id]||cat.label},items,page:1,filter:'ALL',remote:false})
  }
-
- if(!readyIds.length){
-  root.innerHTML='';
-  $('#portfolioAllSectionV2').hidden=true;
-  return
- }
-
- const hydrate=id=>{
-  const sec=document.querySelector('[data-v2-cat="'+CSS.escape(id)+'"]');
-  if(!sec||sec.hidden||sec.dataset.v2Hydrated==='1')return;
-  renderPortfolioCategory(id,false,!indexed).catch(()=>{
-   sec.innerHTML='<div class="v2-load-failed"><p>작품을 불러오지 못했습니다.</p></div>'
-  })
- };
-
- // On slow/save-data connections, do not download portfolio media automatically.
- if(SLOW_NETWORK){
-  readyIds.forEach(id=>{
-   const sec=document.querySelector('[data-v2-cat="'+CSS.escape(id)+'"]');
-   const data=state.portfolio.get(id);
-   if(!sec||!data)return;
-   sec.classList.remove('is-pending');
-   sec.innerHTML='<div class="v2-load-failed"><p>저속 인터넷 환경에서는 작품 이미지를 자동으로 불러오지 않습니다.</p><div class="v2-load-failed-actions"><button type="button" data-v2-slow-load="'+esc(id)+'">이 카테고리만 불러오기</button></div></div>';
-   sec.querySelector('[data-v2-slow-load]')?.addEventListener('click',()=>{
-    sec.innerHTML='<p class="v2-loading">선택한 카테고리를 불러오는 중…</p>';
-    renderPortfolioCategory(id,false,!indexed).catch(()=>{
-     sec.innerHTML='<div class="v2-load-failed"><p>작품을 불러오지 못했습니다.</p></div>'
-    })
-   },{once:true})
-  });
-  sendDetailedSectionMap();requestHeight();
-  return
- }
-
- // Render only the first category immediately. Remaining categories hydrate near the viewport.
- hydrate(readyIds[0]);
- const pending=readyIds.slice(1);
- if('IntersectionObserver' in window&&pending.length){
-  portfolioHydrationObserver=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(!entry.isIntersecting)return;
-    const id=entry.target.getAttribute('data-v2-cat');
-    if(id)hydrate(id)
-   })
-  },{root:null,rootMargin:SLOW_NETWORK?'140px 0px':'650px 0px',threshold:0});
-  pending.forEach(id=>{
-   const sec=document.querySelector('[data-v2-cat="'+CSS.escape(id)+'"]');
-   if(sec)portfolioHydrationObserver.observe(sec)
-  })
- }else{
-  pending.forEach((id,i)=>{
-   const run=()=>hydrate(id);
-   if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:1200+i*150});
-   else setTimeout(run,120+i*80)
-  })
- }
-
- sendDetailedSectionMap();
- requestHeight()
+ const bottomIds=['bottom-split','bottom-three','bottom-banner'].filter(id=>state.portfolio.has(id));
+ portfolioGroups=publicGroupOrder.map(([id,label])=>({id,label,ids:id==='bottom'?bottomIds:state.portfolio.has(id)?[id]:[]})).filter(x=>x.ids.length);
+ for(const [id,d] of state.portfolio)if(!portfolioGroups.some(x=>x.ids.includes(id)))portfolioGroups.push({id,label:d.cat.label,ids:[id]});
+ if(!portfolioGroups.length){selectedPortfolioGroup='';menu.innerHTML='';root.innerHTML='<p class="v2-loading">현재 공개된 포트폴리오가 없습니다.</p>';sendDetailedSectionMap();requestHeight();return}
+ await selectPortfolioGroup(portfolioGroups.some(x=>x.id===selectedPortfolioGroup)?selectedPortfolioGroup:portfolioGroups[0].id,false);
+ announceNavData();
 }
+
 async function fetchSharedPresetItems(){
  if(!presetSourcePromise){
   const cats=[...(state.settings?.presetCategories||[]).filter(c=>c.enabled!==false),...(state.settings?.fixedEnabled!==false?(state.settings?.fixedCategories||[]).filter(c=>c.enabled!==false):[])];
@@ -1204,37 +1135,16 @@ function navigate(target){
  if(target==='showcase'||target==='preset'||target==='showcase-preset')return scrollToElement($('#showcaseSectionV2'));
  if(target==='fixed'||target==='seasonal-fixed')return scrollToElement($('#showcaseSectionV2'))
  if(target==='portfolio')return scrollToElement($('#portfolioAllSectionV2'));
- if(target==='banner:all'||(!bannerTypeEnabled()&&(target==='banner:A'||target==='banner:B'))){
-  const entry=[...state.portfolio.entries()].find(([id,d])=>bannerIds.has(layoutKey(d.cat)));
-  if(!entry)return;
-  const [id,d]=entry;d.filter='ALL';d.page=1;
-  renderPortfolioCategory(id,false,true).then(()=>{scrollToElement(document.querySelector('[data-v2-cat="'+CSS.escape(id)+'"]'));announceActive('banner:all')});
-  return
- }
- if(target==='banner:A'||target==='banner:B'){
-  const type=target.slice(-1);
-  const entry=[...state.portfolio.entries()].find(([id,d])=>bannerIds.has(layoutKey(d.cat))&&(d.remote?(d.availableFilters||[]).includes(type):(d.items||[]).some(x=>pmeta(x).bannerType===type)));
-  if(!entry)return;
-  const [id,d]=entry;d.filter=type;d.page=1;
-  renderPortfolioCategory(id,false,true).then(()=>scrollToElement(document.querySelector('[data-v2-cat="'+CSS.escape(id)+'"]')));
+
+ if(target.startsWith('banner:')){
+  const group=portfolioGroups.find(x=>['top-banner','floating-banner','bottom'].includes(x.id));
+  if(group)selectPortfolioGroup(group.id,true,target.slice(7)).then(()=>scrollToElement($('#portfolioAllSectionV2')));
   return
  }
  if(target.startsWith('portfolio:')){
-  const [,id,type]=target.split(':');const d=state.portfolio.get(id);
-  if(!d)return;
-  const k=layoutKey(d.cat),typeOn=typeEnabledForLayout(k);
-  if(type&&['A','B','ALL'].includes(type)){
-   d.filter=typeOn?type:'ALL';d.page=1;
-   renderPortfolioCategory(id,false,true).then(()=>scrollToElement(document.querySelector('[data-v2-cat="'+CSS.escape(id)+'"]')));return
-  }
-  if(k==='profile'&&profileTypeEnabled()){
-   d.filter='A';d.page=1;
-   renderPortfolioCategory(id,false,true).then(()=>{
-    scrollToElement(document.querySelector('[data-v2-cat="'+CSS.escape(id)+'"]'));
-    announceActive('portfolio:'+id+':A')
-   });return
-  }
-  return scrollToElement(document.querySelector('[data-v2-cat="'+CSS.escape(id)+'"]'))
+  const [,id,type]=target.split(':');const group=groupForPortfolioId(id);
+  selectPortfolioGroup(group,true,type||'ALL').then(()=>scrollToElement($('#portfolioAllSectionV2')));
+  return
  }
 }
 function announceActive(target){
@@ -1249,6 +1159,7 @@ function sendDetailedSectionMap(){
  add('schedule',$('.schedule-card'));
  add('calendar',$('#availabilityCalendarSection')||$('.availability-calendar-card'));
  add('notice',$('.notice-card'));
+ add('portfolio',$('#portfolioAllSectionV2'));
  add('fixed',$('#showcaseSectionV2'));
  add('showcase',$('#showcaseSectionV2'));
  state.portfolio.forEach((d,id)=>{
@@ -1654,13 +1565,7 @@ async function init(){
  const settingsPromise=window.__ARTMUG_PUBLIC_SETTINGS_PROMISE__||(window.__ARTMUG_PUBLIC_SETTINGS_PROMISE__=loadCatalogResilientV2());
  const d=await settingsPromise;
  state.settings=d.settings||{};
- // Portfolio visibility/order must use the newest live index so deleted or empty categories never flash.
- let livePortfolioIndex=null;
- try{
-  const freshIndex=await api('/api/public/portfolio-index?fresh='+Date.now());
-  if(Array.isArray(freshIndex))livePortfolioIndex=freshIndex
- }catch{}
- state.portfolioIndex=livePortfolioIndex;
+ state.portfolioIndex=null;
  state.presetIndex=Array.isArray(d.presetIndex)?d.presetIndex:null;
  const title=$('#portfolioAllTitle');if(title)title.textContent=state.settings.portfolioTitle||'포트폴리오';
  const inquiryPart=document.body.classList.contains('artmug-part-inquiry');
