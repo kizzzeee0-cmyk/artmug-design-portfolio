@@ -15,7 +15,7 @@
 .note{margin:12px 2px 0;color:#7a8274;font-size:10px;line-height:1.55}
 @keyframes spin{to{transform:rotate(360deg)}}@media(max-width:680px){.wrap{width:min(100% - 16px,1040px);padding-top:14px}.head{padding:15px}.head h1{font-size:18px}.section{padding:11px}.grid{gap:7px}.grid.profile{grid-template-columns:repeat(3,minmax(0,1fr));max-width:390px}.grid.top-banner,.grid.bottom-banner,.grid.bottom-split{grid-template-columns:1fr}.grid.floating-banner{grid-template-columns:repeat(4,minmax(0,1fr))}.grid[class~="4cutframe"],.grid.cheki{grid-template-columns:repeat(2,minmax(0,1fr))}.media{min-height:72px}}
 @media(prefers-reduced-motion:reduce){.media::before{animation:none}.media img{transition:none}}
-.tabs button.on{background:#B8D58B;border-color:#A6C477;color:#3D4834}.grid.bottom-six,.grid.bottom-one,.grid.soop-banner-set{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.bottom-three{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.soop-banner-set .media{aspect-ratio:1920/850}.grid.bottom-six .media{aspect-ratio:1440/450}.grid.bottom-three .media{aspect-ratio:720/450}.grid.bottom-one .media{aspect-ratio:720/150}@media(max-width:680px){.grid.bottom-six,.grid.soop-banner-set{grid-template-columns:1fr}.grid.bottom-three{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+.tabs button.on{background:#B8D58B;border-color:#A6C477;color:#3D4834}.grid.bottom-six,.grid.bottom-one{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.bottom-three{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.bottom-six .media{aspect-ratio:1440/450}.grid.bottom-three .media{aspect-ratio:720/450}.grid.bottom-one .media{aspect-ratio:720/150}@media(max-width:680px){.grid.bottom-six{grid-template-columns:1fr}.grid.bottom-three{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 </head>
 <body>
 <main class="wrap">
@@ -37,7 +37,7 @@ const API_ROOT='https://artmug-portfolio-api.kizzzeee0.workers.dev';
 const API=API_ROOT+'/media/';
 const INDEX=API_ROOT+'/api/public/portfolio-index';
 const logical=id=>/^profile(?:-|$)/.test(String(id||''))?'profile':['bottom-split','bottom-three','bottom-banner'].includes(id)?'bottom':String(id||'');
-SNAPSHOT.cats=[{id:'profile',label:'움짤프사'},{id:'top-banner',label:'상단배너'},{id:'floating-banner',label:'플로팅배너'},{id:'bottom',label:'하단배너'},{id:'soop-banner-set',label:'SOOP 배너세트'},{id:'signature',label:'시그풍'},{id:'4cutframe',label:'인생네컷'},{id:'cheki',label:'체키틀'}];
+SNAPSHOT.cats=[{id:'profile',label:'움짤프사'},{id:'top-banner',label:'상단배너'},{id:'floating-banner',label:'플로팅배너'},{id:'bottom',label:'하단배너'},{id:'signature',label:'시그풍'},{id:'4cutframe',label:'인생네컷'},{id:'cheki',label:'체키틀'}];
 const catMap=new Map(SNAPSHOT.cats.map(c=>[c.id,c]));
 let savedCat='';try{savedCat=localStorage.getItem('litePortfolioCat')||''}catch{}let items=[],active=savedCat||'top-banner';
 let observer=null,queue=[],busy=false;
