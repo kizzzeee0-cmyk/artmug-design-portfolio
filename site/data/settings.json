@@ -229,7 +229,7 @@
       "emptyText": "등록된 상단 배너 작업물이 아직 없습니다.",
       "enabled": true,
       "pcColumns": 2,
-      "pcPerPage": 12,
+      "pcPerPage": 16,
       "mobileColumns": 1,
       "mobilePerPage": 8
     },
@@ -250,7 +250,7 @@
       "emptyText": "등록된 플로팅 배너 작업물이 아직 없습니다.",
       "enabled": true,
       "pcColumns": 8,
-      "pcPerPage": 8,
+      "pcPerPage": 16,
       "mobileColumns": 5,
       "mobilePerPage": 10
     },
