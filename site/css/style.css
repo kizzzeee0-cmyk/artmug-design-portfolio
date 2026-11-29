@@ -8994,6 +8994,6 @@ body.artmug-part-portfolio .work-schedule-unified,body.artmug-part-portfolio .no
 #workScheduleUnified:has(>.schedule-card[hidden]){grid-template-areas:"heading" "calendar"}
 #workScheduleUnified:has(>.availability-calendar-card[hidden]){grid-template-areas:"heading" "start"}
 @media(min-width:850px){
- #workScheduleUnified:has(>.schedule-card:not([hidden])):has(>.availability-calendar-card:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(210px,25%);grid-template-areas:"heading heading" "calendar start";column-gap:26px;row-gap:22px}
+ #workScheduleUnified:has(>.schedule-card:not([hidden])):has(>.availability-calendar-card:not([hidden])){grid-template-columns:minmax(210px,25%) minmax(0,1fr);grid-template-areas:"heading heading" "start calendar";column-gap:26px;row-gap:22px}
 }
 @media(max-width:680px){#workScheduleUnified{gap:13px}}
