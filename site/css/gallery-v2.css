@@ -4865,12 +4865,12 @@ body.v2-fixed-detail-open{
 /* No repeated category heading. Lower banners retain only a simple left-aligned section label. */
 #portfolioAllSections .v2-cat-head.v2-filter-only{margin:0 0 12px!important;gap:0!important}
 #portfolioAllSections .v2-cat-head.v2-bottom-heading{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:9px!important;margin:0 0 14px!important;text-align:left!important}
-#portfolioAllSections .v2-cat-head.v2-bottom-heading h3{display:flex!important;align-items:center!important;align-self:flex-start!important;justify-content:flex-start!important;gap:9px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#3D4834!important;font-size:18px!important;font-weight:650!important;line-height:1.35!important;text-align:left!important}
+#portfolioAllSections .v2-cat-head.v2-bottom-heading h3{display:flex!important;align-items:center!important;align-self:flex-start!important;justify-content:flex-start!important;gap:9px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#3D4834!important;font-size:13px!important;font-weight:650!important;line-height:1.35!important;text-align:left!important}
 #portfolioAllSections .v2-cat-head.v2-bottom-heading h3::before{content:"";display:block;width:5px;height:21px;border-radius:3px;background:#B8D58B;flex:0 0 5px}
 #portfolioAllSections .v2-cat-head.v2-bottom-heading .v2-type-filter{align-self:flex-start!important;justify-content:flex-start!important}
 #portfolioAllSections .v2-pagination .v2-page-arrow,#portfolioAllSections .v2-pagination .v2-page-counter{color:#58703A!important}
 #portfolioAllSections .v2-type-filter button.is-active,#portfolioAllSections .v2-pagination button.is-active{color:#3D4834!important}
-@media(max-width:680px){#portfolioAllSections .v2-cat-head.v2-bottom-heading h3{font-size:15px!important}#portfolioAllSections .v2-cat-head.v2-bottom-heading h3::before{height:17px;width:4px;flex-basis:4px}}
+@media(max-width:680px){#portfolioAllSections .v2-cat-head.v2-bottom-heading h3{font-size:12px!important}#portfolioAllSections .v2-cat-head.v2-bottom-heading h3::before{height:17px;width:4px;flex-basis:4px}}
 
 /* Start-date card: a compact green callout beside the calendar on desktop. */
 #workScheduleUnified .schedule-card.is-start-date-card .schedule-content{width:100%!important;max-width:100%!important;margin:0!important;display:block!important}
