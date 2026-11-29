@@ -46,8 +46,8 @@
       "title": "작업 일정",
       "description": "작업 기간은 작업 시작일 기준 최대 7일 이내 완료됩니다.",
       "enabled": true,
-      "descriptionRich": "작업 기간은 <strong><span style=\"color:rgb(95, 189, 236)\"><span style=\"color:rgb(105, 173, 210)\"></span></span></strong><span style=\"color:rgb(78, 98, 53)\"><strong><span style=\"color:rgb(95, 189, 236)\"><span style=\"color:rgb(105, 173, 210)\">작업 시작일 기준 최대 7일</span></span></strong><strong><span style=\"color:rgb(105, 173, 210)\"><strong> 이내</strong></span></strong></span><strong><span style=\"color:rgb(105, 173, 210)\"><strong> </strong></span></strong>완료됩니다.",
-      "editorColor": "#4E6235"
+      "descriptionRich": "작업 기간은 <span style=\"color:rgb(88, 112, 58)\"><span style=\"color:rgb(234, 242, 221)\"><span style=\"color:rgb(88, 112, 58)\"><strong>작업 시작일 기준 최대 7일 이내</strong></span></span></span> 완료됩니다.",
+      "editorColor": "#58703A"
     },
     {
       "icon": "💸",
