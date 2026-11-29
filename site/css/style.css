@@ -8966,7 +8966,7 @@ body.artmug-part-portfolio .work-schedule-unified,body.artmug-part-portfolio .no
 .work-schedule-unified .availability-day.is-reserved{color:#3D4834!important;background:#B8D58B!important}
 @media(max-width:680px){.work-schedule-unified>.schedule-heading h2{font-size:20px}.work-schedule-unified .availability-calendar-card{margin-top:12px!important}}
 
-.work-schedule-unified .availability-day.is-available{color:#58703A!important}.work-schedule-unified .availability-day.is-off{color:#68725E!important}.work-schedule-unified .availability-day.is-closed{background:#697265!important;color:#fff!important}
+.work-schedule-unified .availability-day.is-available{color:#58703A!important}.work-schedule-unified .availability-day.is-off{color:#68725E!important}.work-schedule-unified .availability-day.is-closed{background:#E7EAE2!important;color:#626C59!important;border-color:transparent}
 
 /* Restore the integrated schedule and complete the light-green surfaces. */
 .work-schedule-unified>.schedule-card,
@@ -8980,3 +8980,20 @@ body.artmug-part-portfolio .work-schedule-unified,body.artmug-part-portfolio .no
 .inquiry-estimate .inquiry-estimate-body{background:#FBFCF8!important;border-color:#DCE5D2!important}
 .inquiry-estimate .inquiry-estimate-row{border-color:#DCE5D2!important}
 .inquiry-estimate-head-title strong,.inquiry-estimate-head-total b,.inquiry-estimate-chevron{color:#58703A!important}
+
+/* Quiet calendar colors and the next-start card. Existing status and date logic is unchanged. */
+.work-schedule-unified .availability-day.is-closed .availability-day-number,
+.work-schedule-unified .availability-day.is-closed .availability-day-status{color:#626C59!important}
+.work-schedule-unified .availability-day.is-off{background:#F3F4F0!important;color:#737C6D!important}
+.work-schedule-unified .availability-day.is-today{border-color:#78964F!important}
+#workScheduleUnified{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "start" "calendar";gap:18px;align-items:center}
+#workScheduleUnified>.schedule-heading{grid-area:heading;margin:0!important}
+#workScheduleUnified>.schedule-card{grid-area:start;margin:0!important}
+#workScheduleUnified>.availability-calendar-card{grid-area:calendar;margin:0!important}
+#workScheduleUnified>.schedule-card[hidden],#workScheduleUnified>.availability-calendar-card[hidden]{display:none!important}
+#workScheduleUnified:has(>.schedule-card[hidden]){grid-template-areas:"heading" "calendar"}
+#workScheduleUnified:has(>.availability-calendar-card[hidden]){grid-template-areas:"heading" "start"}
+@media(min-width:850px){
+ #workScheduleUnified:has(>.schedule-card:not([hidden])):has(>.availability-calendar-card:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(210px,25%);grid-template-areas:"heading heading" "calendar start";column-gap:26px;row-gap:22px}
+}
+@media(max-width:680px){#workScheduleUnified{gap:13px}}

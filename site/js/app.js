@@ -440,9 +440,12 @@ function renderSchedule(s){
       ? String(s.scheduleCustomText||'현재 신청시 {date}부터 작업이 진행됩니다!')
       : '현재 신청시 {date}부터 작업이 진행됩니다!';
 
+  const dayLabel=['일','월','화','수','목','금','토'][new Date(chosen+'T00:00:00Z').getUTCDay()];
   const dateHtml=`<strong class="schedule-date">${htmlAttr(dateLabel)}</strong>`;
+  const startDateHtml=`<strong class="schedule-date schedule-start-date">${htmlAttr(dateLabel)} <span class="schedule-start-weekday">(${htmlAttr(dayLabel)})</span></strong>`;
+  if(card)card.classList.toggle('is-start-date-card',mode==='start');
   const main=mode==='start'
-    ? `<span class="schedule-mobile-line schedule-mobile-line-1">현재 신청시 ${dateHtml}부터</span><span class="schedule-mobile-line schedule-mobile-line-2">작업이 진행됩니다!</span>`
+    ? `<span class="schedule-start-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span><span class="schedule-start-label">가장 빠른 작업 시작일</span>${startDateHtml}`
     : mode==='deadline'
       ? `<span class="schedule-mobile-line schedule-mobile-line-1">현재 신청시 ${dateHtml}까지</span><span class="schedule-mobile-line schedule-mobile-line-2">마감됩니다!</span>`
       : htmlAttr(template).replaceAll('{date}',dateHtml);
@@ -453,7 +456,7 @@ function renderSchedule(s){
   $('scheduleText').innerHTML=
     `<span class="schedule-main-line">${main}</span>`+
     (extras.length?`<span class="schedule-extra-lines">${extras.map(x=>`<span class="schedule-extra-line">${htmlAttr(x)}</span>`).join('')}</span>`:'');
-  card?.querySelectorAll('.schedule-date').forEach(el=>el.style.setProperty('color',dateColor,'important'));
+  card?.querySelectorAll('.schedule-date').forEach(el=>el.style.setProperty('color',mode==='start'&&dateColor==='#78964F'?'#3D4834':dateColor,'important'));
 
 }
 

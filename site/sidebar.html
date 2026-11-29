@@ -2592,6 +2592,16 @@ nav.quick-shell .quick-inquiry-button:hover,nav.quick-shell .quick-inquiry-butto
 nav.quick-shell .quick-top-wrap{width:38px!important;min-width:38px!important;max-width:38px!important;min-height:36px!important;margin:7px 0 0 4px!important;padding:0!important;transform:none!important}
 nav.quick-shell .quick-top-button{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important;margin:0!important;transform:none!important;color:#58703A!important;box-shadow:none!important}
 @media(max-width:165px){nav.quick-shell{padding:6px!important}nav.quick-shell .quick-nav-button,nav.quick-shell .quick-inquiry-button{grid-template-columns:34px minmax(0,1fr)!important;gap:3px!important;padding:3px 2px!important}nav.quick-shell .quick-nav-label,nav.quick-shell .quick-nav-button.is-active .quick-nav-label,nav.quick-shell .quick-inquiry-button.is-active .quick-nav-label,nav.quick-shell .quick-inquiry-button:not(.is-active) .quick-nav-label{font-size:11px!important}nav.quick-shell .quick-connector-line{left:24px!important}nav.quick-shell .quick-top-wrap{margin-left:0!important}}
+
+/* Flat, centered TOP footer — no separate circle or protruding connector. */
+nav.quick-shell .quick-connector-line{bottom:58px!important}
+nav.quick-shell .quick-top-wrap{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:26px!important;margin:6px 0 0!important;padding:0!important;transform:none!important}
+nav.quick-shell .quick-top-button,nav.quick-shell .quick-top-button:hover,nav.quick-shell .quick-top-button:focus-visible{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:100%!important;height:28px!important;min-height:28px!important;max-height:28px!important;padding:0!important;margin:0!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;transform:none!important;color:#58703A!important;flex-basis:auto!important}
+nav.quick-shell .quick-top-button:hover{background:#F7F9F3!important;color:#3D4834!important}
+nav.quick-shell .quick-top-button:focus-visible{outline:2px solid #78964F!important;outline-offset:1px}
+nav.quick-shell .quick-top-content{position:static!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;width:auto!important;height:auto!important;gap:4px!important;transform:none!important}
+nav.quick-shell .quick-top-text{font-size:11px!important;font-weight:650!important;color:inherit!important;line-height:1!important}
+nav.quick-shell .quick-top-caret{display:inline-block;font-size:10px;line-height:1;color:inherit}
 </style>
 </head>
 <body>
@@ -2611,8 +2621,8 @@ nav.quick-shell .quick-top-button{width:32px!important;height:32px!important;min
   <div class="quick-top-wrap">
     <button id="quickTopButton" type="button" class="quick-top-button" data-target="top" aria-label="페이지 상단으로 이동">
       <span class="quick-top-content">
-        <span class="quick-top-arrow" aria-hidden="true"><svg viewBox="0 0 12 8"><path d="M1 6 6 1l5 5"/></svg></span>
         <span class="quick-top-text">TOP</span>
+        <span class="quick-top-caret" aria-hidden="true">▴</span>
       </span>
     </button>
   </div>
