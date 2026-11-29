@@ -1172,6 +1172,7 @@
     "preset/fixed-store-profile/20261019200325-1fyw724119hahl-background__5_.gif"
   ],
   "portfolioOrder": [
+    "portfolio/soop-banner-set/20261129094511000-1l6kw021sv001w-ProFile__3_.png",
     "portfolio/soop-banner-set/20261129094459130-1j54u5zh2lzz2-ProFile__3_.png",
     "portfolio/soop-banner-set/20261129094447364-ke1cc5iprd52-ProFile__1_.png",
     "portfolio/top-banner/20261129094200172-1p3kry3dcfix9-________.png",
@@ -1472,6 +1473,9 @@
       "enabled": true
     },
     "portfolio/soop-banner-set/20261129094459130-1j54u5zh2lzz2-ProFile__3_.png": {
+      "enabled": true
+    },
+    "portfolio/soop-banner-set/20261129094511000-1l6kw021sv001w-ProFile__3_.png": {
       "enabled": true
     }
   },
