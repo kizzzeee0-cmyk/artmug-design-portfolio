@@ -3,10 +3,10 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><title>모바일 빠른 이동</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;overflow:hidden;background:transparent;font-family:"Paperlogy",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}
-body{padding:2px}.wrap{width:100%}.mobile-nav{width:100%;height:52px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:4px 7px;border:1px solid #dcecf4;border-radius:19px;background:#fff}
-.mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:42px;padding:3px 5px;border:0;border-radius:13px;background:transparent;color:#617887;font:inherit;cursor:pointer}.mobile-nav button:active{background:#f1f9fd;color:#69add2}.mobile-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mobile-nav span{font-size:10px;font-weight:650;white-space:nowrap}.mobile-nav .inquiry{background:#69add2;color:#fff}.mobile-nav .top{color:#69add2}
-.panel{display:none;margin-top:6px;max-height:350px;overflow:auto;padding:8px;border:1px solid #dcecf4;border-radius:16px;background:#fff}.wrap.is-open .panel{display:block}.panel button,.panel summary{display:block;width:100%;min-height:36px;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:#617887;font:inherit;font-size:11.5px;font-weight:650;text-align:left;cursor:pointer;list-style:none}.panel summary{display:flex;justify-content:space-between;align-items:center}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"▾";font-size:9px}.panel details[open] summary::after{content:"▴"}.panel button:active,.panel summary:active{background:#edf8fd;color:#4f8fb3}.sub{padding-left:10px}.sub button{min-height:32px;font-size:10.5px}.loading{padding:10px;text-align:center;color:#81909a;font-size:10px}
-</style></head>
+body{padding:2px}.wrap{width:100%}.mobile-nav{width:100%;height:52px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:4px 7px;border:1px solid #DCE5D2;border-radius:19px;background:#fff}
+.mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:42px;padding:3px 5px;border:0;border-radius:13px;background:transparent;color:#68725e;font:inherit;cursor:pointer}.mobile-nav button:active{background:#eaf2dd;color:#78964F}.mobile-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mobile-nav span{font-size:10px;font-weight:650;white-space:nowrap}.mobile-nav .inquiry{background:#78964F;color:#fff}.mobile-nav .top{color:#78964F}
+.panel{display:none;margin-top:6px;max-height:350px;overflow:auto;padding:8px;border:1px solid #DCE5D2;border-radius:16px;background:#fff}.wrap.is-open .panel{display:block}.panel button,.panel summary{display:block;width:100%;min-height:36px;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:#68725e;font:inherit;font-size:11.5px;font-weight:650;text-align:left;cursor:pointer;list-style:none}.panel summary{display:flex;justify-content:space-between;align-items:center}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"▾";font-size:9px}.panel details[open] summary::after{content:"▴"}.panel button:active,.panel summary:active{background:#EAF2DD;color:#657F43}.sub{padding-left:10px}.sub button{min-height:32px;font-size:10.5px}.loading{padding:10px;text-align:center;color:#7a8274;font-size:10px}
+.mobile-nav .inquiry{background:#B8D58B;color:#3D4834}.panel{max-height:min(280px,55vh)}.panel button{min-height:42px}</style></head>
 <body><div class="wrap" id="wrap">
 <nav class="mobile-nav" aria-label="모바일 빠른 이동">
 <button type="button" id="quick"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"></path></svg><span>빠른 이동</span></button>
@@ -44,14 +44,7 @@ body{padding:2px}.wrap{width:100%}.mobile-nav{width:100%;height:52px;display:gri
  function report(){try{window.parent.postMessage({type:'artmug-mobile-nav-height',height:wrap.classList.contains('is-open')?Math.min(410,wrap.scrollHeight+4):56},'*')}catch{}}
  function close(){wrap.classList.remove('is-open');report()}
  function send(target){if(ch)ch.postMessage({type:'navigate',target});try{window.parent.postMessage({type:'artmug-section-nav',target},'*')}catch{};close()}
- function html(d){
-  let h='<button type="button" data-target="notice">공지사항</button>';
-  if(d.profile)h+='<button type="button" data-target="portfolio:'+d.profile.id+'">움짤프사</button>';
-  if(d.hasBanner)h+='<button type="button" data-target="banner:all">SOOP 배너</button>';
-  if(d.fourCut)h+='<button type="button" data-target="portfolio:'+d.fourCut.id+'">인생네컷</button>';
-  for(const c of (Array.isArray(d.extraCategories)?d.extraCategories:[]))h+='<button type="button" data-target="portfolio:'+c.id+'">'+c.label+'</button>';
-  return h
- }
+ function html(d){return '<button type="button" data-target="schedule">작업 일정 안내</button><button type="button" data-target="notice">공지사항</button><button type="button" data-target="portfolio">포트폴리오</button>'}
  function show(d){panel.innerHTML=html(d);panel.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>send(b.dataset.target));report()}
  function cached(){try{const x=JSON.parse(sessionStorage.getItem(CACHE_KEY)||'null');return x&&Date.now()-x.time<60000?x.data:null}catch{return null}}
  function saveCache(data){try{sessionStorage.setItem(CACHE_KEY,JSON.stringify({time:Date.now(),data}))}catch{}}
