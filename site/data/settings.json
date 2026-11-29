@@ -297,28 +297,6 @@
       "mobilePerPage": 10
     },
     {
-      "id": "soop-banner-set",
-      "label": "SOOP 배너세트",
-      "enabled": true,
-      "portfolioOnly": true,
-      "displayWidth": 1920,
-      "displayHeight": 850,
-      "uploadWidth": 1920,
-      "uploadHeight": 850,
-      "strictSize": true,
-      "formats": [
-        "png",
-        "jpeg",
-        "gif",
-        "webp"
-      ],
-      "pcColumns": 2,
-      "pcPerPage": 6,
-      "mobileColumns": 1,
-      "mobilePerPage": 4,
-      "emptyText": "등록된 SOOP 배너세트 작업물이 아직 없습니다."
-    },
-    {
       "id": "bottom-three",
       "label": "하단배너 3분할",
       "displayWidth": 720,
@@ -1172,9 +1150,6 @@
     "preset/fixed-store-profile/20261019200325-1fyw724119hahl-background__5_.gif"
   ],
   "portfolioOrder": [
-    "portfolio/soop-banner-set/20261129095641314-6JYkcw_C-ProFile__11_.png",
-    "portfolio/soop-banner-set/20261129095709591-eIj7cIWz-ProFile__10_.png",
-    "portfolio/soop-banner-set/20261129095505933-EaNRfPYj-ProFile__6_.png",
     "portfolio/cheki/20261126104956465-1sys1vvccufqy-_______.png",
     "portfolio/4cutframe/20261124092007460-1netnptxlpgzy-________.png",
     "portfolio/profile/20261124091944706-3l8zm61b3z60j-______.gif",
@@ -1463,15 +1438,6 @@
       "enabled": true
     },
     "portfolio/cheki/20261126104956465-1sys1vvccufqy-_______.png": {
-      "enabled": true
-    },
-    "portfolio/soop-banner-set/20261129095641314-6JYkcw_C-ProFile__11_.png": {
-      "enabled": true
-    },
-    "portfolio/soop-banner-set/20261129095655900-UH4XTUVg-ProFile__9_.png": {
-      "enabled": true
-    },
-    "portfolio/soop-banner-set/20261129095709591-eIj7cIWz-ProFile__10_.png": {
       "enabled": true
     }
   },
