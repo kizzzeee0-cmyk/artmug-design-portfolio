@@ -117,7 +117,7 @@ function validatePresetUploadFile(file){
 }
 // Display width/height and allowedSizes are layout references only.
 async function validateCategoryImageSize(file,category){
- const expected={'bottom-three':[720,450],'bottom-split':[1440,450],'soop-banner-set':[1920,850]}[category?.id];if(!expected)return;
+ const expected={'bottom-three':[720,450],'bottom-split':[1440,450]}[category?.id];if(!expected)return;
  const url=URL.createObjectURL(file);
  try{const size=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve([im.naturalWidth,im.naturalHeight]);im.onerror=()=>reject(new Error('이미지 규격을 확인할 수 없습니다.'));im.src=url});if(size[0]!==expected[0]||size[1]!==expected[1])throw new Error(category.label+'은 '+expected.join(' × ')+'px 이미지로 등록해 주세요.')}finally{URL.revokeObjectURL(url)}
 }
@@ -1572,7 +1572,6 @@ function renderTypes(){
   })
 }
 function catRow(c,i,prefix='cat'){
-  if(prefix==='cat'&&c.id==='soop-banner-set')return `<div class="cat-row cat-row-portfolio"><div><strong>SOOP 배너세트</strong><p class="muted">포트폴리오 전용 · 1920 × 850px · PC 2열/6개 · 모바일 1열/4개 (고정)</p></div><label class="mini-toggle"><input type="checkbox" data-cat-enabled="${i}" ${c.enabled!==false?'checked':''}> 공개</label></div>`;
   if(prefix==='cat'){
     return `<div class="cat-row cat-row-portfolio">
       <div class="cat-row-main">
@@ -1626,7 +1625,7 @@ function updatePortfolioUploadHint(){
       classification.value=defaultType
     }
   }
-  if(hint)hint.textContent='업로드 조건: '+formats.join(', ').toUpperCase()+' · '+(['bottom-three','bottom-split','soop-banner-set'].includes(c.id)?c.uploadWidth+' × '+c.uploadHeight+'px':'이미지 픽셀 크기 제한 없음')+' · 파일 용량 제한 없음'
+  if(hint)hint.textContent='업로드 조건: '+formats.join(', ').toUpperCase()+' · '+(['bottom-three','bottom-split'].includes(c.id)?c.uploadWidth+' × '+c.uploadHeight+'px':'이미지 픽셀 크기 제한 없음')+' · 파일 용량 제한 없음'
 }
 function renderCats(){
   const cats=(S.portfolioCategories||[]).map((c,i)=>({c,i})).filter(x=>!x.c.hiddenLegacy);
