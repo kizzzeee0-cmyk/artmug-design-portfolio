@@ -102,7 +102,7 @@
   padding:0 8px;
   border-radius:999px;
   background:var(--accent);
-  color:#fff;
+  color:#3D4834;
   box-shadow:none;
   font-size:9.5px;
   font-weight:800;
@@ -309,7 +309,7 @@
   font-size:11px;
   font-weight:700;
 }
-.v2-pagination button.is-active{background:var(--accent);border-color:var(--accent);color:#fff}
+.v2-pagination button.is-active{background:var(--accent);border-color:var(--accent);color:#3D4834}
 .v2-pagination button:disabled{opacity:.35;cursor:default}
 .v2-loading{margin:0;text-align:center;color:var(--muted);font-size:12px}
 
@@ -376,7 +376,7 @@
     padding:0 6px;
     border-radius:999px;
     background:var(--accent);
-    color:#fff;
+    color:#3D4834;
     box-shadow:0 3px 10px rgba(120,150,79,.22);
     font-size:8px;
     font-weight:800;
@@ -583,7 +583,7 @@ body.artmug-part-portfolio #inquirySection{
 /* Portfolio category title: exactly the same active fill as inquiry selection. */
 .v2-cat-head h3{
   background:var(--primary-action,var(--accent))!important;
-  color:#FFFFFF!important;
+  color:#3D4834!important;
 }
 
 /* Inquiry preset picker is a compact comparison gallery, not a showcase. */
@@ -1046,7 +1046,7 @@ body.artmug-part-portfolio #inquirySection{
   padding:5px 14px;
   border-radius:999px;
   background:var(--primary-action,var(--accent));
-  color:#fff;
+  color:#3D4834;
   font-size:16px;
   font-weight:700;
   line-height:1.2;
@@ -1670,7 +1670,7 @@ body.artmug-part-portfolio #inquirySection{
 .v2-preset-filter-button.is-active{
   border-color:#B8D58B;
   background:#B8D58B;
-  color:#fff;
+  color:#3D4834;
 }
 .v2-preset-category-layout.is-stacked{
   display:grid!important;
@@ -1730,7 +1730,7 @@ body.artmug-part-portfolio #inquirySection{
   border:1px solid transparent;
   border-radius:999px;
   background:#B8D58B;
-  color:#fff;
+  color:#3D4834;
   font-size:8.8px;
   font-weight:750;
   line-height:1;
@@ -3312,7 +3312,7 @@ body.artmug-part-portfolio #inquirySection{
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:has(input:checked){
   background:var(--primary-action)!important;
   border-color:var(--primary-action)!important;
-  color:#fff!important;
+  color:#3D4834!important;
   box-shadow:none!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:has(input:checked)>span{
@@ -4383,7 +4383,7 @@ body.v2-fixed-detail-open{
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:has(input:checked){
   border-color:var(--primary-action,#657f43)!important;
   background:var(--primary-action,#657f43)!important;
-  color:#fff!important;
+  color:#3D4834!important;
 }
 .contact-form .v2-fixed-product-grid .v2-fixed-product-choice:has(input:checked)>span{
   background:transparent!important;
@@ -4859,3 +4859,5 @@ body.v2-fixed-detail-open{
 .v2-cat-head h3,.v2-pagination .is-active,.v2-type-filter .is-active,.v2-section-heading h2,.v2-page-dot.is-active{color:#3D4834!important}
 .v2-portfolio-menu button.is-active{background:#B8D58B!important;color:#3D4834!important}
 .work-schedule-unified .schedule-message-box{background:#EAF2DD!important;padding:10px 14px!important;border-radius:10px!important}
+
+.v2-size-separated.v2-layout-bottom-split .v2-media,.v2-size-separated.v2-layout-bottom-three .v2-media,.v2-layout-soop-banner-set .v2-media{height:auto!important;min-height:0!important}.v2-size-separated.v2-layout-bottom-split .v2-media{aspect-ratio:1440/450!important}.v2-size-separated.v2-layout-bottom-three .v2-media{aspect-ratio:720/450!important}.v2-layout-soop-banner-set .v2-media{aspect-ratio:16/9!important}.v2-size-separated .v2-media img,.v2-layout-soop-banner-set .v2-media img{object-fit:contain!important;width:100%!important;height:100%!important}

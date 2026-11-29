@@ -118,10 +118,9 @@ function catConfig(c){
  if(c.id==='bottom-split'||c.id==='bottom-three')return {columns:state.mobile?(c.id==='bottom-three'?2:1):Number(c.pcColumns||(c.id==='bottom-three'?4:2)),perPage:Math.max(1,Number(state.mobile?c.mobilePerPage||10:c.pcPerPage||10))};
  const k=layoutKey(c),d=defaults[k]||{pcColumns:4,pcPerPage:16,mobileColumns:2,mobilePerPage:10};
  const configured=state.mobile?Number(c.mobilePerPage||d.mobilePerPage):Number(c.pcPerPage||d.pcPerPage);
- const slowCap=k==='profile'?8:k==='floating-banner'?10:k==='four-cut'?6:8;
  return {
   columns:state.mobile?Number(c.mobileColumns||d.mobileColumns):Number(c.pcColumns||d.pcColumns),
-  perPage:SLOW_NETWORK?Math.max(4,Math.min(configured,slowCap)):configured
+  perPage:Math.max(1,configured)
  }
 }
 function visibleCats(){
@@ -653,7 +652,7 @@ async function renderPortfolioCategory(id,scroll,loadRemote=true){
   data.page=Math.min(Math.max(1,data.page||1),pages);
   items=items.slice((data.page-1)*cfg.perPage,data.page*cfg.perPage)
  }
- if(typeOn&&data.filter!=='ALL'&&!filterValues.includes(data.filter)){data.filter='ALL';data.page=1;if(data.remote)return renderPortfolioCategory(id,scroll,true)}
+ if(typeOn&&data.filter!=='ALL'&&!filterValues.includes(data.filter)){data.filter='ALL';data.page=1;return renderPortfolioCategory(id,false,data.remote)}
  if((data.filter||'ALL')==='ALL'&&Number(data.total??items.length)===0){
   sec.hidden=true;
   sec.innerHTML='';
@@ -687,7 +686,7 @@ async function renderPortfolioCategory(id,scroll,loadRemote=true){
  sec.removeAttribute('aria-busy');
  refreshVisiblePortfolioCategoryEdges();
  sendDetailedSectionMap();requestHeight();
- if(scroll)scrollToElement(sec)
+ if(scroll&&!sec.closest('#portfolioAllSections'))scrollToElement(sec)
 }
 function refreshVisiblePortfolioCategoryEdges(){
  const sections=qsa('.v2-portfolio-category');
@@ -702,7 +701,7 @@ function groupForPortfolioId(id){return ['bottom-split','bottom-three','bottom-b
 function drawPortfolioMenu(){
  const el=$('#portfolioCategoryMenu');if(!el)return;
  el.innerHTML=portfolioGroups.map(x=>'<button type="button" data-portfolio-group="'+esc(x.id)+'" aria-pressed="'+String(x.id===selectedPortfolioGroup)+'" class="'+(x.id===selectedPortfolioGroup?'is-active':'')+'">'+esc(x.label)+'</button>').join('');
- el.querySelectorAll('button').forEach(b=>b.onclick=()=>selectPortfolioGroup(b.dataset.portfolioGroup,true))
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>renderPortfolio(b.dataset.portfolioGroup,true))
 }
 async function selectPortfolioGroup(id,explicit=false,filter='ALL'){
  const group=portfolioGroups.find(x=>x.id===id);if(!group)return;
@@ -720,18 +719,19 @@ async function selectPortfolioGroup(id,explicit=false,filter='ALL'){
  else await load();
  announceActive('portfolio')
 }
-async function renderPortfolio(){
+async function renderPortfolio(requestedGroup='',explicit=false){
  const root=$('#portfolioAllSections');if(!root)return;
  const section=$('#portfolioAllSectionV2');
  section.hidden=false;
  let menu=$('#portfolioCategoryMenu');if(!menu){menu=document.createElement('nav');menu.id='portfolioCategoryMenu';menu.className='v2-portfolio-menu';menu.setAttribute('aria-label','포트폴리오 카테고리');root.before(menu)}
  const version=++portfolioRenderVersion;
- if(!portfolioGroups.length){menu.innerHTML='';root.innerHTML='<p class="v2-loading">최신 포트폴리오를 불러오는 중…</p>'}
- let index;
- try{index=await api('/api/public/portfolio-index?fresh='+Date.now());if(!Array.isArray(index))throw Error('Invalid portfolio index')}
+ if(!portfolioGroups.length||requestedGroup){if(requestedGroup){selectedPortfolioGroup=requestedGroup;drawPortfolioMenu()}else menu.innerHTML='';root.innerHTML='<p class="v2-loading">최신 포트폴리오를 불러오는 중…</p>'}
+ let index,live;
+ try{live=await api('/api/public/portfolio-index?format=gallery&fresh='+Date.now());index=Array.isArray(live)?live:live?.items;if(!Array.isArray(index))throw Error('Invalid portfolio index')}
  catch(e){if(version!==portfolioRenderVersion)return;menu.innerHTML='';root.innerHTML='<div class="v2-load-failed"><p>최신 포트폴리오를 불러오지 못했습니다.</p><button type="button" class="v2-group-load">다시 불러오기</button></div>';root.querySelector('button').onclick=()=>renderPortfolio();requestHeight();return}
  if(version!==portfolioRenderVersion)return;
  state.portfolioIndex=index;state.portfolio.clear();
+ if(Array.isArray(live?.categories))state.settings={...state.settings,portfolioCategories:live.categories,portfolioMeta:live.portfolioMeta||{}};
  const cats=(state.settings?.portfolioCategories||[]).filter(c=>c.enabled!==false&&!c.hiddenLegacy);
  for(const cat of cats){
   const items=index.filter(x=>logicalPublicPortfolioId(x)===cat.id);
@@ -743,7 +743,7 @@ async function renderPortfolio(){
  portfolioGroups=publicGroupOrder.map(([id,label])=>({id,label,ids:id==='bottom'?bottomIds:state.portfolio.has(id)?[id]:[]})).filter(x=>x.ids.length);
  for(const [id,d] of state.portfolio)if(!portfolioGroups.some(x=>x.ids.includes(id)))portfolioGroups.push({id,label:d.cat.label,ids:[id]});
  if(!portfolioGroups.length){selectedPortfolioGroup='';menu.innerHTML='';root.innerHTML='<p class="v2-loading">현재 공개된 포트폴리오가 없습니다.</p>';sendDetailedSectionMap();requestHeight();return}
- await selectPortfolioGroup(portfolioGroups.some(x=>x.id===selectedPortfolioGroup)?selectedPortfolioGroup:portfolioGroups[0].id,false);
+ await selectPortfolioGroup(portfolioGroups.some(x=>x.id===selectedPortfolioGroup)?selectedPortfolioGroup:portfolioGroups[0].id,explicit);
  announceNavData();
 }
 
@@ -1118,7 +1118,7 @@ function requestHeight(){
  },100)
 }
 function scrollToElement(el){
- if(!el)return;
+ if(!el||el.hidden||!el.getClientRects().length)return;
  const offset=Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY-8));
  let sent=false;
  try{if(window.parent!==window){window.parent.postMessage({type:'artmug-scroll-request',offset,role:document.body.classList.contains('artmug-part-inquiry')?'inquiry':document.body.classList.contains('artmug-part-portfolio')?'portfolio':'full'},'*');sent=true}}catch{}

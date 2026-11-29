@@ -688,7 +688,7 @@ function renderScheduleAdmin(){
   if(!$('scheduleFields'))return;
   const mode=['start','deadline','custom'].includes(S.scheduleMode)?S.scheduleMode:'start';
   const extras=ensureScheduleExtras();
-  const scheduleDateColor=normalizeHex6(S.scheduleDateColor)||'#4E9BC6';
+  const scheduleDateColor=normalizeHex6(S.scheduleDateColor)||'#78964F';
   $('scheduleFields').innerHTML=`
     <div class="wide schedule-admin-top">
       <label class="toggle schedule-enabled-toggle"><input id="scheduleEnabled" type="checkbox" ${S.scheduleEnabled!==false?'checked':''}> 작업 일정 안내 표시</label>
@@ -1449,8 +1449,8 @@ function renderNotices(){
       <div class="notice-rich-toolbar">
         <span class="muted">선택 문구 서식</span>
         <button type="button" class="ghost admin-compact" data-notice-format="bold" data-notice-i="${i}">굵게</button>
-        <label class="notice-color-tool">글자색 <input type="color" data-notice-color="${i}" value="${(normalizeHex6(x.editorColor)||'#327CAA').toLowerCase()}"></label>
-        <label class="notice-hex-tool">HEX <input type="text" data-notice-hex="${i}" value="${normalizeHex6(x.editorColor)||'#327CAA'}" inputmode="text" autocomplete="off" spellcheck="false" maxlength="7"></label>
+        <label class="notice-color-tool">글자색 <input type="color" data-notice-color="${i}" value="${(normalizeHex6(x.editorColor)||'#58703A').toLowerCase()}"></label>
+        <label class="notice-hex-tool">HEX <input type="text" data-notice-hex="${i}" value="${normalizeHex6(x.editorColor)||'#58703A'}" inputmode="text" autocomplete="off" spellcheck="false" maxlength="7"></label>
         <button type="button" class="ghost admin-compact notice-eyedropper" data-notice-eyedropper="${i}" ${'EyeDropper' in window?'':'hidden'}>스포이드</button>
         <button type="button" class="ghost admin-compact" data-notice-format="defaultColor" data-notice-i="${i}">기본색</button>
         <button type="button" class="ghost admin-compact" data-notice-format="clear" data-notice-i="${i}">강조 해제</button>

@@ -57,7 +57,7 @@
 .quote-preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .quote-preview-head strong{font-size:13px}
 .quote-preview{min-height:240px;font-size:12.5px;line-height:1.75;background:var(--surface)}
-#copyQuote.is-copied{background:var(--accent);color:#fff}
+#copyQuote.is-copied{background:var(--accent);color:#3D4834}
 @media(max-width:900px){.quote-pricing{grid-template-columns:1fr}.quote-builder{grid-template-columns:1fr}}
 @media(max-width:720px){.quote-custom-row{grid-template-columns:1fr}.quote-preview-head{align-items:stretch;flex-direction:column}.quote-price-edit-row{grid-template-columns:minmax(0,1fr) 112px auto}}
 
@@ -1222,7 +1222,7 @@
   height:26px;
   border-radius:999px;
   background:#B8D58B;
-  color:#fff;
+  color:#3D4834;
   font-size:11px;
   font-weight:700;
   line-height:1;
@@ -2715,7 +2715,7 @@
 .availability-admin-status.is-reserved{
   background:#B8D58B;
   border-color:#B8D58B;
-  color:#fff;
+  color:#3D4834;
 }
 .availability-admin-status.is-unset{
   background:#fff;
@@ -2806,7 +2806,7 @@
 .availability-admin-day.is-reserved{
   background:#B8D58B;
   border-color:#B8D58B;
-  color:#fff;
+  color:#3D4834;
 }
 .availability-admin-day.is-today{
   border-color:#78964F;
@@ -2849,7 +2849,7 @@
 .availability-calendar-admin-block .primary-button{
   background:#B8D58B!important;
   border-color:#B8D58B!important;
-  color:#fff!important;
+  color:#3D4834!important;
 }
 @media(max-width:720px){
   .availability-calendar-admin{

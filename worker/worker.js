@@ -6,7 +6,7 @@ if(p==='/health')return cors(json({ok:true,version:'1.1.0',vars:{owner:!!env.GIT
 if(p==='/auth/login'&&req.method==='POST')return passwordLogin(req,env);if(p==='/auth/logout'&&req.method==='POST')return logout(req,env);
 if(p==='/api/public/settings'){const settings=env.GITHUB_TOKEN?await ghJson(env,env.GITHUB_TOKEN,SETTINGS).catch(()=>publicJson(env,SETTINGS)):await publicJson(env,SETTINGS);return cors(json({settings:sanitizePublicSettings(settings)},200,{'Cache-Control':'no-store'}),req,env);}
 if(p==='/api/public/catalog')return cors(await publicCatalog(env),req,env);
-if(p==='/api/public/portfolio-index')return cors(await publicPortfolioIndex(env),req,env);
+if(p==='/api/public/portfolio-index')return cors(await publicPortfolioIndex(env,u),req,env);
 if(p==='/api/public/portfolio')return cors(await publicPortfolio(u,env),req,env);
 if(p==='/api/public/presets')return cors(await publicPresets(u,env),req,env);
 if(p==='/api/public/nav-summary')return cors(await publicNavSummary(env),req,env);
@@ -120,7 +120,7 @@ async function publicCatalog(env){
     presetIndex:Array.isArray(presetIndex)?presetIndex:[]
   },200,{'Cache-Control':'no-store, no-cache, must-revalidate, max-age=0'})
 }
-async function publicPortfolioIndex(env){
+async function publicPortfolioIndex(env,u){
   const token=env.GITHUB_TOKEN||'';
   const [s,idx]=await Promise.all([
     token?ghJson(env,token,SETTINGS):publicJson(env,SETTINGS),
@@ -128,7 +128,9 @@ async function publicPortfolioIndex(env){
   ]);
   const cats=(s.portfolioCategories||[]).filter(c=>c.enabled!==false&&!c.hiddenLegacy),allowed=new Set(cats.map(c=>String(c.id||''))),meta=s.portfolioMeta&&typeof s.portfolioMeta==='object'?s.portfolioMeta:{};
   const items=(Array.isArray(idx)?idx:[]).filter(x=>{if(!x||!x.file||x.enabled===false||(meta[x.file]||{}).enabled===false||!['gif','png','jpg','jpeg','webp'].includes(ext(x.file)))return false;const id=String(x.category||'');if(/^profile(?:-|$)/.test(id))return allowed.has('profile');if(id==='bottom-split'&&Number(x.width)===720&&Number(x.height)===450)return allowed.has('bottom-three');return allowed.has(id)});
-  return json(sortPortfolioBySavedOrder(items,s.portfolioOrder,idx),200,{'Cache-Control':'no-store, no-cache, must-revalidate, max-age=0'})
+  const sorted=sortPortfolioBySavedOrder(items,s.portfolioOrder,idx);
+  const payload=u?.searchParams.get('format')==='gallery'?{items:sorted,categories:cats,portfolioMeta:Object.fromEntries(sorted.map(x=>[x.file,{enabled:true,profileType:meta[x.file]?.profileType,bannerType:meta[x.file]?.bannerType,featured:meta[x.file]?.featured===true}]))}:sorted;
+  return json(payload,200,{'Cache-Control':'no-store, no-cache, must-revalidate, max-age=0'})
 }
 async function publicPortfolio(u,env){
   const cat=u.searchParams.get('category')||'profile';
