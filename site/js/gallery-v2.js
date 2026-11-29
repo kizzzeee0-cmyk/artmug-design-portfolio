@@ -667,7 +667,9 @@ async function renderPortfolioCategory(id,scroll,loadRemote=true){
  const typeButtonLabel=v=>v==='ALL'?'전체':(k==='profile'?'움짤프사 '+v+' · '+String(guide[v]?.title||v):'TYPE '+v+' · '+String(guide[v]?.title||v));
  const controls=typeOn?'<div class="v2-type-filter">'+filterValues.map(v=>'<button type="button" data-v2-filter="'+id+':'+v+'" class="'+((data.filter||'ALL')===v?'is-active':'')+'">'+esc(typeButtonLabel(v))+'</button>').join('')+'</div>':'';
  sec.hidden=false;
- sec.innerHTML='<div class="v2-cat-head"><h3>'+esc(cat.displayLabel||cat.label)+'</h3>'+controls+'</div>'+guideHtml(cat)+
+ const isBottom=['bottom-split','bottom-three','bottom-banner'].includes(k);
+ const heading=isBottom?'<div class="v2-cat-head v2-bottom-heading"><h3>'+esc(cat.displayLabel||cat.label)+'</h3>'+controls+'</div>':controls?'<div class="v2-cat-head v2-filter-only">'+controls+'</div>':'';
+ sec.innerHTML=heading+guideHtml(cat)+
   '<div class="v2-cat-grid v2-layout-'+k+' '+(k==='bottom-split'?'is-bottom-split':'')+'" style="--v2-cols:'+cfg.columns+'">'+items.map(x=>itemCard(x,cat)).join('')+'</div>'+
   pagination(id,pages,data.page);
  const grid=sec.querySelector('.v2-cat-grid');if(grid&&(k==='bottom-split'||k==='bottom-three')){grid.classList.remove('is-bottom-split');grid.classList.add('v2-size-separated');grid.querySelectorAll('.v2-work-card').forEach(card=>splitCardLabel(card,k==='bottom-three'?'three':'six'))}

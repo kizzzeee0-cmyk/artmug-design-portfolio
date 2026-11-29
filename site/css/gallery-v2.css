@@ -52,7 +52,7 @@
   max-height:205px;
   overflow:hidden;
   border-radius:14px;
-  background:#f8fcfe;
+  background:#F7F9F3;
 }
 .v2-showcase-media img{
   display:block;
@@ -186,7 +186,7 @@
   padding:9px 10px;
   border:1px solid rgba(184,213,139,.2);
   border-radius:12px;
-  background:#fbfeff;
+  background:#FBFCF8;
 }
 .v2-type-guide-item img{width:64px;height:48px;object-fit:contain;border-radius:8px}
 .v2-type-guide-item strong{font-size:11px}
@@ -444,7 +444,7 @@ body.artmug-part-portfolio #inquirySection{
   min-height:155px;
   border:1px dashed #DCE5D2;
   border-radius:14px;
-  background:#f9fcfe;
+  background:#F7F9F3;
   color:#7a8274;
   font-size:13px;
 }
@@ -568,7 +568,7 @@ body.artmug-part-portfolio #inquirySection{
   margin:0;
   padding:14px 10px;
   text-align:center;
-  background:#f7fbfe;
+  background:#F7F9F3;
   border:1px dashed #DCE5D2;
   border-radius:10px;
   color:#68725E;
@@ -956,7 +956,7 @@ body.artmug-part-portfolio #inquirySection{
   min-height:0;
   overflow:hidden;
   border-radius:10px;
-  background:#f8fcfe;
+  background:#F7F9F3;
 }
 .v2-fixed-pair-image img{
   display:block;
@@ -1566,7 +1566,7 @@ body.artmug-part-portfolio #inquirySection{
   aspect-ratio:var(--fixed-aspect,1/1);
   overflow:hidden;
   border-radius:12px;
-  background:#f7fbfe;
+  background:#F7F9F3;
 }
 .seasonal-fixed-thumb img{
   display:block;
@@ -1958,7 +1958,7 @@ body.artmug-part-portfolio #inquirySection{
   overflow:hidden;
   border:1px solid #eaf2dd;
   border-radius:14px;
-  background:#f9fcfe;
+  background:#F7F9F3;
 }
 .fixed-product-preview-media img{
   display:block;
@@ -2007,7 +2007,7 @@ body.artmug-part-portfolio #inquirySection{
   min-width:0;
   padding:14px;
   border-radius:16px;
-  background:#fbfdfe;
+  background:#FBFCF8;
 }
 .fixed-product-option-group h4{
   margin:0 0 10px;
@@ -2066,7 +2066,7 @@ body.artmug-part-portfolio #inquirySection{
   margin:14px 0 0;
   padding:10px 12px;
   border-radius:12px;
-  background:#f8fbfd;
+  background:#F7F9F3;
   color:#68725E;
   font-size:11px;
   line-height:1.55;
@@ -3457,7 +3457,7 @@ body.artmug-part-portfolio #inquirySection{
   border-radius:50%!important;
   overflow:hidden!important;
   display:block!important;
-  background:#f5f9fc!important;
+  background:#F7F9F3!important;
   border:1px solid #dce5d2!important;
 }
 .v2-preset-color-thumb img{
@@ -4195,7 +4195,7 @@ body.v2-fixed-detail-open{
   padding:9px 12px!important;
   border:1px solid #dce5d2!important;
   border-radius:12px!important;
-  background:#fbfdff!important;
+  background:#F7F9F3!important;
 }
 .v2-fixed-detail-note{
   max-width:720px;
@@ -4574,7 +4574,7 @@ body.v2-fixed-detail-open{
   padding:9px 12px;
   border:1px solid #dce5d2;
   border-radius:12px;
-  background:#f7fbfd;
+  background:#F7F9F3;
   color:#68725e;
   text-align:center;
 }
@@ -4775,7 +4775,7 @@ body.v2-fixed-detail-open{
 
 /* Slow GIF placeholder: preserve a visible card while the real animation is queued. */
 .v2-work-card.is-profile .v2-media:has(img.is-gif-paused){
-  background:#f5fafd;
+  background:#F7F9F3;
   border:1px solid rgba(184,213,139,.16);
 }
 .v2-work-card.is-profile img.is-gif-paused{
@@ -4794,7 +4794,7 @@ body.v2-fixed-detail-open{
   padding:9px 12px;
   border:1px solid rgba(184,213,139,.28);
   border-radius:13px;
-  background:#f8fcfe;
+  background:#F7F9F3;
   color:#68725E;
   font-size:11px;
   line-height:1.45;
@@ -4861,3 +4861,13 @@ body.v2-fixed-detail-open{
 .work-schedule-unified .schedule-message-box{background:#EAF2DD!important;padding:10px 14px!important;border-radius:10px!important}
 
 .v2-size-separated.v2-layout-bottom-split .v2-media,.v2-size-separated.v2-layout-bottom-three .v2-media,.v2-layout-soop-banner-set .v2-media{height:auto!important;min-height:0!important}.v2-size-separated.v2-layout-bottom-split .v2-media{aspect-ratio:1440/450!important}.v2-size-separated.v2-layout-bottom-three .v2-media{aspect-ratio:720/450!important}.v2-layout-soop-banner-set .v2-media{aspect-ratio:16/9!important}.v2-size-separated .v2-media img,.v2-layout-soop-banner-set .v2-media img{object-fit:contain!important;width:100%!important;height:100%!important}
+
+/* No repeated category heading. Lower banners retain only a simple left-aligned section label. */
+#portfolioAllSections .v2-cat-head.v2-filter-only{margin:0 0 12px!important;gap:0!important}
+#portfolioAllSections .v2-cat-head.v2-bottom-heading{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:9px!important;margin:0 0 14px!important;text-align:left!important}
+#portfolioAllSections .v2-cat-head.v2-bottom-heading h3{display:flex!important;align-items:center!important;align-self:flex-start!important;justify-content:flex-start!important;gap:9px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#3D4834!important;font-size:18px!important;font-weight:650!important;line-height:1.35!important;text-align:left!important}
+#portfolioAllSections .v2-cat-head.v2-bottom-heading h3::before{content:"";display:block;width:5px;height:21px;border-radius:3px;background:#B8D58B;flex:0 0 5px}
+#portfolioAllSections .v2-cat-head.v2-bottom-heading .v2-type-filter{align-self:flex-start!important;justify-content:flex-start!important}
+#portfolioAllSections .v2-pagination .v2-page-arrow,#portfolioAllSections .v2-pagination .v2-page-counter{color:#58703A!important}
+#portfolioAllSections .v2-type-filter button.is-active,#portfolioAllSections .v2-pagination button.is-active{color:#3D4834!important}
+@media(max-width:680px){#portfolioAllSections .v2-cat-head.v2-bottom-heading h3{font-size:15px!important}#portfolioAllSections .v2-cat-head.v2-bottom-heading h3::before{height:17px;width:4px;flex-basis:4px}}

@@ -58,7 +58,7 @@ body{
   padding:5px 9px;
   border:1px solid #dce5d2;
   border-radius:999px;
-  background:#f9fcfe;
+  background:#F7F9F3;
   color:#68725e;
   font-size:9.5px;
   font-weight:700;
@@ -75,7 +75,7 @@ body{
 }
 .quick-work-status[data-status="sleeping"] .quick-work-status-dot{background:#a6c477}
 .quick-work-status[data-status="sleeping"] .quick-work-status-badge{
-  background:#f7fafc;
+  background:#F7F9F3;
   color:#68725e
 }
 
@@ -219,7 +219,7 @@ body{
 .quick-top-button:hover,
 .quick-top-button:focus-visible{
   border-color:#b8d58b;
-  background:#f7fbfe;
+  background:#F7F9F3;
   outline:none
 }
 .quick-top-content{
@@ -627,7 +627,7 @@ body{
 }
 .quick-inquiry-button .quick-nav-icon{
   border-color:#dce5d2!important;
-  background:#f8fcfe!important;
+  background:#F7F9F3!important;
   color:#78964f!important;
   box-shadow:none!important;
 }
@@ -2129,7 +2129,7 @@ body{
 .quick-inquiry-button:not(.is-active):hover,
 .quick-inquiry-button:not(.is-active):focus-visible{
   border-color:var(--quick-inquiry-line)!important;
-  background:#f7fbfe!important;
+  background:#F7F9F3!important;
   color:var(--quick-inquiry-text)!important;
   outline:none!important;
 }
@@ -2575,7 +2575,24 @@ body{
   .quick-shell{padding-top:0!important}
   .quick-connector-line{top:17px!important}
 }
-.quick-shell{background:#fff!important;border:1px solid #DCE5D2;border-radius:16px;box-shadow:0 4px 16px rgba(61,72,52,.09);z-index:20;padding:36px 7px 10px!important;backdrop-filter:none!important}.quick-inquiry-button{background:#B8D58B!important;color:#3D4834!important}.quick-inquiry-button *{color:#3D4834!important}.quick-inquiry-button:hover{background:#A6C477!important}.quick-nav-button[data-target="portfolio"] svg{stroke:currentColor}.quick-nav-button.is-active{background:#EAF2DD!important;color:#3D4834!important}</style>
+.quick-shell{background:#fff!important;border:1px solid #DCE5D2;border-radius:16px;box-shadow:0 4px 16px rgba(61,72,52,.09);z-index:20;padding:36px 7px 10px!important;backdrop-filter:none!important}.quick-inquiry-button{background:#B8D58B!important;color:#3D4834!important}.quick-inquiry-button *{color:#3D4834!important}.quick-inquiry-button:hover{background:#A6C477!important}.quick-nav-button[data-target="portfolio"] svg{stroke:currentColor}.quick-nav-button.is-active{background:#EAF2DD!important;color:#3D4834!important}
+/* Keep the entire navigation inside its opaque white panel. */
+body{padding:2px 3px 5px!important;justify-content:center!important;overflow-x:hidden!important}
+nav.quick-shell{width:100%!important;max-width:190px!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:8px!important;left:0!important;transform:none!important;border:1px solid #DCE5D2!important;background:#fff!important}
+nav.quick-shell::before{display:none!important}
+nav.quick-shell .quick-connector-line{left:28px!important;top:28px!important;bottom:27px!important;width:1.5px!important;transform:none!important;background:#D6E7BD!important}
+nav.quick-shell .nav-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;transform:none!important;gap:5px!important}
+nav.quick-shell .quick-nav-button,nav.quick-shell .quick-inquiry-button{display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;align-items:center!important;justify-content:start!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:43px!important;margin:0!important;padding:3px 4px!important;gap:5px!important;transform:none!important;position:relative!important;left:auto!important;box-shadow:none!important;border-radius:12px!important;box-sizing:border-box!important}
+nav.quick-shell .quick-nav-icon,nav.quick-shell .quick-inquiry-button .quick-nav-icon{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important;flex-basis:32px!important;margin:0!important;transform:none!important;justify-self:center!important;color:#58703A!important;box-shadow:none!important}
+nav.quick-shell .quick-nav-icon svg,nav.quick-shell .quick-inquiry-button .quick-nav-icon svg{width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;max-width:19px!important;max-height:19px!important}
+nav.quick-shell .quick-nav-label,nav.quick-shell .quick-nav-button.is-active .quick-nav-label,nav.quick-shell .quick-inquiry-button.is-active .quick-nav-label,nav.quick-shell .quick-inquiry-button:not(.is-active) .quick-nav-label{color:#3D4834!important;min-width:0!important;max-width:100%!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:anywhere!important;font-size:12px!important;font-weight:550!important;line-height:1.3!important;padding:0!important;margin:0!important;transform:none!important}
+nav.quick-shell .quick-nav-button.is-active{background:#EAF2DD!important;border-color:#B8D58B!important;color:#3D4834!important}
+nav.quick-shell .quick-inquiry-button{background:#B8D58B!important;border-color:#B8D58B!important;margin-top:3px!important;color:#3D4834!important}
+nav.quick-shell .quick-inquiry-button:hover,nav.quick-shell .quick-inquiry-button.is-active{background:#A6C477!important;border-color:#78964F!important}
+nav.quick-shell .quick-top-wrap{width:38px!important;min-width:38px!important;max-width:38px!important;min-height:36px!important;margin:7px 0 0 4px!important;padding:0!important;transform:none!important}
+nav.quick-shell .quick-top-button{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important;margin:0!important;transform:none!important;color:#58703A!important;box-shadow:none!important}
+@media(max-width:165px){nav.quick-shell{padding:6px!important}nav.quick-shell .quick-nav-button,nav.quick-shell .quick-inquiry-button{grid-template-columns:34px minmax(0,1fr)!important;gap:3px!important;padding:3px 2px!important}nav.quick-shell .quick-nav-label,nav.quick-shell .quick-nav-button.is-active .quick-nav-label,nav.quick-shell .quick-inquiry-button.is-active .quick-nav-label,nav.quick-shell .quick-inquiry-button:not(.is-active) .quick-nav-label{font-size:11px!important}nav.quick-shell .quick-connector-line{left:24px!important}nav.quick-shell .quick-top-wrap{margin-left:0!important}}
+</style>
 </head>
 <body>
 <nav class="quick-shell" aria-label="페이지 빠른 이동">
