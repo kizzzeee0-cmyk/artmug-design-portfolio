@@ -1150,6 +1150,7 @@
     "preset/fixed-store-profile/20261019200325-1fyw724119hahl-background__5_.gif"
   ],
   "portfolioOrder": [
+    "portfolio/floating-banner/20261202105440295-1ijbjzx1us6ol1-____________.png",
     "portfolio/floating-banner/20261202105426354-yjkru11f2wd47-______.png",
     "portfolio/profile/20261129210639151-1ruh5sr8qidn1-____.gif",
     "portfolio/bottom-split/20261129152541006-7xhgm317dne2f-_________.png",
@@ -1450,6 +1451,9 @@
       "enabled": true
     },
     "portfolio/floating-banner/20261202105426354-yjkru11f2wd47-______.png": {
+      "enabled": true
+    },
+    "portfolio/floating-banner/20261202105440295-1ijbjzx1us6ol1-____________.png": {
       "enabled": true
     }
   },
