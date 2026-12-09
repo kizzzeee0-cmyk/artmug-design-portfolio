@@ -1644,7 +1644,8 @@
       "2026-12-06": "reserved",
       "2026-12-08": "off",
       "2026-12-09": "reserved",
-      "2026-12-10": "reserved"
+      "2026-12-10": "reserved",
+      "2026-12-11": "reserved"
     },
     "weekendsDefaultOff": true,
     "reservationNotes": {
