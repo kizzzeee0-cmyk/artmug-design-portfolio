@@ -8966,7 +8966,7 @@ body.artmug-part-portfolio .work-schedule-unified,body.artmug-part-portfolio .no
 .work-schedule-unified .availability-day.is-reserved{color:#3D405B!important;background:#C4C9E8!important}
 @media(max-width:680px){.work-schedule-unified>.schedule-heading h2{font-size:20px}.work-schedule-unified .availability-calendar-card{margin-top:12px!important}}
 
-.work-schedule-unified .availability-day.is-available{color:#505B87!important}.work-schedule-unified .availability-day.is-off{color:#656980!important}.work-schedule-unified .availability-day.is-closed{background:#E8EAF3!important;color:#62667D!important;border-color:transparent}
+.work-schedule-unified .availability-day.is-available{color:#505B87!important}.work-schedule-unified .availability-day.is-off{color:#656980!important}.work-schedule-unified .availability-day.is-closed{background:#6D738B!important;color:#FFFFFF!important;border-color:transparent}
 
 /* Restore the integrated schedule and complete the light-green surfaces. */
 .work-schedule-unified>.schedule-card,
@@ -8983,7 +8983,7 @@ body.artmug-part-portfolio .work-schedule-unified,body.artmug-part-portfolio .no
 
 /* Quiet calendar colors and the next-start card. Existing status and date logic is unchanged. */
 .work-schedule-unified .availability-day.is-closed .availability-day-number,
-.work-schedule-unified .availability-day.is-closed .availability-day-status{color:#62667D!important}
+.work-schedule-unified .availability-day.is-closed .availability-day-status{color:#FFFFFF!important}
 .work-schedule-unified .availability-day.is-off{background:#F1F2F8!important;color:#74778C!important}
 .work-schedule-unified .availability-day.is-today{border-color:#6973A3!important}
 #workScheduleUnified{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "start" "calendar";gap:18px;align-items:center}
