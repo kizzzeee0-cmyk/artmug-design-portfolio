@@ -46,7 +46,7 @@
       "title": "작업 일정",
       "description": "작업 기간은 작업 시작일 기준 최대 7일 이내 완료됩니다.",
       "enabled": true,
-      "descriptionRich": "작업 기간은 <span style=\"color:rgb(80, 91, 135)\"><span style=\"color:rgb(237, 228, 245)\"><span style=\"color:rgb(80, 91, 135)\"><strong>작업 시작일 기준 최대 7일 이내</strong></span></span></span> 완료됩니다.",
+      "descriptionRich": "작업 기간은 <span style=\"color:rgb(80, 91, 135)\"><span style=\"color:rgb(237, 239, 248)\"><span style=\"color:rgb(80, 91, 135)\"><strong>작업 시작일 기준 최대 7일 이내</strong></span></span></span> 완료됩니다.",
       "editorColor": "#505B87"
     },
     {
