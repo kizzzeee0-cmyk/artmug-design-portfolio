@@ -8984,7 +8984,7 @@ body.artmug-part-portfolio .work-schedule-unified,body.artmug-part-portfolio .no
 /* Quiet calendar colors and the next-start card. Existing status and date logic is unchanged. */
 .work-schedule-unified .availability-day.is-closed .availability-day-number,
 .work-schedule-unified .availability-day.is-closed .availability-day-status{color:#FFFFFF!important}
-.work-schedule-unified .availability-day.is-off{background:#F1F2F8!important;color:#74778C!important}
+.work-schedule-unified .availability-day.is-off{background:#D8DAE1!important;color:#555B6D!important;border-color:#CDD0D9!important}
 .work-schedule-unified .availability-day.is-today{border-color:#6973A3!important}
 #workScheduleUnified{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "start" "calendar";gap:18px;align-items:center}
 #workScheduleUnified>.schedule-heading{grid-area:heading;margin:0!important}
