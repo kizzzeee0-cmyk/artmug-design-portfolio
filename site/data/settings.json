@@ -933,6 +933,12 @@
           "label": "이름만 변경",
           "price": 2000,
           "quantityField": "nameOnlyChangeQty"
+        },
+        "chekiFanCharacter": {
+          "id": "chekiFanCharacter",
+          "label": "팬캐릭터 그림 추가",
+          "price": 2000,
+          "quantityField": "chekiFanCharacterQty"
         }
       },
       "customOptions": [],
@@ -1023,7 +1029,8 @@
       "option:fast",
       "option:private",
       "signatureType:direct",
-      "design:cheki"
+      "design:cheki",
+      "option:chekiFanCharacter"
     ]
   },
   "presetGroups": [
@@ -1951,9 +1958,9 @@
         "enabled": true,
         "icon": "cheki",
         "conceptLabel": "원하는 디자인 컨셉 및 색상",
-        "colorChangeLabel": "색상 변경",
         "customFields": [],
-        "comingSoon": false
+        "comingSoon": false,
+        "fanCharacterLabel": "팬캐릭터 그림 추가"
       }
     },
     "common": {
