@@ -933,7 +933,7 @@ function v3QtyHtml(fieldKey,label,value){
   const n=Math.max(0,Math.floor(Number(value||0)));
   return '<div class="inquiry-qty-row inquiry-v3-qty-row"><span class="inquiry-qty-label">'+htmlAttr(label)+'</span><div class="inquiry-qty-control">'+
     '<button type="button" class="inquiry-qty-button" data-qty-field="'+htmlAttr(fieldKey)+'" data-qty-delta="-1" aria-label="'+htmlAttr(label)+' 수량 감소">−</button>'+
-    '<input class="inquiry-qty-input" data-field="'+htmlAttr(fieldKey)+'" data-v3-field="'+htmlAttr(fieldKey==='textChangeQty'?'banner.textChangeQty':fieldKey==='sameDesignColorChangeQty'?'fourCut.colorChangeQty':fieldKey==='chekiColorChangeQty'?'cheki.colorChangeQty':fieldKey)+'" type="number" min="0" step="1" inputmode="numeric" value="'+n+'" aria-label="'+htmlAttr(label)+' 수량">'+
+    '<input class="inquiry-qty-input" data-field="'+htmlAttr(fieldKey)+'" data-v3-field="'+htmlAttr(fieldKey==='textChangeQty'?'banner.textChangeQty':fieldKey==='sameDesignColorChangeQty'?'fourCut.colorChangeQty':fieldKey==='chekiFanCharacterQty'?'cheki.fanCharacterQty':fieldKey)+'" type="number" min="0" step="1" inputmode="numeric" value="'+n+'" aria-label="'+htmlAttr(label)+' 수량">'+
     '<button type="button" class="inquiry-qty-button" data-qty-field="'+htmlAttr(fieldKey)+'" data-qty-delta="1" aria-label="'+htmlAttr(label)+' 수량 증가">+</button>'+
   '</div></div>'
 }
@@ -986,7 +986,7 @@ function renderV3ChekiCard(card,design,state){
       v3FieldHtml({id:'concept',label:design.conceptLabel||'원하는 디자인 컨셉 및 색상',type:'textarea',required:false,placeholder:S?.conceptPlaceholder||'',wide:true},'cheki',rid,state)+
     '</div>'+
     '<div class="inquiry-v3-design-options">'+
-      v3QtyHtml('chekiColorChangeQty',design.colorChangeLabel||'색상 변경',v3Value(state,'cheki.colorChangeQty',0))+
+      v3QtyHtml('chekiFanCharacterQty',inquiryOption('chekiFanCharacter',design.fanCharacterLabel||'팬캐릭터 그림 추가').label,v3Value(state,'cheki.fanCharacterQty',0))+
     '</div>';
   (design.customFields||[]).filter(x=>x.enabled!==false).forEach(field=>{html+=v3FieldHtml({...field,required:false},'cheki.custom',rid,state)});
   return html+'</section>'
@@ -1154,7 +1154,7 @@ function readRequestValues(card){
     profileChangeQty:Math.max(0,Number((q('[data-field="profileChangeQty"]')||{}).value||v3['profile.change.fullQty']||0)),
     textChangeQty:Math.max(0,Number((q('[data-field="textChangeQty"]')||{}).value||v3['banner.textChangeQty']||0)),
     sameDesignColorChangeQty:Math.max(0,Number((q('[data-field="sameDesignColorChangeQty"]')||{}).value||v3['fourCut.colorChangeQty']||0)),
-    chekiColorChangeQty:Math.max(0,Number((q('[data-field="chekiColorChangeQty"]')||{}).value||v3['cheki.colorChangeQty']||0)),
+    chekiFanCharacterQty:Math.max(0,Number((q('[data-field="chekiFanCharacterQty"]')||{}).value||v3['cheki.fanCharacterQty']||0)),
     options:qa('input[data-field="extraOption"]:checked').map(x=>x.value),
     optionIds:qa('input[data-field="extraOption"]:checked').map(x=>x.dataset.quoteOptionId||'').filter(Boolean),
     v3
@@ -1270,9 +1270,9 @@ function selectedInquiryEstimateRows(card){
     const o=inquiryOption(pair[0],pair[0]),qty=Math.max(0,Number(v[pair[1]]||0));
     if(qty>0)rows.push({key:'option:'+o.id,label:o.label,price:o.price,qty,adjustable:false})
   });
-  if(v.chekiColorChangeQty>0){
-    const o=inquiryOption('sameDesignColorChange','색상 변경'),label=String(designs.cheki?.colorChangeLabel||'색상 변경');
-    rows.push({key:'option:'+o.id+':cheki',label:'체키틀 · '+label,price:o.price,qty:v.chekiColorChangeQty,adjustable:false})
+  if(v.chekiFanCharacterQty>0){
+    const o=inquiryOption('chekiFanCharacter','팬캐릭터 그림 추가'),label=o.label;
+    rows.push({key:'option:'+o.id,label:'체키틀 · '+label,price:o.price,qty:v.chekiFanCharacterQty,adjustable:false})
   }
   const workCount=Math.max(1,rows.filter(x=>!String(x.key||'').startsWith('option:')).reduce((sum,x)=>sum+Math.max(1,Number(x.qty||1)),0));
   card.querySelectorAll('input[data-field="extraOption"]:checked').forEach(input=>{
@@ -1434,7 +1434,7 @@ function requestText(card){
     if(type.id==='cheki'){
       const lines=[],concept=v3FormatValue(state['cheki.concept']);
       if(concept)lines.push((design.conceptLabel||'원하는 디자인 컨셉 및 색상')+': '+concept);
-      if(v.chekiColorChangeQty>0)lines.push((design.colorChangeLabel||'색상 변경')+': × '+v.chekiColorChangeQty+'개');
+      if(v.chekiFanCharacterQty>0)lines.push(inquiryOption('chekiFanCharacter',design.fanCharacterLabel||'팬캐릭터 그림 추가').label+': × '+v.chekiFanCharacterQty+'개');
       lines.push(...v3FieldLines(design.customFields,'cheki.custom',state));
       blocks.push('['+(design.label||type.label||'체키틀')+']'+(lines.length?'\n'+lines.join('\n'):''));
       return
