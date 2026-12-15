@@ -14,16 +14,16 @@
       "description": "모든 작업물의 저작권은 키제 작가에게 있으며, AI 활용 및 사전 협의 없는 2차 가공 · 재배포를 금지합니다.",
       "enabled": true,
       "titleRich": "",
-      "descriptionRich": "모든 작업물의 <span style=\"color:rgb(105, 173, 210)\"><strong><span style=\"color:rgb(78, 98, 53)\">저작권은 키제 작가</span></strong></span>에게 있으며, <span style=\"color:rgb(105, 173, 210)\"><strong><span style=\"color:rgb(78, 98, 53)\">AI 활용 및 사전 협의 없는 2차 가공 · 재배포를 금지</span></strong></span>합니다.<span style=\"color:rgb(105, 173, 210)\"><strong><span style=\"color:rgb(71, 85, 105)\"></span></strong></span>",
-      "editorColor": "#4E6235"
+      "descriptionRich": "모든 작업물의 <span style=\"color:rgb(105, 173, 210)\"><strong><span style=\"color:rgb(77, 86, 126)\">저작권은 키제 작가</span></strong></span>에게 있으며, <span style=\"color:rgb(105, 173, 210)\"><strong><span style=\"color:rgb(77, 86, 126)\">AI 활용 및 사전 협의 없는 2차 가공 · 재배포를 금지</span></strong></span>합니다.<span style=\"color:rgb(105, 173, 210)\"><strong><span style=\"color:rgb(71, 85, 105)\"></span></strong></span>",
+      "editorColor": "#4D567E"
     },
     {
       "icon": "🎞️",
       "title": "움짤 프사 파일 전달",
       "description": "움짤프사 제작에 사용될 영상은 GIF가 아닌 MP4 동영상 파일로 전달해 주세요.",
       "enabled": true,
-      "descriptionRich": "움짤프사 제작에 사용될 영상은 <strong><span style=\"color:rgb(95, 189, 236)\"><span style=\"color:rgb(105, 173, 210)\"><span style=\"color:rgb(78, 98, 53)\">GIF가 아닌 MP4 동영상 파일로 전달</span></span></span></strong>해 주세요.",
-      "editorColor": "#4E6235"
+      "descriptionRich": "움짤프사 제작에 사용될 영상은 <strong><span style=\"color:rgb(95, 189, 236)\"><span style=\"color:rgb(105, 173, 210)\"><span style=\"color:rgb(77, 86, 126)\">GIF가 아닌 MP4 동영상 파일로 전달</span></span></span></strong>해 주세요.",
+      "editorColor": "#4D567E"
     },
     {
       "icon": "",
@@ -31,8 +31,8 @@
       "description": "오마카세 요청으로 제작된 디자인을 전면 수정하는 경우 추가 비용이 발생할 수 있으니, 작업 전 원하시는 컨셉과 키워드를 구체적으로 전달해 주세요.",
       "enabled": true,
       "titleRich": "",
-      "descriptionRich": "오마카세 요청으로 제작된 디자인을 전면 수정하는 경우 추가 비용이 발생할 수 있으니, 작업 전<span style=\"color:rgb(105, 173, 210)\"><strong> <span style=\"color:rgb(78, 98, 53)\">원하시는 컨셉과 키워드를 구체적으로 전달</span></strong></span>해 주세요.",
-      "editorColor": "#4E6235"
+      "descriptionRich": "오마카세 요청으로 제작된 디자인을 전면 수정하는 경우 추가 비용이 발생할 수 있으니, 작업 전<span style=\"color:rgb(105, 173, 210)\"><strong> <span style=\"color:rgb(77, 86, 126)\">원하시는 컨셉과 키워드를 구체적으로 전달</span></strong></span>해 주세요.",
+      "editorColor": "#4D567E"
     },
     {
       "icon": "📂",
@@ -46,8 +46,8 @@
       "title": "작업 일정",
       "description": "작업 기간은 작업 시작일 기준 최대 7일 이내 완료됩니다.",
       "enabled": true,
-      "descriptionRich": "작업 기간은 <span style=\"color:rgb(88, 112, 58)\"><span style=\"color:rgb(234, 242, 221)\"><span style=\"color:rgb(88, 112, 58)\"><strong>작업 시작일 기준 최대 7일 이내</strong></span></span></span> 완료됩니다.",
-      "editorColor": "#58703A"
+      "descriptionRich": "작업 기간은 <span style=\"color:rgb(80, 91, 135)\"><span style=\"color:rgb(237, 228, 245)\"><span style=\"color:rgb(80, 91, 135)\"><strong>작업 시작일 기준 최대 7일 이내</strong></span></span></span> 완료됩니다.",
+      "editorColor": "#505B87"
     },
     {
       "icon": "💸",
@@ -1503,7 +1503,7 @@
   },
   "bannerTypeEnabled": false,
   "authorName": "KIZE DESIGN",
-  "scheduleDateColor": "#78964F",
+  "scheduleDateColor": "#6973A3",
   "fixedNotice": "배경 디자인 외 모든 요소는 자유롭게 변경 가능합니다.\n※ 완성된 틀만 별도로 판매하는 방식이 아닌, 해당 디자인을 기반으로 제작해드리는 상품입니다.",
   "fixedProducts": [
     {
