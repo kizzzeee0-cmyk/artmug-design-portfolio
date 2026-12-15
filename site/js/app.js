@@ -418,7 +418,7 @@ function availabilityAutoScheduleDate(s,minimumDate){
 }
 function renderSchedule(s){
   const card=document.querySelector('.schedule-card');
-  const dateColor=/^#[0-9a-f]{6}$/i.test(String(s.scheduleDateColor||''))?String(s.scheduleDateColor).toUpperCase():'#78964F';
+  const dateColor=/^#[0-9a-f]{6}$/i.test(String(s.scheduleDateColor||''))?String(s.scheduleDateColor).toUpperCase():'#6973A3';
   if(card)card.style.setProperty('--schedule-date-color',dateColor);
   const enabled=s.scheduleEnabled!==false;
   const combined=$('workScheduleUnified');if(combined)combined.hidden=!enabled&&s.availabilityCalendar?.enabled!==true;
@@ -456,7 +456,7 @@ function renderSchedule(s){
   $('scheduleText').innerHTML=
     `<span class="schedule-main-line">${main}</span>`+
     (extras.length?`<span class="schedule-extra-lines">${extras.map(x=>`<span class="schedule-extra-line">${htmlAttr(x)}</span>`).join('')}</span>`:'');
-  card?.querySelectorAll('.schedule-date').forEach(el=>el.style.setProperty('color',mode==='start'&&dateColor==='#78964F'?'#3D4834':dateColor,'important'));
+  card?.querySelectorAll('.schedule-date').forEach(el=>el.style.setProperty('color',mode==='start'&&dateColor==='#6973A3'?'#3D405B':dateColor,'important'));
 
 }
 
@@ -511,7 +511,7 @@ function renderAvailabilityCalendar(s){
   const root=$('availabilityCalendar');
   if(!card||!root)return;
   const cfg=s?.availabilityCalendar&&typeof s.availabilityCalendar==='object'?s.availabilityCalendar:{enabled:false,dates:{}};
-  const scheduleDateColor=/^#[0-9a-f]{6}$/i.test(String(s?.scheduleDateColor||''))?String(s.scheduleDateColor).toUpperCase():'#78964F';
+  const scheduleDateColor=/^#[0-9a-f]{6}$/i.test(String(s?.scheduleDateColor||''))?String(s.scheduleDateColor).toUpperCase():'#6973A3';
   card.style.setProperty('--schedule-date-color',scheduleDateColor);
   const enabled=cfg.enabled===true;
   const combined=$('workScheduleUnified');if(combined)combined.hidden=!enabled&&s.scheduleEnabled===false;
