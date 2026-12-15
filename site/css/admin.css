@@ -923,7 +923,7 @@
   padding:0!important;
   border:0!important;
   border-radius:999px!important;
-  background:#DEDDEB!important;
+  background:#DDE1EF!important;
   box-shadow:none!important;
 }
 .admin-page-dot.is-active{
@@ -939,9 +939,9 @@
   height:29px;
   min-height:29px!important;
   padding:0!important;
-  border:1px solid #DEDDEB!important;
+  border:1px solid #DDE1EF!important;
   border-radius:50%!important;
-  background:#F8F6FB!important;
+  background:#F7F8FC!important;
   color:#6973A3!important;
   font-size:22px!important;
   line-height:1!important;
@@ -1297,7 +1297,7 @@
   gap:10px;
   min-height:50px;
   padding:10px 12px;
-  border:1px solid #DEDDEB;
+  border:1px solid #DDE1EF;
   border-radius:13px;
   background:#fff;
 }
@@ -1444,7 +1444,7 @@
   gap:8px;
   flex-wrap:wrap;
   padding:9px 0;
-  border-bottom:1px solid #DEDDEB;
+  border-bottom:1px solid #DDE1EF;
 }
 .seasonal-fixed-cat-row>label:first-child{flex:1 1 190px;max-width:350px}
 .seasonal-fixed-cat-row>.muted{font-size:11px;align-self:center}
@@ -1604,7 +1604,7 @@
   align-items:center;
   gap:8px;
   padding:8px;
-  border:1px solid #EDE4F5;
+  border:1px solid #EDEFF8;
   border-radius:12px;
   background:#fbfdfe;
 }
@@ -1652,7 +1652,7 @@
   gap:6px;
   align-items:end;
   padding:8px;
-  border:1px solid #EDE4F5;
+  border:1px solid #EDEFF8;
   border-radius:11px;
   background:#fbfdfe;
 }
@@ -1767,7 +1767,7 @@
   align-items:center;
   gap:5px;
   padding:4px 7px;
-  border:1px solid #DEDDEB;
+  border:1px solid #DDE1EF;
   border-radius:8px;
   background:rgba(255,255,255,.94);
   color:#656980;
@@ -1783,7 +1783,7 @@
   gap:8px;
   margin-top:2px;
   padding:10px;
-  border-top:1px solid #DEDDEB;
+  border-top:1px solid #DDE1EF;
   background:#fbfdff;
   border-radius:0 0 12px 12px;
 }
@@ -1825,7 +1825,7 @@
   gap:7px;
   align-items:center;
   padding:7px;
-  border:1px solid #DEDDEB;
+  border:1px solid #DDE1EF;
   border-radius:10px;
   background:#fff;
 }
@@ -1834,7 +1834,7 @@
   height:42px;
   border-radius:50%;
   overflow:hidden;
-  border:1px solid #DEDDEB;
+  border:1px solid #DDE1EF;
   background:#f4f8fb;
 }
 .preset-color-thumb img{
@@ -1884,7 +1884,7 @@
   height:18px;
   padding:0 6px;
   border-radius:999px;
-  background:#EDE4F5;
+  background:#EDEFF8;
   color:#AFB7DD;
   font-size:9.5px;
   font-weight:600;
@@ -2193,7 +2193,7 @@
   margin:0 8px 0 0!important;
   padding:0 10px!important;
   border:0!important;
-  border-right:1px solid #DEDDEB!important;
+  border-right:1px solid #DDE1EF!important;
   background:#fff!important;
   color:inherit!important;
   font:inherit!important;
@@ -2518,7 +2518,7 @@
   min-height:30px;
   max-width:100%;
   padding:5px 11px;
-  border:1px solid #DEDDEB;
+  border:1px solid #DDE1EF;
   border-radius:10px;
   background:#fff;
   color:#656980;
@@ -2532,7 +2532,7 @@
   min-width:0!important;
   height:30px!important;
   padding:5px 11px!important;
-  border:1px solid #DEDDEB!important;
+  border:1px solid #DDE1EF!important;
   border-radius:10px!important;
   background:#fff!important;
   color:#656980!important;
@@ -2566,7 +2566,7 @@
   justify-self:end;
   padding:5px 8px;
   border-radius:8px;
-  background:#EDE4F5;
+  background:#EDEFF8;
   color:#6973A3;
   font-size:10.5px;
   font-weight:650;
@@ -2636,7 +2636,7 @@
   display:grid;
   gap:8px;
   padding:10px;
-  border:1px solid #DEDDEB;
+  border:1px solid #DDE1EF;
   border-radius:14px;
   background:#f9fcfe;
 }
@@ -2656,7 +2656,7 @@
   width:30px;
   height:30px;
   padding:0;
-  border:1px solid #DEDDEB;
+  border:1px solid #DDE1EF;
   border-radius:8px;
   background:#fff;
   color:#6973A3;
@@ -2683,13 +2683,13 @@
 }
 #availabilityMultiToggle.is-active{
   border-color:#C4C9E8!important;
-  background:#EDE4F5!important;
+  background:#EDEFF8!important;
   color:#6973A3!important;
 }
 .availability-admin-status{
   min-height:30px;
   padding:0 10px;
-  border:1px solid #DEDDEB;
+  border:1px solid #DDE1EF;
   border-radius:9px;
   background:#fff;
   color:#656980;
@@ -2698,7 +2698,7 @@
   cursor:pointer;
 }
 .availability-admin-status.is-available{
-  background:#EDE4F5;
+  background:#EDEFF8;
   border-color:#DCE0F3;
   color:#6973A3;
 }
@@ -2709,7 +2709,7 @@
 }
 .availability-admin-status.is-off{
   background:#f2f4f5;
-  border-color:#DEDDEB;
+  border-color:#DDE1EF;
   color:#787B90;
 }
 .availability-admin-status.is-reserved{
@@ -2789,8 +2789,8 @@
   pointer-events:none;
 }
 .availability-admin-day.is-available{
-  background:#EDE4F5;
-  border-color:#DEDDEB;
+  background:#EDEFF8;
+  border-color:#DDE1EF;
   color:#6973A3;
 }
 .availability-admin-day.is-closed{
@@ -2821,7 +2821,7 @@
   flex-wrap:wrap;
   gap:6px;
   padding:8px 10px;
-  border:1px solid #DEDDEB;
+  border:1px solid #DDE1EF;
   border-radius:11px;
   background:#f8fcfe;
 }
@@ -2904,7 +2904,7 @@
 }
 .inquiry-v3-admin-broadcast,
 .inquiry-v3-admin-design-card{
-  border:1px solid #DEDDEB;
+  border:1px solid #DDE1EF;
   border-radius:14px;
   background:#fbfdff;
 }
@@ -2927,8 +2927,8 @@
   align-items:end;
   gap:8px;
   padding:11px 12px;
-  border-bottom:1px solid #EDE4F5;
-  background:#F8F6FB;
+  border-bottom:1px solid #EDEFF8;
+  background:#F7F8FC;
 }
 .inquiry-v3-admin-design-title{
   display:grid;
@@ -2972,7 +2972,7 @@
   display:grid;
   gap:8px;
   padding:10px;
-  border:1px solid #DEDDEB;
+  border:1px solid #DDE1EF;
   border-radius:11px;
   background:#fff;
 }
@@ -3004,7 +3004,7 @@
   gap:7px;
   align-items:end;
   padding:8px;
-  border:1px solid #EDE4F5;
+  border:1px solid #EDEFF8;
   border-radius:9px;
   background:#fafcfd;
 }
@@ -3050,7 +3050,7 @@
   margin:0;
   padding:8px 10px;
   border-radius:9px;
-  background:#F8F6FB;
+  background:#F7F8FC;
   font-size:9.5px;
 }
 .fixed-inquiry-fields-admin{
@@ -3107,7 +3107,7 @@
   gap:7px;
   min-width:0;
   padding:7px 8px;
-  border:1px solid #EDE4F5;
+  border:1px solid #EDEFF8;
   border-radius:9px;
   background:#fafcfd;
 }
@@ -3289,7 +3289,7 @@
   gap:4px 8px!important;
   width:100%;
   padding-top:8px;
-  border-top:1px solid #DEDDEB;
+  border-top:1px solid #DDE1EF;
 }
 .availability-reservation-note-editor>span{
   color:#656980;
@@ -3337,7 +3337,7 @@
   display:inline-grid!important;
   place-items:center;
   flex:0 0 34px;
-  border:1px solid #DEDDEB!important;
+  border:1px solid #DDE1EF!important;
   border-radius:10px!important;
   background:#f8fcfe!important;
   color:#656980!important;
@@ -3350,7 +3350,7 @@
 }
 .admin-drag-handle:hover{
   border-color:#C4C9E8!important;
-  background:#EDE4F5!important;
+  background:#EDEFF8!important;
   color:#59638F!important;
 }
 .admin-drag-handle:active,
@@ -3486,4 +3486,4 @@ body.admin-sort-active button:not(.admin-drag-handle){
   }
 }
 
-.admin-tabs,.save-status{background:#fff!important;backdrop-filter:none!important}.admin-tabs .tab.is-active,.admin-shell .primary-button,.admin-shell .order-chip{color:#3D405B!important}.admin-shell .card-in{background:#fff;box-shadow:none;border-color:#DEDDEB}
+.admin-tabs,.save-status{background:#fff!important;backdrop-filter:none!important}.admin-tabs .tab.is-active,.admin-shell .primary-button,.admin-shell .order-chip{color:#3D405B!important}.admin-shell .card-in{background:#fff;box-shadow:none;border-color:#DDE1EF}
