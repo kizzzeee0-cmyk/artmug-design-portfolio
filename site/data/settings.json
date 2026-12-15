@@ -1153,7 +1153,7 @@
     "portfolio/cheki/20261215044113807-y6f7nhxyqkkl-___________________.png",
     "portfolio/top-banner/20261215043944966-1qryi0b9w733g-____________.png",
     "portfolio/cheki/20261207104627154-cVvxzHD0-_____-1.png",
-    "portfolio/cheki/20261206170409834-9wt7o52ori4u-_______.png",
+    "portfolio/cheki/20261215050837755-gb1I-uUe-__s___-1.png",
     "portfolio/profile/20261202174943983-co11yrn1lkiz-___.gif",
     "portfolio/4cutframe/20261202152426933-1snlw6ioc8n2y-_____-3.png",
     "portfolio/bottom-split/20261202105538843-uqwduy1nismsi-_________6__.png",
@@ -1484,9 +1484,6 @@
     "portfolio/profile/20261202174943983-co11yrn1lkiz-___.gif": {
       "enabled": true
     },
-    "portfolio/cheki/20261206170409834-9wt7o52ori4u-_______.png": {
-      "enabled": true
-    },
     "portfolio/cheki/20261207104627154-cVvxzHD0-_____-1.png": {
       "enabled": true
     },
@@ -1494,6 +1491,9 @@
       "enabled": true
     },
     "portfolio/cheki/20261215044113807-y6f7nhxyqkkl-___________________.png": {
+      "enabled": true
+    },
+    "portfolio/cheki/20261215050837755-gb1I-uUe-__s___-1.png": {
       "enabled": true
     }
   },
