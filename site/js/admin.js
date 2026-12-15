@@ -1161,7 +1161,7 @@ function renderInquiryV3DesignCard(id,d,index,total){
   if(id==='cheki'){
    body+='<section class="inquiry-v3-admin-fields-panel"><div class="head"><div><h5>체키틀 기본 항목</h5><p class="muted">체키틀 선택 시 표시할 입력 항목명을 수정합니다.</p></div></div><div class="fields">'+
     '<label>컨셉 항목명<input data-iq3-setting="cheki:conceptLabel" value="'+adminEsc(d.conceptLabel||'원하는 디자인 컨셉 및 색상')+'"></label>'+
-    '<label>색상 변경 옵션명<input data-iq3-setting="cheki:colorChangeLabel" value="'+adminEsc(d.colorChangeLabel||'색상 변경')+'"></label>'+
+    '<label>팬캐릭터 그림 추가 옵션명<input data-cheki-fan-character-label readonly value="'+adminEsc(ensureQuoteConfig().pricingV2.options.chekiFanCharacter.label||'팬캐릭터 그림 추가')+'"><small class="muted">항목명 및 가격은 가격 설정에서 수정합니다.</small></label>'+
    '</div></section>'
   }
   if(id==='signature'){
@@ -1715,6 +1715,7 @@ function ensureQuoteConfig(){
         profileChange:{id:'profileChange',label:'움짤프사 · 이름/움짤 변경',price:3000,quantityField:'profileChangeQty'},
         textImageChange:{id:'textImageChange',label:'배너 · 텍스트/이미지 변경',price:Number(textLegacy?.price||0),quantityField:'textChangeQty'},
         sameDesignColorChange:{id:'sameDesignColorChange',label:'동일 디자인 · 색상 변경',price:0,quantityField:'sameDesignColorChangeQty'},
+    chekiFanCharacter:{id:'chekiFanCharacter',label:'팬캐릭터 그림 추가',price:2000,quantityField:'chekiFanCharacterQty'},
         sameDay:{id:'sameDay',label:'당일마감',price:quoteLegacyFindPrice(q.priceItems.option,'sameDay','당일'),checkboxValue:'당일마감',applyMode:'order'},
         fast:{id:'fast',label:'빠른 마감',price:quoteLegacyFindPrice(q.priceItems.option,'fast','빠른'),checkboxValue:'빠른 마감',applyMode:'order'},
         private:{id:'private',label:'포트폴리오 비공개',price:quoteLegacyFindPrice(q.priceItems.option,'private','비공개'),checkboxValue:'포트폴리오 비공개',applyMode:'order'}
@@ -1807,6 +1808,7 @@ function ensureQuoteConfig(){
     profileChange:{id:'profileChange',label:'움짤프사 · 이름/움짤 변경',price:3000,quantityField:'profileChangeQty'},
     textImageChange:{id:'textImageChange',label:'배너 · 텍스트/이미지 변경',price:0,quantityField:'textChangeQty'},
     sameDesignColorChange:{id:'sameDesignColorChange',label:'동일 디자인 · 색상 변경',price:0,quantityField:'sameDesignColorChangeQty'},
+    chekiFanCharacter:{id:'chekiFanCharacter',label:'팬캐릭터 그림 추가',price:2000,quantityField:'chekiFanCharacterQty'},
     sameDay:{id:'sameDay',label:'당일마감',price:0,checkboxValue:'당일마감',applyMode:'order'},
     fast:{id:'fast',label:'빠른 마감',price:0,checkboxValue:'빠른 마감',applyMode:'order'},
     private:{id:'private',label:'포트폴리오 비공개',price:0,checkboxValue:'포트폴리오 비공개',applyMode:'order'}
@@ -1826,8 +1828,11 @@ function syncQuoteInquiryOptionLabels(target=S){
  const v=ensureInquiryV3(target);
  const banner=q?.options?.textImageChange?.label;
  const four=q?.options?.sameDesignColorChange?.label;
+ const cheki=q?.options?.chekiFanCharacter?.label;
  if(v.designs?.soopBanner&&banner)v.designs.soopBanner.textChangeLabel=String(banner);
  if(v.designs?.fourCut&&four)v.designs.fourCut.colorChangeLabel=String(four);
+ if(v.designs?.cheki&&cheki){v.designs.cheki.fanCharacterLabel=String(cheki);delete v.designs.cheki.colorChangeLabel;}
+ const chekiLabel=document.querySelector('[data-cheki-fan-character-label]');if(chekiLabel&&cheki)chekiLabel.value=String(cheki);
  return target
 }
 function syncQuoteLegacyMirrors(q=ensureQuoteConfig()){
@@ -1923,8 +1928,8 @@ function renderQuoteAdmin(){
   const signatureOrder=(ensureInquiryV3().designs?.signature?.counts||[]).map(x=>String(x.id||'')).filter(Boolean).filter(k=>k!=='custom');
   const signatureKeys=[...new Set([...signatureOrder,'direct',...Object.keys(p.signatureTypes||{})])];
   const signatureRows=signatureKeys.map(k=>quoteAdminRow('signatureTypes',k,p.signatureTypes[k]||{id:k,label:k,price:0},{note:k==='direct'?'갯수 직접입력 시 개당 가격':''})).join('');
-  let optionRows=['nameOnlyChange','profileChange','textImageChange','sameDesignColorChange','sameDay','fast','private']
-    .map(k=>quoteAdminRow('options',k,p.options[k],{applyMode:['sameDay','fast','private'].includes(k)})).join('');
+  let optionRows=['nameOnlyChange','profileChange','textImageChange','sameDesignColorChange','chekiFanCharacter','sameDay','fast','private']
+    .map(k=>quoteAdminRow('options',k,p.options[k],{applyMode:['sameDay','fast','private'].includes(k),tag:k==='chekiFanCharacter'?'체키틀 전용':''})).join('');
   optionRows+=(p.customOptions||[]).map((x,i)=>quoteAdminRow('customOptions',String(i),x,{deleteIndex:i,tag:'사용자 추가',applyMode:true,visibility:true})).join('');
   optionRows+='<button type="button" class="ghost admin-compact quote-add-inline" data-add-qv2-custom>+ 추가 옵션 등록</button>';
   $('quotePricing').innerHTML=
@@ -1972,7 +1977,7 @@ function bindQuoteConfigInputs(){
     const [group,key]=e.dataset.qv2Label.split(':'),x=quoteObjectFor(group,key);
     if(x){
       x.label=e.value;
-      if(group==='options'&&['textImageChange','sameDesignColorChange'].includes(key))syncQuoteInquiryOptionLabels();
+      if(group==='options'&&['textImageChange','sameDesignColorChange','chekiFanCharacter'].includes(key))syncQuoteInquiryOptionLabels();
       renderQuoteBuilder()
     }
   });
@@ -2026,7 +2031,7 @@ function quoteItemsUnordered(){
   Object.entries(p.fourCutTypes||{}).forEach(([k,x])=>out.push({key:'fourCutType:'+k,label:String(x?.label||k),price:quotePriceValue(x?.price)}));
   Object.entries(p.signatureTypes||{}).forEach(([k,x])=>out.push({key:'signatureType:'+k,label:String(x?.label||k),price:quotePriceValue(x?.price)}));
   Object.entries(p.designs||{}).filter(([k])=>!['profile','topBanner','floatingBanner','bottomBanner','fourCut','signature'].includes(k)).forEach(([k,x])=>out.push({key:'design:'+k,label:x.label||k,price:quotePriceValue(x.price)}));
-  ['nameOnlyChange','profileChange','textImageChange','sameDesignColorChange','sameDay','fast','private'].forEach(k=>{const x=p.options[k];out.push({key:'option:'+k,label:x.label,price:quotePriceValue(x.price)})});
+  ['nameOnlyChange','profileChange','textImageChange','sameDesignColorChange','chekiFanCharacter','sameDay','fast','private'].forEach(k=>{const x=p.options[k];out.push({key:'option:'+k,label:k==='chekiFanCharacter'?'체키틀 · '+x.label:x.label,price:quotePriceValue(x.price)})});
   (p.customOptions||[]).forEach(x=>out.push({key:'customOption:'+x.id,label:x.label||'이름 없는 추가 옵션',price:quotePriceValue(x.price)}));
   (p.standaloneItems||[]).forEach(x=>out.push({key:'standalone:'+x.id,label:x.label||'이름 없는 독립 항목',price:quotePriceValue(x.price)}));
   return out
