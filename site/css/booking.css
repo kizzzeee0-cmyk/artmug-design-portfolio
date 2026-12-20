@@ -1,16 +1,15 @@
 /* Shared reservation status colors: amber = awaiting approval; blueberry = confirmed. */
 :root{--booking-blue:#C4C9E8;--booking-blue-text:#3D405B;--booking-pending-bg:#FFF0D9;--booking-pending-text:#805819;--booking-border:#E0E2EC}
 .work-schedule-unified .availability-day.is-pending,.availability-day.is-pending,.availability-admin-day.is-pending,.booking-day.is-pending,.booking-admin-badge.is-pending,.booking-legend .is-pending{background:var(--booking-pending-bg)!important;color:var(--booking-pending-text)!important;border-color:#E7C994!important}
-.booking-picker{position:relative;overflow:visible;margin:12px 0;padding:10px 13px;border:1px solid var(--booking-border);border-radius:12px;background:#fff;display:grid;gap:4px;min-width:0}
+.booking-picker{position:relative;overflow:visible;margin:0;padding:0;border:0;background:transparent;display:grid;gap:4px;min-width:0}
 .booking-picker[hidden],.booking-receipt[hidden],.booking-unread[hidden]{display:none!important}
-.booking-compact-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
-.booking-field-label{color:var(--booking-blue-text);font-size:14px;line-height:1.35;min-width:0}
-.booking-date-trigger{flex:none;display:inline-flex;align-items:center;justify-content:space-between;gap:9px;min-height:36px;padding:6px 10px 6px 12px;border-radius:9px;border:1px solid #D9DDED;background:#F4F5FA;color:var(--booking-blue-text);font:inherit;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap}
+.booking-compact-row{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px;min-width:0}
+.booking-date-trigger{flex:none;display:inline-flex;align-items:center;justify-content:space-between;gap:9px;min-height:34px;padding:5px 10px 5px 11px;border-radius:9px;border:1px solid #D9DDED;background:#fff;color:var(--booking-blue-text);font:inherit;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap}
 .booking-date-trigger:hover,.booking-date-trigger[aria-expanded="true"]{border-color:#929BCF;background:#EDEFF8}
 .booking-date-trigger:focus-visible,.booking-calendar-nav button:focus-visible,.booking-day:focus-visible{outline:2px solid #6973A3;outline-offset:2px}
 .booking-date-trigger:disabled{opacity:.55;cursor:not-allowed}
 .booking-calendar-icon{flex:none;color:#6973A3}
-.booking-calendar-popover{position:absolute;z-index:50;right:0;top:calc(100% + 6px);width:min(330px,100%);padding:12px;border:1px solid #D9DDED;border-radius:12px;background:#fff;box-shadow:0 8px 24px #30354a22;display:grid;gap:8px;min-width:0}
+.booking-calendar-popover{position:absolute;z-index:50;left:0;top:calc(100% + 6px);width:min(330px,100%);padding:12px;border:1px solid #D9DDED;border-radius:12px;background:#fff;box-shadow:0 8px 24px #30354a22;display:grid;gap:8px;min-width:0}
 .booking-calendar-popover.is-above{top:auto;bottom:calc(100% + 6px)}
 .booking-calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--booking-blue-text)}
 .booking-calendar-nav>strong{font-size:15px;font-weight:700}
@@ -71,8 +70,8 @@
 .booking-dialog-inline input{min-width:0;max-width:100%}
 .booking-admin-dialog .booking-admin-actions{margin-top:14px}
 @media(max-width:660px){
- .booking-picker{padding:9px 10px;gap:4px;margin:10px 0}
- .booking-field-label{font-size:13px}
+ .booking-picker{padding:0;gap:4px;margin:0}
+ .booking-compact-row{gap:8px}
  .booking-date-trigger{font-size:13px;min-height:34px;padding:5px 8px;gap:6px}
  .booking-calendar-popover{padding:9px;gap:6px}
  .booking-days,.booking-weekdays{gap:2px}

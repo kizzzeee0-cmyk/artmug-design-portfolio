@@ -1031,9 +1031,9 @@ function renderInquiryCommonSections(card,prev,state){
   const optionOrder=Array.isArray(common.optionOrder)?common.optionOrder:['sameDay','fast','private'];
   const checkboxOptions=optionOrder.map(k=>inquiryOption(k,k)).filter(o=>o.enabledInInquiry!==false).concat(inquiryCustomOptions().map(x=>({id:String(x.id||''),label:String(x.label||'추가 옵션'),price:inquiryPrice(x.price),custom:true,enabledInInquiry:x.enabledInInquiry!==false})));
   const extraValue=v3Value(state,'extraRequest',prev.extra||'');
-  host.innerHTML='<section class="inquiry-v3-common-section inquiry-v3-extra-section"><div class="inquiry-v3-step-heading"><span class="inquiry-v3-step-number">4</span><div><strong>'+htmlAttr(common.extraLabel||'추가 요청사항')+'</strong></div></div>'+
+  host.innerHTML='<section class="inquiry-v3-common-section inquiry-v3-extra-section"><div class="inquiry-v3-step-heading"><span class="inquiry-v3-step-number">5</span><div><strong>'+htmlAttr(common.extraLabel||'추가 요청사항')+'</strong></div></div>'+
     '<textarea data-field="extra" data-v3-field="extraRequest" placeholder="'+htmlAttr(common.extraPlaceholder||'')+'">'+htmlAttr(extraValue)+'</textarea></section>'+
-    '<section class="inquiry-v3-common-section inquiry-v3-option-section"><div class="inquiry-v3-step-heading"><span class="inquiry-v3-step-number">5</span><div><strong>추가 옵션</strong></div></div><div class="check-grid">'+
+    '<section class="inquiry-v3-common-section inquiry-v3-option-section"><div class="inquiry-v3-step-heading"><span class="inquiry-v3-step-number">6</span><div><strong>추가 옵션</strong></div></div><div class="check-grid">'+
       checkboxOptions.map(o=>'<label class="choice-pill"><input data-field="extraOption" data-quote-option-id="'+htmlAttr(o.id)+'" type="checkbox" value="'+htmlAttr(o.label)+'" '+((prev.optionIds||[]).includes(o.id)||(prev.options||[]).includes(o.label)?'checked':'')+'><span>'+htmlAttr(o.label)+'</span></label>').join('')+
     '</div></section>';
   host.querySelectorAll('[data-v3-field]').forEach(el=>{
@@ -1045,6 +1045,7 @@ function renderInquiryCommonSections(card,prev,state){
     sameDay.addEventListener('change',()=>{if(sameDay.checked)fast.checked=false});
     fast.addEventListener('change',()=>{if(fast.checked)sameDay.checked=false})
   }
+  bookingRender();
 }
 function renderRequestFieldsV3(card,typeIds,prev){
   prev=prev||{};
@@ -1881,7 +1882,8 @@ function bookingCloseCalendar(restoreFocus=false){
 function bookingPositionCalendar(){
   const pop=$('bookingCalendarPopover'),root=$('bookingPicker');if(!pop||!root)return;
   pop.classList.remove('is-above');
-  const rect=pop.getBoundingClientRect(),rootRect=root.getBoundingClientRect();
+  const rect=pop.getBoundingClientRect(),rootRect=root.getBoundingClientRect(),trigger=$('bookingCalendarToggle')?.getBoundingClientRect();
+  if(trigger)pop.style.left=Math.max(0,Math.min(trigger.left-rootRect.left,rootRect.width-rect.width))+'px';
   if(rect.bottom>window.innerHeight-10&&rootRect.top>rect.height+12)pop.classList.add('is-above')
 }
 function bookingTime(ms){
@@ -1889,11 +1891,16 @@ function bookingTime(ms){
 }
 function bookingEnsurePicker(){
   const footer=document.querySelector('#inquirySection .inquiry-form-footer');if(!footer)return;
-  if(!$('bookingPicker')){
-    const section=document.createElement('section');section.id='bookingPicker';section.className='booking-picker';
-    footer.before(section);
+  const anchor=document.querySelector('#inquirySection .inquiry-v3-extra-section')||document.querySelector('#inquirySection .request-fields .request-full-field')||footer;
+  let section=$('bookingPicker');
+  if(!section){section=document.createElement('section');section.id='bookingPicker';section.className='inquiry-v3-common-section booking-picker'}
+  if(section.nextElementSibling!==anchor)anchor.before(section);
+  if(!$('bookingReceipt')){
     const receipt=document.createElement('div');receipt.id='bookingReceipt';receipt.className='booking-receipt';receipt.hidden=true;footer.after(receipt)
   }
+}
+function bookingHeading(){
+  return '<div class="inquiry-v3-step-heading"><span class="inquiry-v3-step-number">4</span><div><strong>희망 작업 시작일</strong></div></div>'
 }
 function bookingRender(){
   bookingEnsurePicker();const root=$('bookingPicker'),button=$('copyButton'),receipt=$('bookingReceipt');if(!root||!button)return;
@@ -1914,8 +1921,8 @@ function bookingRender(){
   }
   root.hidden=false;receipt.hidden=true;
   if(!a){
-    bookingCalendarOpen=false;root.innerHTML='<strong>희망 작업 시작일</strong><p class="booking-help">'+(bookingLoaded?'일정 서버에 연결하지 못했습니다. 잠시 후 다시 시도해주세요.':'현재 작업 가능일을 확인하고 있습니다…')+'</p><button class="ghost booking-reload" type="button">일정 새로고침</button>';
-    root.querySelector('button').onclick=()=>refreshBookingAvailability()
+    bookingCalendarOpen=false;root.innerHTML='<div class="booking-compact-row">'+bookingHeading()+(bookingLoaded?'<button class="ghost booking-reload" type="button">일정 새로고침</button>':'<span class="booking-help" role="status">확인 중…</span>')+'</div>'+(bookingLoaded?'<p class="booking-warning" role="status">일정 서버에 연결하지 못했습니다. 다시 시도해주세요.</p>':'');
+    const retry=root.querySelector('button');if(retry)retry.onclick=()=>refreshBookingAvailability()
   }else{
     if(bookingSelected&&bookingDateStatus(bookingSelected)!=='available'&&!hasAttempt)bookingSelected='';
     if(!bookingSelected&&!bookingView&&a.earliest)bookingSelected=a.earliest;
@@ -1940,10 +1947,9 @@ function bookingRender(){
         '<div class="booking-days">'+cells.join('')+'</div>'+
         '<div class="booking-legend"><span class="is-available">작업 가능</span><span class="is-pending">예약중</span><span class="is-reserved">예약</span><span class="is-closed">마감</span><span class="is-off">휴무</span></div></div>';
     }
-    root.innerHTML='<div class="booking-compact-row"><strong class="booking-field-label">희망 작업 시작일</strong>'+
+    root.innerHTML='<div class="booking-compact-row">'+bookingHeading()+
       '<button type="button" id="bookingCalendarToggle" class="booking-date-trigger" aria-expanded="'+bookingCalendarOpen+'" '+(bookingCalendarOpen?'aria-controls="bookingCalendarPopover" ':'')+'aria-label="희망 작업 시작일: '+htmlAttr(bookingDateLabel(bookingSelected))+(bookingCalendarOpen?', 달력 닫기':', 달력 열기')+'" '+(bookingBusy||hasAttempt?'disabled':'')+'><span>'+htmlAttr(bookingShortDateLabel(bookingSelected))+'</span>'+calendarIcon+'</button></div>'+
-      (!a.earliest?'<p class="booking-warning">현재 선택 가능한 작업 시작일이 없습니다.</p>':'')+
-      '<p class="booking-help">완료일이 아닌 작업 시작일입니다. 복사 시 '+a.holdHours+'시간 임시 예약되며 관리자 확인 후 확정됩니다.</p>'+calendar;
+      (!a.earliest?'<p class="booking-warning" role="status">현재 선택 가능한 작업 시작일이 없습니다.</p>':'')+calendar;
     $('bookingCalendarToggle').onclick=()=>{
       if(bookingCalendarOpen){bookingCloseCalendar(true);return}
       bookingView=availabilityMonthFromYmd(bookingSelected||a.earliest||a.minDate);
