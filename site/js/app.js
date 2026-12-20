@@ -1844,7 +1844,7 @@ $('lightboxClose').onclick=()=>$('lightbox').close();
 
 // Booking is independent from the cached portfolio catalog; only the live server can authorize a date.
 let bookingAvailability=null,bookingSelected='',bookingView=null,bookingBusy=false,bookingRefreshPromise=null;
-let bookingReceipt=null,bookingAttempt=null,bookingLoaded=false;
+let bookingReceipt=null,bookingAttempt=null,bookingLoaded=false,bookingCalendarOpen=false;
 const BOOKING_SESSION='artmug-booking-v1';
 function bookingRead(){
   try{return JSON.parse(sessionStorage.getItem(BOOKING_SESSION)||'{}')}catch{return {}}
@@ -1867,6 +1867,23 @@ function bookingDateStatus(ymd,cfg=S?.availabilityCalendar||{}){
 function bookingDateLabel(date){
   return date?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date(date+'T00:00:00+09:00')):'미선택'
 }
+function bookingShortDateLabel(date){
+  if(!date)return '날짜 선택';
+  const [year,month,day]=date.split('-');
+  const currentYear=(bookingAvailability?.today||koreaDate()).slice(0,4);
+  return (year!==currentYear?Number(year)+'년 ':'')+Number(month)+'월 '+Number(day)+'일'
+}
+function bookingCloseCalendar(restoreFocus=false){
+  if(!bookingCalendarOpen)return;
+  bookingCalendarOpen=false;bookingRender();
+  if(restoreFocus)$('bookingCalendarToggle')?.focus({preventScroll:true})
+}
+function bookingPositionCalendar(){
+  const pop=$('bookingCalendarPopover'),root=$('bookingPicker');if(!pop||!root)return;
+  pop.classList.remove('is-above');
+  const rect=pop.getBoundingClientRect(),rootRect=root.getBoundingClientRect();
+  if(rect.bottom>window.innerHeight-10&&rootRect.top>rect.height+12)pop.classList.add('is-above')
+}
 function bookingTime(ms){
   return ms?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms)):''
 }
@@ -1883,47 +1900,76 @@ function bookingRender(){
   const a=bookingAvailability;
   const hasReceipt=!!bookingReceipt,hasAttempt=!!bookingAttempt;
   if(hasReceipt){
-    root.hidden=true;
+    bookingCalendarOpen=false;root.hidden=true;
     receipt.hidden=false;
     const r=bookingReceipt;
     const expiry=r.expiresAt?' · 접수 시 만료 예정 '+bookingTime(r.expiresAt):'';
     receipt.innerHTML='<strong>문의 번호 '+htmlAttr(r.number)+'</strong><span>'+htmlAttr(bookingDateLabel(r.date))+htmlAttr(expiry)+'</span><p>접수 시 선택하신 작업 시작일이 임시 예약됩니다. 복사한 문의 내용을 문의 채널로 전달해 주세요. 최종 예약은 관리자 확인 후 확정됩니다.</p><button class="ghost booking-new" type="button">새 문의 작성</button>';
     receipt.querySelector('button').onclick=()=>{
       if(!confirm('새 문의를 작성할까요? 기존 문의 및 임시 예약은 그대로 유지됩니다.'))return;
-      bookingReceipt=null;bookingAttempt=null;bookingSelected='';bookingView=null;bookingPersist();
+      bookingReceipt=null;bookingAttempt=null;bookingSelected='';bookingView=null;bookingCalendarOpen=false;bookingPersist();
       renderInquiryForm();bookingRender();refreshBookingAvailability()
     };
     button.disabled=bookingBusy;button.textContent=bookingBusy?'복사 중…':'문의 내용 다시 복사하기';return
   }
   root.hidden=false;receipt.hidden=true;
   if(!a){
-    root.innerHTML='<strong>희망 작업 시작일</strong><p class="booking-help">'+(bookingLoaded?'일정 서버에 연결하지 못했습니다. 잠시 후 다시 시도해주세요.':'현재 작업 가능일을 확인하고 있습니다…')+'</p><button class="ghost booking-reload" type="button">일정 새로고침</button>';
+    bookingCalendarOpen=false;root.innerHTML='<strong>희망 작업 시작일</strong><p class="booking-help">'+(bookingLoaded?'일정 서버에 연결하지 못했습니다. 잠시 후 다시 시도해주세요.':'현재 작업 가능일을 확인하고 있습니다…')+'</p><button class="ghost booking-reload" type="button">일정 새로고침</button>';
     root.querySelector('button').onclick=()=>refreshBookingAvailability()
   }else{
     if(bookingSelected&&bookingDateStatus(bookingSelected)!=='available'&&!hasAttempt)bookingSelected='';
     if(!bookingSelected&&!bookingView&&a.earliest)bookingSelected=a.earliest;
     if(!bookingView)bookingView=availabilityMonthFromYmd(bookingSelected||a.minDate);
-    const view=bookingView,key=availabilityMonthKey(view),first=(availabilityFirstDay(view.year,view.month)+6)%7,days=availabilityDaysInMonth(view.year,view.month);
-    let cells=Array(first).fill('<span class="booking-day is-empty"></span>');
-    for(let day=1;day<=days;day++){
-      const date=key+'-'+String(day).padStart(2,'0'),status=bookingDateStatus(date),meta=availabilityStatusMeta(status),selected=date===bookingSelected,available=status==='available';
-      cells.push('<button type="button" class="booking-day '+meta.className+(selected?' is-selected':'')+'" data-booking-date="'+date+'" aria-pressed="'+selected+'" aria-label="'+date+' '+meta.label+'" '+(!available||bookingBusy||hasAttempt?'disabled':'')+'><strong>'+day+'</strong><small>'+htmlAttr(available?'가능':meta.label)+'</small></button>')
+    if(bookingBusy||hasAttempt)bookingCalendarOpen=false;
+    const view=bookingView,key=availabilityMonthKey(view);
+    const calendarIcon='<svg class="booking-calendar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg>';
+    // Keep the date summary on one line; build the compact floating calendar only while open.
+    let calendar='';
+    if(bookingCalendarOpen){
+      const first=(availabilityFirstDay(view.year,view.month)+6)%7,days=availabilityDaysInMonth(view.year,view.month);
+      const cells=Array(first).fill('<span class="booking-day is-empty" aria-hidden="true"></span>');
+      for(let day=1;day<=days;day++){
+        const date=key+'-'+String(day).padStart(2,'0'),status=bookingDateStatus(date),meta=availabilityStatusMeta(status),selected=date===bookingSelected,available=status==='available';
+        cells.push('<button type="button" class="booking-day '+meta.className+(selected?' is-selected':'')+'" data-booking-date="'+date+'" aria-pressed="'+selected+'" aria-label="'+date+' '+meta.label+'" '+(!available?'disabled':'')+'><strong>'+day+'</strong><small>'+htmlAttr(available?'가능':meta.label)+'</small></button>')
+      }
+      while(cells.length%7)cells.push('<span class="booking-day is-empty" aria-hidden="true"></span>');
+      const prev=key>a.minDate.slice(0,7),next=key<a.maxDate.slice(0,7);
+      calendar='<div id="bookingCalendarPopover" class="booking-calendar-popover" role="group" aria-label="작업 시작일 달력">'+
+        '<div class="booking-calendar-nav"><button type="button" data-booking-shift="-1" aria-label="이전 달" '+(!prev?'disabled':'')+'>‹</button><strong>'+view.year+'년 '+view.month+'월</strong><button type="button" data-booking-shift="1" aria-label="다음 달" '+(!next?'disabled':'')+'>›</button></div>'+
+        '<div class="booking-weekdays">'+['월','화','수','목','금','토','일'].map(x=>'<span>'+x+'</span>').join('')+'</div>'+
+        '<div class="booking-days">'+cells.join('')+'</div>'+
+        '<div class="booking-legend"><span class="is-available">작업 가능</span><span class="is-pending">예약중</span><span class="is-reserved">예약</span><span class="is-closed">마감</span><span class="is-off">휴무</span></div></div>';
     }
-    while(cells.length%7)cells.push('<span class="booking-day is-empty"></span>');
-    const prev=key>a.minDate.slice(0,7),next=key<a.maxDate.slice(0,7);
-    root.innerHTML='<div class="booking-title"><strong>희망 작업 시작일 <small class="required-badge">필수</small></strong><span>임시 예약 '+a.holdHours+'시간</span></div>'+
-      '<div class="booking-selection"><span>선택한 작업 시작일</span><strong>'+htmlAttr(bookingDateLabel(bookingSelected))+'</strong>'+(bookingSelected&&bookingSelected===a.earliest?'<small>가장 빠른 작업 가능일</small>':'')+'</div>'+
+    root.innerHTML='<div class="booking-compact-row"><strong class="booking-field-label">희망 작업 시작일</strong>'+
+      '<button type="button" id="bookingCalendarToggle" class="booking-date-trigger" aria-expanded="'+bookingCalendarOpen+'" '+(bookingCalendarOpen?'aria-controls="bookingCalendarPopover" ':'')+'aria-label="희망 작업 시작일: '+htmlAttr(bookingDateLabel(bookingSelected))+(bookingCalendarOpen?', 달력 닫기':', 달력 열기')+'" '+(bookingBusy||hasAttempt?'disabled':'')+'><span>'+htmlAttr(bookingShortDateLabel(bookingSelected))+'</span>'+calendarIcon+'</button></div>'+
       (!a.earliest?'<p class="booking-warning">현재 선택 가능한 작업 시작일이 없습니다.</p>':'')+
-      '<div class="availability-calendar-nav"><button type="button" data-booking-shift="-1" aria-label="이전 달" '+(!prev?'disabled':'')+'>‹</button><strong>'+view.year+'년 '+view.month+'월</strong><button type="button" data-booking-shift="1" aria-label="다음 달" '+(!next?'disabled':'')+'>›</button></div>'+
-      '<div class="availability-weekdays">'+['월','화','수','목','금','토','일'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="booking-days">'+cells.join('')+'</div>'+
-      '<div class="booking-legend"><span class="is-available">작업 가능</span><span class="is-pending">예약중</span><span class="is-reserved">예약</span><span class="is-closed">마감</span><span class="is-off">휴무</span></div>'+
-      '<p class="booking-help">작업 시작일은 작업 완료일 또는 배송 예정일과 다릅니다. 문의 양식 복사 시 임시 예약되며, 관리자 확인 후 확정됩니다.</p>';
-    root.querySelectorAll('[data-booking-shift]').forEach(b=>b.onclick=()=>{bookingView=availabilityMonthShift(view,Number(b.dataset.bookingShift));bookingRender()});
-    root.querySelectorAll('[data-booking-date]').forEach(b=>b.onclick=()=>{bookingSelected=b.dataset.bookingDate;bookingRender()})
+      '<p class="booking-help">완료일이 아닌 작업 시작일입니다. 복사 시 '+a.holdHours+'시간 임시 예약되며 관리자 확인 후 확정됩니다.</p>'+calendar;
+    $('bookingCalendarToggle').onclick=()=>{
+      if(bookingCalendarOpen){bookingCloseCalendar(true);return}
+      bookingView=availabilityMonthFromYmd(bookingSelected||a.earliest||a.minDate);
+      bookingCalendarOpen=true;bookingRender();
+      $('bookingCalendarToggle')?.focus({preventScroll:true})
+    };
+    root.querySelectorAll('[data-booking-shift]').forEach(b=>b.onclick=()=>{
+      const shift=Number(b.dataset.bookingShift);bookingView=availabilityMonthShift(view,shift);bookingRender();
+      root.querySelector('[data-booking-shift="'+shift+'"]:not(:disabled)')?.focus({preventScroll:true})
+    });
+    root.querySelectorAll('[data-booking-date]').forEach(b=>b.onclick=()=>{
+      bookingSelected=b.dataset.bookingDate;bookingCloseCalendar(true)
+    });
+    if(bookingCalendarOpen)bookingPositionCalendar()
   }
   button.disabled=bookingBusy||(!hasAttempt&&(!a||!bookingSelected||bookingDateStatus(bookingSelected)!=='available'));
   button.textContent=bookingBusy?'문의 접수 중…':hasAttempt?'접수 확인 및 다시 복사':S?.copyButton||'문의 내용 복사하기';
 }
+document.addEventListener('pointerdown',event=>{
+  const root=$('bookingPicker');
+  if(bookingCalendarOpen&&root&&!root.contains(event.target))bookingCloseCalendar()
+});
+document.addEventListener('keydown',event=>{
+  if(bookingCalendarOpen&&event.key==='Escape'){event.preventDefault();bookingCloseCalendar(true)}
+});
+window.addEventListener('resize',()=>{if(bookingCalendarOpen)bookingPositionCalendar()});
 async function refreshBookingAvailability(){
   if(bookingRefreshPromise)return bookingRefreshPromise;
   bookingRefreshPromise=(async()=>{
