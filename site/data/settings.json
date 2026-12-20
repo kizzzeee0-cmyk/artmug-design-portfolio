@@ -1157,6 +1157,7 @@
     "preset/fixed-store-profile/20261019200325-1fyw724119hahl-background__5_.gif"
   ],
   "portfolioOrder": [
+    "portfolio/top-banner/20261220174308483-13p15c61xs59dh-663763_12181555181.png",
     "portfolio/profile/20261202174943983-co11yrn1lkiz-___.gif",
     "portfolio/cheki/20261217123042973-53vpei16j48vx-_______.png",
     "portfolio/4cutframe/20261217123026012-18kmvdn3ht6e1-_________.png",
@@ -1529,6 +1530,9 @@
       "enabled": true
     },
     "portfolio/profile/20261218055509800-1c7b4q3vayou8-__.gif": {
+      "enabled": true
+    },
+    "portfolio/top-banner/20261220174308483-13p15c61xs59dh-663763_12181555181.png": {
       "enabled": true
     }
   },
