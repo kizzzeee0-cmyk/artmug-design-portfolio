@@ -1356,9 +1356,9 @@ function v3FieldLines(fields,prefix,state){
   });
   return out
 }
-function requestText(card){
+function requestText(card,startDate=''){
   const v=readRequestValues(card),types=v.typeIds.map(inquiryType).filter(t=>t&&t.id);
-  if(!inquirySchema())return types.map(t=>'['+(t.label||t.id)+']').join('\n\n');
+  if(!inquirySchema())return [...types.map(t=>'['+(t.label||t.id)+']'),...(startDate?['희망 작업 시작일: '+startDate.replaceAll('-','.')]:[])].join('\n\n');
   const schema=inquirySchema(),state={...(card.__v3State||{}),...v.v3},v2=window.__ARTMUG_V2__?.inquiryData?.(card)||{},blocks=[];
 
   types.forEach(type=>{
@@ -1464,6 +1464,7 @@ function requestText(card){
     blocks.push('['+(design.label||type.label||type.id)+']'+(lines.length?'\n'+lines.join('\n'):''))
   });
 
+  if(startDate)blocks.push('희망 작업 시작일: '+startDate.replaceAll('-','.'));
   const extra=v3FormatValue(state.extraRequest);
   if(extra)blocks.push('추가 요청사항: '+extra);
 
@@ -1471,8 +1472,8 @@ function requestText(card){
 
   return blocks.join('\n\n')
 }
-function buildInquiryText(){
-  const schema=inquirySchema(),combined=String($('nicknameInput')?.value||'').trim(),card=document.querySelector('.request-card'),request=card?requestText(card):'';
+function buildInquiryText(startDate=''){
+  const schema=inquirySchema(),combined=String($('nicknameInput')?.value||'').trim(),card=document.querySelector('.request-card'),request=card?requestText(card,startDate):'';
   const b=schema?.broadcast||{};
   return [
     (b.nicknameLabel||S.nicknameLabel||'방송 닉네임 및 주소')+': '+combined,
@@ -1855,7 +1856,22 @@ function bookingPersist(){
 }
 const bookingSaved=bookingRead();
 const bookingClient=bookingSaved.client||crypto.randomUUID();
-bookingReceipt=bookingSaved.receipt||null;bookingAttempt=bookingSaved.attempt||null;
+bookingReceipt=bookingSaved.receipt?.copied?null:bookingSaved.receipt||null;bookingAttempt=bookingSaved.attempt||null;
+bookingSelected=bookingReceipt?.date||bookingAttempt?.date||'';
+bookingPersist();
+// Customer clipboard text omits the internal inquiry number. Keep the original server record intact.
+function bookingReceiptContent(r){
+  const prefix='문의 번호: '+r.number+'\n희망 작업 시작일: '+r.date.replaceAll('-','.')+'\n\n';
+  return r.content??(r.text.startsWith(prefix)?r.text.slice(prefix.length):r.text)
+}
+function bookingClipboardText(r){
+  if(r.clipboardText)return r.clipboardText;
+  const content=bookingReceiptContent(r),dateLine='희망 작업 시작일: '+r.date.replaceAll('-','.');
+  // Compatibility with receipts saved by earlier versions. New inquiries use the structured form order.
+  const extra=content.lastIndexOf('\n\n추가 요청사항: '),options=content.lastIndexOf('\n\n[추가 옵션] - ');
+  const index=extra>=0?extra:options;
+  return index<0?content+'\n\n'+dateLine:content.slice(0,index)+'\n\n'+dateLine+content.slice(index)
+}
 function bookingDateStatus(ymd,cfg=S?.availabilityCalendar||{}){
   const a=bookingAvailability,stored=(a?.dates||cfg.dates||{})[ymd];
   if(ymd<(a?.today||koreaDate()))return 'closed';
@@ -1886,45 +1902,27 @@ function bookingPositionCalendar(){
   if(trigger)pop.style.left=Math.max(0,Math.min(trigger.left-rootRect.left,rootRect.width-rect.width))+'px';
   if(rect.bottom>window.innerHeight-10&&rootRect.top>rect.height+12)pop.classList.add('is-above')
 }
-function bookingTime(ms){
-  return ms?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms)):''
-}
 function bookingEnsurePicker(){
   const footer=document.querySelector('#inquirySection .inquiry-form-footer');if(!footer)return;
   const anchor=document.querySelector('#inquirySection .inquiry-v3-extra-section')||document.querySelector('#inquirySection .request-fields .request-full-field')||footer;
   let section=$('bookingPicker');
   if(!section){section=document.createElement('section');section.id='bookingPicker';section.className='inquiry-v3-common-section booking-picker'}
   if(section.nextElementSibling!==anchor)anchor.before(section);
-  if(!$('bookingReceipt')){
-    const receipt=document.createElement('div');receipt.id='bookingReceipt';receipt.className='booking-receipt';receipt.hidden=true;footer.after(receipt)
-  }
+  $('bookingReceipt')?.remove();
 }
 function bookingHeading(){
   return '<div class="inquiry-v3-step-heading"><span class="inquiry-v3-step-number">4</span><div><strong>희망 작업 시작일</strong></div></div>'
 }
 function bookingRender(){
-  bookingEnsurePicker();const root=$('bookingPicker'),button=$('copyButton'),receipt=$('bookingReceipt');if(!root||!button)return;
+  bookingEnsurePicker();const root=$('bookingPicker'),button=$('copyButton');if(!root||!button)return;
   const a=bookingAvailability;
   const hasReceipt=!!bookingReceipt,hasAttempt=!!bookingAttempt;
-  if(hasReceipt){
-    bookingCalendarOpen=false;root.hidden=true;
-    receipt.hidden=false;
-    const r=bookingReceipt;
-    const expiry=r.expiresAt?' · 접수 시 만료 예정 '+bookingTime(r.expiresAt):'';
-    receipt.innerHTML='<strong>문의 번호 '+htmlAttr(r.number)+'</strong><span>'+htmlAttr(bookingDateLabel(r.date))+htmlAttr(expiry)+'</span><p>접수 시 선택하신 작업 시작일이 임시 예약됩니다. 복사한 문의 내용을 문의 채널로 전달해 주세요. 최종 예약은 관리자 확인 후 확정됩니다.</p><button class="ghost booking-new" type="button">새 문의 작성</button>';
-    receipt.querySelector('button').onclick=()=>{
-      if(!confirm('새 문의를 작성할까요? 기존 문의 및 임시 예약은 그대로 유지됩니다.'))return;
-      bookingReceipt=null;bookingAttempt=null;bookingSelected='';bookingView=null;bookingCalendarOpen=false;bookingPersist();
-      renderInquiryForm();bookingRender();refreshBookingAvailability()
-    };
-    button.disabled=bookingBusy;button.textContent=bookingBusy?'복사 중…':'문의 내용 다시 복사하기';return
-  }
-  root.hidden=false;receipt.hidden=true;
+  root.hidden=false;
   if(!a){
     bookingCalendarOpen=false;root.innerHTML='<div class="booking-compact-row">'+bookingHeading()+(bookingLoaded?'<button class="ghost booking-reload" type="button">일정 새로고침</button>':'<span class="booking-help" role="status">확인 중…</span>')+'</div>'+(bookingLoaded?'<p class="booking-warning" role="status">일정 서버에 연결하지 못했습니다. 다시 시도해주세요.</p>':'');
     const retry=root.querySelector('button');if(retry)retry.onclick=()=>refreshBookingAvailability()
   }else{
-    if(bookingSelected&&bookingDateStatus(bookingSelected)!=='available'&&!hasAttempt)bookingSelected='';
+    if(bookingSelected&&bookingDateStatus(bookingSelected)!=='available'&&!hasAttempt&&!hasReceipt)bookingSelected='';
     if(!bookingSelected&&!bookingView&&a.earliest)bookingSelected=a.earliest;
     if(!bookingView)bookingView=availabilityMonthFromYmd(bookingSelected||a.minDate);
     if(bookingBusy||hasAttempt)bookingCalendarOpen=false;
@@ -1949,7 +1947,7 @@ function bookingRender(){
     }
     root.innerHTML='<div class="booking-compact-row">'+bookingHeading()+
       '<button type="button" id="bookingCalendarToggle" class="booking-date-trigger" aria-expanded="'+bookingCalendarOpen+'" '+(bookingCalendarOpen?'aria-controls="bookingCalendarPopover" ':'')+'aria-label="희망 작업 시작일: '+htmlAttr(bookingDateLabel(bookingSelected))+(bookingCalendarOpen?', 달력 닫기':', 달력 열기')+'" '+(bookingBusy||hasAttempt?'disabled':'')+'><span>'+htmlAttr(bookingShortDateLabel(bookingSelected))+'</span>'+calendarIcon+'</button></div>'+
-      (!a.earliest?'<p class="booking-warning" role="status">현재 선택 가능한 작업 시작일이 없습니다.</p>':'')+calendar;
+      (!a.earliest&&!hasReceipt?'<p class="booking-warning" role="status">현재 선택 가능한 작업 시작일이 없습니다.</p>':'')+calendar;
     $('bookingCalendarToggle').onclick=()=>{
       if(bookingCalendarOpen){bookingCloseCalendar(true);return}
       bookingView=availabilityMonthFromYmd(bookingSelected||a.earliest||a.minDate);
@@ -1961,11 +1959,12 @@ function bookingRender(){
       root.querySelector('[data-booking-shift="'+shift+'"]:not(:disabled)')?.focus({preventScroll:true})
     });
     root.querySelectorAll('[data-booking-date]').forEach(b=>b.onclick=()=>{
+      if(bookingReceipt&&b.dataset.bookingDate!==bookingReceipt.date){bookingReceipt=null;bookingPersist();$('copyStatus').textContent=''}
       bookingSelected=b.dataset.bookingDate;bookingCloseCalendar(true)
     });
     if(bookingCalendarOpen)bookingPositionCalendar()
   }
-  button.disabled=bookingBusy||(!hasAttempt&&(!a||!bookingSelected||bookingDateStatus(bookingSelected)!=='available'));
+  button.disabled=bookingBusy||(!hasReceipt&&!hasAttempt&&(!a||!bookingSelected||bookingDateStatus(bookingSelected)!=='available'));
   button.textContent=bookingBusy?'문의 접수 중…':hasAttempt?'접수 확인 및 다시 복사':S?.copyButton||'문의 내용 복사하기';
 }
 document.addEventListener('pointerdown',event=>{
@@ -2001,8 +2000,17 @@ async function bookingCopy(){
   if(bookingBusy)return;
   const status=$('copyStatus');
   if(bookingReceipt){
-    const ok=await copyText(bookingReceipt.text);
-    status.textContent=ok?'문의 내용이 다시 복사되었습니다.':'복사에 실패했습니다. 다시 시도해주세요.';
+    // A repeat copy never creates another reservation or silently copies a modified form.
+    const current=buildInquiryText();
+    if((bookingReceipt.copied||$('nicknameInput').value.trim())&&current!==bookingReceiptContent(bookingReceipt)){
+      status.textContent='이미 접수된 문의입니다. 새 문의는 다른 작업 가능일을 선택해주세요.';return
+    }
+    bookingBusy=true;status.textContent='';bookingRender();
+    try{
+      const ok=await copyText(bookingClipboardText(bookingReceipt));
+      if(ok){bookingReceipt.copied=true;bookingPersist()}else status.textContent='복사에 실패했습니다. 다시 시도해주세요.'
+    }catch{status.textContent='복사에 실패했습니다. 다시 시도해주세요.'}
+    finally{bookingBusy=false;bookingRender()}
     return
   }
   if(!bookingAttempt){
@@ -2013,22 +2021,27 @@ async function bookingCopy(){
     const values=readV3Map(card);
     if(profile.profileModes)values.profileModes=profile.profileModes;
     if(profile.profileModes?.includes('preset')&&(!profile.selectedPresetFile||(profile.selectedPresetNeedsColor&&!profile.selectedPresetColorFile))){status.textContent='프리셋 및 색상을 선택해주세요.';return}
-    bookingAttempt={id:crypto.randomUUID(),client:bookingClient,date:bookingSelected,nickname:$('nicknameInput').value.trim(),types:types.map(t=>t.label||t.id),typeIds:types.map(t=>t.id),content:buildInquiryText(),values,profile:{selectedPresetFile:profile.selectedPresetFile||'',selectedFixedProductId:profile.selectedFixedProductId||''}};
+    bookingAttempt={id:crypto.randomUUID(),client:bookingClient,date:bookingSelected,nickname:$('nicknameInput').value.trim(),types:types.map(t=>t.label||t.id),typeIds:types.map(t=>t.id),content:buildInquiryText(),clipboardText:buildInquiryText(bookingSelected),values,profile:{selectedPresetFile:profile.selectedPresetFile||'',selectedFixedProductId:profile.selectedFixedProductId||''}};
     bookingPersist()
   }
   bookingBusy=true;bookingRender();status.textContent='';
   try{
-    const r=await fetch(API+'/api/public/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(bookingAttempt),cache:'no-store',signal:AbortSignal.timeout(25000)});
+    const {clipboardText,...payload}=bookingAttempt;
+    const r=await fetch(API+'/api/public/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store',signal:AbortSignal.timeout(25000)});
     const data=await r.json().catch(()=>({}));
     if(!r.ok){
       if([400,403,409,413,429].includes(r.status)){bookingAttempt=null;bookingPersist();if(r.status===409)bookingSelected=''}
       throw new Error(data.error||'접수 상태를 확인하지 못했습니다. 다시 시도해주세요.')
     }
     if(!data.receipt?.text)throw new Error('접수 상태를 확인하지 못했습니다. 다시 시도해주세요.');
-    bookingReceipt=data.receipt;bookingAttempt=null;bookingPersist();
-    const ok=await copyText(bookingReceipt.text);
-    const expired=bookingReceipt.status==='expired'||bookingReceipt.status==='cancelled';
-    status.textContent=expired?'이 문의는 이미 종료되었습니다. 새 문의를 작성해주세요.':ok?'문의 양식이 복사되었습니다. 문의 채널로 전달해주세요. (최종 예약은 관리자 확인 후 확정)':'문의가 접수되었지만 클립보드 복사에 실패했습니다. 다시 복사하기를 눌러주세요.';
+    bookingReceipt={...data.receipt,content:payload.content,clipboardText,copied:false};bookingAttempt=null;bookingPersist();
+    if(['expired','cancelled'].includes(bookingReceipt.status)){
+      bookingReceipt=null;bookingSelected='';bookingView=null;bookingPersist();
+      status.textContent='이 문의는 이미 종료되었습니다. 다른 작업 가능일을 선택해주세요.';return
+    }
+    const ok=await copyText(bookingClipboardText(bookingReceipt));
+    if(ok){bookingReceipt.copied=true;bookingPersist();status.textContent=''}
+    else status.textContent='클립보드 복사에 실패했습니다. 문의 내용 복사하기를 다시 눌러주세요.';
   }catch(e){status.textContent=(e.message||'문의 접수에 실패했습니다.')+(bookingAttempt?' 같은 요청으로 접수 확인을 다시 시도해주세요.':'')}
   finally{bookingBusy=false;bookingRender();await refreshBookingAvailability()}
 }

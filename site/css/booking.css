@@ -2,7 +2,7 @@
 :root{--booking-blue:#C4C9E8;--booking-blue-text:#3D405B;--booking-pending-bg:#FFF0D9;--booking-pending-text:#805819;--booking-border:#E0E2EC}
 .work-schedule-unified .availability-day.is-pending,.availability-day.is-pending,.availability-admin-day.is-pending,.booking-day.is-pending,.booking-admin-badge.is-pending,.booking-legend .is-pending{background:var(--booking-pending-bg)!important;color:var(--booking-pending-text)!important;border-color:#E7C994!important}
 .booking-picker{position:relative;overflow:visible;margin:0;padding:0;border:0;background:transparent;display:grid;gap:4px;min-width:0}
-.booking-picker[hidden],.booking-receipt[hidden],.booking-unread[hidden]{display:none!important}
+.booking-picker[hidden],.booking-unread[hidden]{display:none!important}
 .booking-compact-row{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px;min-width:0}
 .booking-date-trigger{flex:none;display:inline-flex;align-items:center;justify-content:space-between;gap:9px;min-height:34px;padding:5px 10px 5px 11px;border-radius:9px;border:1px solid #D9DDED;background:#fff;color:var(--booking-blue-text);font:inherit;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap}
 .booking-date-trigger:hover,.booking-date-trigger[aria-expanded="true"]{border-color:#929BCF;background:#EDEFF8}
@@ -32,9 +32,6 @@
 .booking-legend .is-available{background:#F4F5FA;border-color:#E1E3ED;color:#505B87}
 .booking-help{font-size:11px;color:#676D83;line-height:1.45;margin:0}
 .booking-warning{font-size:13px;color:#805819;margin:0}
-.booking-receipt{display:grid;gap:7px;background:#F2F3FA;border:1px solid #DADDEE;border-radius:12px;padding:15px;margin:12px 0;color:#3D405B}
-.booking-receipt>span,.booking-receipt>p{font-size:13px;margin:0;line-height:1.55}
-.booking-receipt button{justify-self:start}
 .booking-unread{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:99px;background:#805819;color:#fff;font-size:11px;padding:0 4px}
 .booking-admin-config{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;margin:14px 0;background:#F5F6FB;border:1px solid var(--booking-border);border-radius:12px}
 .booking-admin-config label{display:flex;align-items:center;gap:8px;font-size:13px}
