@@ -1,9 +1,18 @@
+import {ReservationStore} from './reservations.js';
 const API_VERSION='2026-03-10';
 const SETTINGS='site/data/settings.json',PRESETS='site/data/presets.json',INDEX='portfolio/index.json';
 const enc=new TextEncoder(),dec=new TextDecoder();
 export default {async fetch(req,env,ctx){try{if(req.method==='OPTIONS')return cors(new Response(null,{status:204}),req,env);const u=new URL(req.url),p=u.pathname;
 if(p==='/health')return cors(json({ok:true,version:'1.1.0',vars:{owner:!!env.GITHUB_OWNER,repo:!!env.GITHUB_REPO,branch:!!env.GITHUB_BRANCH,password:!!env.ADMIN_PASSWORD,session:!!env.SESSION_SECRET,token:!!env.GITHUB_TOKEN}}),req,env);
 if(p==='/auth/login'&&req.method==='POST')return passwordLogin(req,env);if(p==='/auth/logout'&&req.method==='POST')return logout(req,env);
+if(p==='/api/public/availability'&&req.method==='GET')return cors(await bookingCall(env,'/availability'),req,env);
+if(p==='/api/public/inquiries'&&req.method==='POST'){
+  const origin=req.headers.get('Origin')||'';
+  if(!origins(env).includes(origin)&&!/^https:\/\/[a-z0-9-]+\.artmug-portfolio\.pages\.dev$/i.test(origin))return cors(json({error:'허용되지 않은 요청입니다.'},403),req,env);
+  if(!req.headers.get('Content-Type')?.includes('application/json')||+req.headers.get('Content-Length')>65536)return cors(json({error:'문의 내용이 너무 깁니다.'},413),req,env);
+  const body=await req.text();if(body.length>65536)return cors(json({error:'문의 내용이 너무 깁니다.'},413),req,env);
+  return cors(await bookingCall(env,'/submit',{method:'POST',body,headers:{'X-Reservation-IP':req.headers.get('CF-Connecting-IP')||'unknown'}}),req,env)
+}
 if(p==='/api/public/settings'){const settings=env.GITHUB_TOKEN?await ghJson(env,env.GITHUB_TOKEN,SETTINGS).catch(()=>publicJson(env,SETTINGS)):await publicJson(env,SETTINGS);return cors(json({settings:sanitizePublicSettings(settings)},200,{'Cache-Control':'no-store'}),req,env);}
 if(p==='/api/public/catalog')return cors(await publicCatalog(env),req,env);
 if(p==='/api/public/portfolio-index')return cors(await publicPortfolioIndex(env,u),req,env);
@@ -12,9 +21,17 @@ if(p==='/api/public/presets')return cors(await publicPresets(u,env),req,env);
 if(p==='/api/public/nav-summary')return cors(await publicNavSummary(env),req,env);
 if(p.startsWith('/media/'))return cors(await media(p.slice(7),env,req,ctx),req,env);
 if(p.startsWith('/api/admin/')){const s=await session(req,env);if(!s)return cors(json({error:'로그인이 필요합니다.'},401),req,env);
+if(p.startsWith('/api/admin/inquiries')){
+ if(req.method==='POST'&&!req.headers.get('Content-Type')?.includes('application/json'))return cors(json({error:'잘못된 요청 형식입니다.'},415),req,env);
+ const origin=req.headers.get('Origin');if(origin&&!origins(env).includes(origin)&&!/^https:\/\/[a-z0-9-]+\.artmug-portfolio\.pages\.dev$/i.test(origin))return cors(json({error:'허용되지 않은 요청입니다.'},403),req,env);
+ const suffix=p.slice('/api/admin/inquiries'.length);
+ const route=(!suffix&&req.method==='GET')?'/admin/list':(suffix==='/action'&&req.method==='POST')?'/admin/action':(suffix==='/config'&&req.method==='POST')?'/admin/config':null;
+ if(!route)return cors(json({error:'Not found'},404),req,env);
+ return cors(await bookingCall(env,route,{method:req.method,...(req.method==='POST'?{body:await req.text()}: {})}),req,env)
+}
 if(p==='/api/admin/session')return cors(json({user:{login:s.login,avatar:s.avatar||''}}),req,env);
 if(p==='/api/admin/settings'&&req.method==='GET'){const token=env.GITHUB_TOKEN||s.token;if(!token)return cors(json({error:'GitHub 저장 토큰이 없습니다.'},503),req,env);const file=await ghGet(env,token,SETTINGS);const settings=JSON.parse(dec.decode(Uint8Array.from(atob(file.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));return cors(json({settings,revision:file.sha},200,{'Cache-Control':'no-store'}),req,env);}
-if(p==='/api/admin/settings'&&req.method==='PUT'){try{return cors(await saveSettings(req,env,s),req,env)}catch(e){console.error(e);return cors(json({error:`설정 저장 실패: ${String(e.message||e)}`},500),req,env)}}
+if(p==='/api/admin/settings'&&req.method==='PUT'){try{return cors(env.RESERVATIONS?await bookingCall(env,'/admin/settings',{method:'PUT',body:await req.text()}):await saveSettings(req,env,s),req,env)}catch(e){console.error(e);return cors(json({error:`설정 저장 실패: ${String(e.message||e)}`},500),req,env)}}
 if(p==='/api/admin/portfolio'&&req.method==='GET'){const token=env.GITHUB_TOKEN||s.token;const st=await ghJson(env,token,SETTINGS).catch(()=>publicJson(env,SETTINGS));const cats=Array.isArray(st.portfolioCategories)?st.portfolioCategories:[],catMap=new Map(cats.map(c=>[String(c.id||''),c]));const idx=await ghJson(env,token,INDEX).catch(()=>[]);const all=(Array.isArray(idx)?idx:[]).filter(x=>x&&x.file&&x.category&&['gif','png','jpg','jpeg','webp'].includes(ext(x.file))).map(x=>{const c=catMap.get(String(x.category||''))||{};return {...x,width:Number(x.width||c.displayWidth||0),height:Number(x.height||c.displayHeight||0)}});return cors(json({items:sortPortfolioBySavedOrder(all,st.portfolioOrder,idx)},200,{'Cache-Control':'no-store'}),req,env)}
 if(p==='/api/admin/presets'&&req.method==='GET')return cors(json({items:await ghJson(env,env.GITHUB_TOKEN||s.token,PRESETS).catch(()=>[])},200,{'Cache-Control':'no-store'}),req,env);
 if(p==='/api/admin/presets'&&req.method==='PUT')return cors(await savePresetsMetadata(req,env,s),req,env);
@@ -297,17 +314,16 @@ function b64Ascii(bytes){
 function githubContentStream(file,message,branch,sha){
   const encoder=new TextEncoder();
   const reader=file.stream().getReader();
-  let carry=new Uint8Array(0),started=false,done=false;
+  let carry=new Uint8Array(0),started=false;
   const head='{"message":'+JSON.stringify(message)+',"content":"';
   const tail='","branch":'+JSON.stringify(branch)+(sha?',"sha":'+JSON.stringify(sha):'')+'}';
   return new ReadableStream({
     async pull(controller){
       if(!started){started=true;controller.enqueue(encoder.encode(head));return}
-      if(done){controller.enqueue(encoder.encode(tail));controller.close();return}
       const part=await reader.read();
       if(part.done){
         if(carry.length)controller.enqueue(encoder.encode(b64Ascii(carry)));
-        carry=new Uint8Array(0);done=true;return
+        carry=new Uint8Array(0);controller.enqueue(encoder.encode(tail));controller.close();return
       }
       const chunk=part.value instanceof Uint8Array?part.value:new Uint8Array(part.value);
       const merged=new Uint8Array(carry.length+chunk.length);
@@ -329,11 +345,17 @@ async function putFile(env,token,path,bytes,message,sha){
   return d
 }
 async function saveJson(env,token,path,obj,msg){
-  const bytes=enc.encode(JSON.stringify(obj,null,2)+'\n');
   let lastError;
   for(let attempt=0;attempt<3;attempt++){
     let sha;
-    try{sha=(await ghGet(env,token,path)).sha}catch{}
+    try{
+      const file=await ghGet(env,token,path);sha=file.sha;
+      if(path===SETTINGS){
+        const latest=JSON.parse(dec.decode(Uint8Array.from(atob(file.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));
+        for(const k of ['availabilityCalendar','scheduleDate','scheduleMode','scheduleEnabled','scheduleDateColor','scheduleCustomText','scheduleExtras']){if(Object.hasOwn(latest,k))obj[k]=latest[k];else delete obj[k]}
+      }
+    }catch(e){if(path===SETTINGS)throw e}
+    const bytes=enc.encode(JSON.stringify(obj,null,2)+'\n');
     try{return await putFile(env,token,path,bytes,msg,sha)}
     catch(e){
       lastError=e;
@@ -449,3 +471,23 @@ function siteImageSlot(settings,kind){
 }
 async function siteImage(req,env,s){const f=await req.formData(),file=f.get('file'),kind=String(f.get('kind')||'');if(!(file instanceof File)||!['about','comparison-a','comparison-b','guide-a','guide-b','type-guide-a','type-guide-b'].includes(kind))throw new Error('이미지 정보가 올바르지 않습니다.');const bytes=new Uint8Array(await file.arrayBuffer());if(bytes.length>6291456)throw new Error('이미지는 6MB 이하만 업로드할 수 있습니다.');const e=ext(file.name);if(!['png','jpg','jpeg','gif','webp'].includes(e))throw new Error('지원하지 않는 이미지입니다.');const name=`${Date.now()}-${random(5)}-${safeName(file.name)}`,path=`site-assets/${kind}/${name}`;await putFile(env,s.token,path,bytes,`[CF-Pages-Skip] Upload ${kind}`);const settings=await ghJson(env,s.token,SETTINGS),slot=siteImageSlot(settings,kind);if(!slot)throw new Error('이미지 저장 위치를 찾지 못했습니다.');const old=slot.get();slot.set(path);await saveJson(env,s.token,SETTINGS,settings,'[CF-Pages-Skip] Update site image');if(old&&old!==path){try{const d=await ghGet(env,s.token,old);await fetch(ghUrl(env,old),{method:'DELETE',headers:{...ghHeaders(s.token),'Content-Type':'application/json'},body:JSON.stringify({message:`[CF-Pages-Skip] Replace site image`,sha:d.sha,branch:env.GITHUB_BRANCH||'main'})})}catch{}}return json({ok:true,path,settings})}
 async function siteImageDelete(req,env,s){const b=await req.json(),kind=String(b.kind||'');if(!['about','comparison-a','comparison-b','guide-a','guide-b','type-guide-a','type-guide-b'].includes(kind))throw new Error('잘못된 이미지 종류입니다.');const settings=await ghJson(env,s.token,SETTINGS),slot=siteImageSlot(settings,kind);if(!slot)throw new Error('이미지 저장 위치를 찾지 못했습니다.');const old=slot.get();slot.set('');if(old){try{const d=await ghGet(env,s.token,old);await fetch(ghUrl(env,old),{method:'DELETE',headers:{...ghHeaders(s.token),'Content-Type':'application/json'},body:JSON.stringify({message:`[CF-Pages-Skip] Delete site image`,sha:d.sha,branch:env.GITHUB_BRANCH||'main'})})}catch{}}await saveJson(env,s.token,SETTINGS,settings,'[CF-Pages-Skip] Remove site image');return json({ok:true,settings})}
+
+
+async function bookingCall(env,path,init={}){
+  if(!env.RESERVATIONS)return json({error:'예약 서버가 아직 연결되지 않았습니다.'},503,{'Cache-Control':'no-store'});
+  const stub=env.RESERVATIONS.get(env.RESERVATIONS.idFromName('main-calendar-v1'));
+  return stub.fetch('https://reservation.internal'+path,init)
+}
+export class ReservationCalendar extends ReservationStore {
+  constructor(state,env){
+    const token=env.GITHUB_TOKEN;
+    super(state,env,{
+      read:async()=>{if(!token)throw new Error('Missing settings token');return ghJson(env,token,SETTINGS)},
+      write:async(body)=>{
+        if(!token)throw new Error('Missing settings token');
+        try{return await saveSettings(new Request('https://reservation.internal/settings',{method:'PUT',body:JSON.stringify(body)}),env,{token})}
+        catch(e){e.status=e.status||503;throw e}
+      }
+    })
+  }
+}

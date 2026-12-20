@@ -1,4 +1,4 @@
-const C=window.ARTMUG_CONFIG||{},API=C.API_BASE||'',ADMIN_API='/admin-api';let S=null,items=[],presetItems=[],fixedItems=[],quoteState={},quoteOrderEditing=false;let portfolioAdminPage=1,presetAdminPage=1,fixedAdminPage=1,portfolioAdminCategory='all';let availabilityAdminView=null,availabilityAdminSelected=new Set(),availabilityAdminMulti=false,availabilityAdminStatus='available',availabilityAdminDirty=false,availabilityAdminUndo=null;const ADMIN_PAGE_SIZE=15;const QUOTE_BANNERS=[['top','상단배너'],['floating','플로팅배너'],['bottom1','하단배너 1칸'],['bottom3','하단배너 3칸'],['bottom6','하단배너 6칸']],QUOTE_OPTIONS=[['sameDay','당일마감'],['fast','빠른마감'],['private','포트폴리오 비공개']];const $=id=>document.getElementById(id);
+const C=window.ARTMUG_CONFIG||{},API=C.API_BASE||'',ADMIN_API='/admin-api';let S=null,items=[],presetItems=[],fixedItems=[],quoteState={},quoteOrderEditing=false;let portfolioAdminPage=1,presetAdminPage=1,fixedAdminPage=1,portfolioAdminCategory='all';let availabilityAdminView=null,availabilityAdminSelected=new Set(),availabilityAdminMulti=false,availabilityAdminStatus='available',availabilityAdminDirty=false,availabilityAdminUndo=null;let bookingAdminOverlay={};const ADMIN_PAGE_SIZE=15;const QUOTE_BANNERS=[['top','상단배너'],['floating','플로팅배너'],['bottom1','하단배너 1칸'],['bottom3','하단배너 3칸'],['bottom6','하단배너 6칸']],QUOTE_OPTIONS=[['sameDay','당일마감'],['fast','빠른마감'],['private','포트폴리오 비공개']];const $=id=>document.getElementById(id);
 const PRESET_UPLOAD_EXTS=new Set(['gif','png','jpg','jpeg','webp']);
 const ADMIN_PAUSED_GIF='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
 let adminGifObserver=null;
@@ -502,10 +502,11 @@ function adminAvailabilityDays(view){return new Date(Date.UTC(view.year,view.mon
 function adminAvailabilityFirst(view){return new Date(Date.UTC(view.year,view.month-1,1)).getUTCDay()}
 function adminAvailabilityMeta(status){
   return {
-    available:{label:'접수 가능',className:'is-available'},
+    available:{label:'작업 가능',className:'is-available'},
     closed:{label:'마감',className:'is-closed'},
     off:{label:'휴무',className:'is-off'},
-    reserved:{label:'예약',className:'is-reserved'}
+    reserved:{label:'예약',className:'is-reserved'},
+    pending:{label:'예약중',className:'is-pending'}
   }[status]||null
 }
 function adminAvailabilityRange(start,end){
@@ -529,6 +530,7 @@ function collectAvailabilityCalendarAdmin(){
 function applyAvailabilityStatus(status,dates=[...availabilityAdminSelected]){
   const cfg=ensureAvailabilityCalendar();
   if(!dates.length)return;
+  if(dates.some(date=>bookingAdminOverlay[date])){alert('문의 관리에서 연결된 예약을 먼저 취소하거나 시작일을 변경해주세요.');return}
   availabilityAdminUndo={
     dates:JSON.parse(JSON.stringify(cfg.dates||{})),
     reservationNotes:JSON.parse(JSON.stringify(cfg.reservationNotes||{}))
@@ -580,7 +582,7 @@ function renderAvailabilityCalendarAdmin(){
   const cells=[];
   for(let i=0;i<first;i++)cells.push('<span class="availability-admin-day is-empty"></span>');
   for(let day=1;day<=days;day++){
-    const ymd=key+'-'+String(day).padStart(2,'0'),savedStatus=cfg.dates[ymd],dow=new Date(Date.UTC(view.year,view.month-1,day)).getUTCDay(),isWeekend=dow===0||dow===6,weekendsDefaultOff=cfg.weekendsDefaultOff!==false,resolvedStatus=ymd<today?'closed':(['available','closed','off','reserved'].includes(savedStatus)?savedStatus:((weekendsDefaultOff&&isWeekend)?'off':'available')),meta=adminAvailabilityMeta(resolvedStatus),selected=availabilityAdminSelected.has(ymd);
+    const ymd=key+'-'+String(day).padStart(2,'0'),savedStatus=bookingAdminOverlay[ymd]||cfg.dates[ymd],dow=new Date(Date.UTC(view.year,view.month-1,day)).getUTCDay(),isWeekend=dow===0||dow===6,weekendsDefaultOff=cfg.weekendsDefaultOff!==false,resolvedStatus=ymd<today?'closed':(['available','closed','off','reserved','pending'].includes(savedStatus)?savedStatus:((weekendsDefaultOff&&isWeekend)?'off':'available')),meta=adminAvailabilityMeta(resolvedStatus),selected=availabilityAdminSelected.has(ymd);
     cells.push(
       '<button type="button" class="availability-admin-day '+meta.className+' '+(selected?'is-selected':'')+' '+(ymd===today?'is-today':'')+'" data-availability-date="'+ymd+'">'+
         '<span>'+day+'</span><small>'+meta.label+'</small>'+
@@ -589,7 +591,8 @@ function renderAvailabilityCalendarAdmin(){
   }
   const rem=cells.length%7;if(rem)for(let i=rem;i<7;i++)cells.push('<span class="availability-admin-day is-empty"></span>');
   const selectedOne=!availabilityAdminMulti&&availabilityAdminSelected.size===1?[...availabilityAdminSelected][0]:'';
-  const selectedStoredStatus=selectedOne?String(cfg.dates[selectedOne]||''):'';
+  const selectedStoredStatus=selectedOne?String(bookingAdminOverlay[selectedOne]||cfg.dates[selectedOne]||''):'';
+  const selectedLocked=!!bookingAdminOverlay[selectedOne];
   const selectedReservationNote=selectedOne?String(cfg.reservationNotes[selectedOne]||''):'';
   const statusButtons=['available','closed','off','reserved'].map(status=>{
     const meta=adminAvailabilityMeta(status);
@@ -609,7 +612,7 @@ function renderAvailabilityCalendarAdmin(){
     '</div>'+
     '<div class="availability-admin-weekdays">'+['일','월','화','수','목','금','토'].map(x=>'<span>'+x+'</span>').join('')+'</div>'+
     '<div class="availability-admin-days">'+cells.join('')+'</div>'+
-    (selectedOne?'<div class="availability-single-editor"><div class="availability-single-status-line"><strong>'+selectedOne+'</strong><span>상태 변경</span>'+singleStatusButtons+'<button type="button" class="availability-admin-status is-unset" data-availability-single-status="unset">미등록</button></div>'+(selectedStoredStatus==='reserved'?'<label class="availability-reservation-note-editor"><span>예약 작업명 (관리자 전용)</span><input id="availabilityReservationNote" type="text" value="'+adminEsc(selectedReservationNote)+'" placeholder="예: 키제님 작업 / 유이비님 작업"><small>여러 명이면 / 로 구분해 입력하세요. 공개 사이트에는 각 이름을 초성으로 변환해 표시합니다.</small></label>':'')+'</div>':'')+
+    (selectedLocked?'<div class="availability-single-editor"><strong>'+selectedOne+'</strong><p>문의 관리에서 예약 상태와 작업 시작일을 변경할 수 있습니다.</p></div>':selectedOne?'<div class="availability-single-editor"><div class="availability-single-status-line"><strong>'+selectedOne+'</strong><span>상태 변경</span>'+singleStatusButtons+'<button type="button" class="availability-admin-status is-unset" data-availability-single-status="unset">미등록</button></div>'+(selectedStoredStatus==='reserved'?'<label class="availability-reservation-note-editor"><span>예약 작업명 (관리자 전용)</span><input id="availabilityReservationNote" type="text" value="'+adminEsc(selectedReservationNote)+'" placeholder="예: 키제님 작업 / 유이비님 작업"><small>여러 명이면 / 로 구분해 입력하세요. 공개 사이트에는 각 이름을 초성으로 변환해 표시합니다.</small></label>':'')+'</div>':'')+
     '<div class="availability-admin-save-row"><span id="availabilityCalendarSaveState" data-state="'+(availabilityAdminDirty?'dirty':'saved')+'">'+(availabilityAdminDirty?'저장 전 변경사항':'저장됨')+'</span><button type="button" id="saveAvailabilityCalendar" class="primary-button admin-compact">일정 저장</button></div>';
 
   root.querySelectorAll('[data-availability-admin-shift]').forEach(b=>b.onclick=()=>{availabilityAdminView=adminAvailabilityShift(view,Number(b.dataset.availabilityAdminShift||0));renderAvailabilityCalendarAdmin()});
@@ -693,7 +696,7 @@ function renderScheduleAdmin(){
     <div class="wide schedule-admin-top">
       <label class="toggle schedule-enabled-toggle"><input id="scheduleEnabled" type="checkbox" ${S.scheduleEnabled!==false?'checked':''}> 작업 일정 안내 표시</label>
     </div>
-    <label><span>기준 날짜</span><input id="scheduleDate" type="date" value="${adminEsc(S.scheduleDate||'')}"><small class="field-note">공개 페이지는 한국 시간 기준 밤 10시 전에는 오늘, 밤 10시 이후에는 다음날보다 과거인 날짜를 자동으로 보정해 표시합니다. 일정 달력에 예약이 있으면 가장 마지막 예약일 다음 날부터 확인하여, 토·일 및 휴무로 지정된 날짜를 건너뛴 첫 작업 가능일이 작업 시작일로 자동 적용됩니다.</small></label>
+    <label><span>기준 날짜</span><input id="scheduleDate" type="date" value="${adminEsc(S.scheduleDate||'')}"><small class="field-note">공개 페이지는 한국 시간 기준 밤 10시 전에는 오늘, 이후에는 다음날을 기준으로 합니다. 기준 날짜 이후 예약중·예약·마감·휴무를 제외한 가장 빠른 작업 가능일을 자동 표시합니다. 문의에서 접수된 예약은 문의 관리에서 변경할 수 있습니다.</small></label>
     <div class="wide schedule-date-color-admin">
       <div class="schedule-date-color-controls">
         <label class="schedule-date-color-picker">날짜 강조 색상 <input id="scheduleDateColorPicker" type="color" value="${scheduleDateColor.toLowerCase()}"></label>

@@ -20,7 +20,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
+
+      - name: Test Worker
+        run: npm test
+        working-directory: worker
 
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v3
@@ -29,3 +33,4 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: worker
           command: deploy
+
