@@ -112,7 +112,7 @@ export class ReservationStore {
         if(!/^[a-f0-9-]{36}$/i.test(id)||!/^[a-f0-9-]{36}$/i.test(client)||!validDate(date)||!nickname||!content||typeof b.content!=='string'||b.content.length>24000||!Array.isArray(b.types)||!b.types.length||b.types.length>30||!b.types.every(x=>typeof x==='string'&&x.trim()&&x.length<=100))throw fail('필수 문의 항목을 확인해주세요.');
         const types=[...new Set(b.types.map(x=>x.trim()))],fingerprint=await digest(JSON.stringify([date,nickname,types,content]));
         const existing=list(this.sql,'SELECT * FROM inquiries WHERE id=?',id)[0];
-        if(existing){if(existing.client!==client||existing.fingerprint!==fingerprint)throw fail('문의 요청이 변경되었습니다. 다시 시도해주세요.',409);await this.arm();return json({receipt:receipt(existing),overlay:this.overlay()})}
+        if(existing){if(existing.client!==client||existing.fingerprint!==fingerprint)throw fail('문의 요청이 변경되었습니다. 다시 시도해주세요.',409);if(existing.status==='deleted')throw fail('삭제된 문의입니다. 새 문의를 작성해주세요.',409);await this.arm();return json({receipt:receipt(existing),overlay:this.overlay()})}
         const duplicate=list(this.sql,"SELECT * FROM inquiries WHERE client=? AND fingerprint=? AND status IN ('pending','confirmed') LIMIT 1",client,fingerprint)[0];
         if(duplicate){await this.arm();return json({receipt:receipt(duplicate),overlay:this.overlay()})}
         const ipHash=await digest((this.env.SESSION_SECRET||'')+'|'+(req.headers.get('X-Reservation-IP')||'unknown'));
@@ -136,7 +136,7 @@ export class ReservationStore {
         await this.arm();return json({receipt:receipt(row),overlay:this.overlay()},201)
       }
       if(p==='/admin/list'&&req.method==='GET'){
-        const records=list(this.sql,'SELECT id,number,nickname,types,content,date,status,created_at,expires_at,confirmed_at,cancelled_at,expired_at,read_at,memo FROM inquiries ORDER BY created_at DESC').map(parse);
+        const records=list(this.sql,"SELECT id,number,nickname,types,content,date,status,created_at,expires_at,confirmed_at,cancelled_at,expired_at,read_at,memo FROM inquiries WHERE status<>'deleted' ORDER BY created_at DESC").map(parse);
         return json({records,holdHours:this.getHours(),overlay:this.overlay()})
       }
       if(p==='/admin/config'&&req.method==='POST'){
@@ -145,7 +145,7 @@ export class ReservationStore {
       }
       if(p==='/admin/action'&&req.method==='POST'){
         const b=await req.json(),id=clean(b.id,80),action=b.action;
-        let r=list(this.sql,'SELECT * FROM inquiries WHERE id=?',id)[0];if(!r)throw fail('문의를 찾을 수 없습니다.',404);
+        let r=list(this.sql,'SELECT * FROM inquiries WHERE id=?',id)[0];if(!r||r.status==='deleted'&&action!=='delete')throw fail('문의를 찾을 수 없습니다.',404);
         let settings;if(['confirm','move'].includes(action))settings=await this.readBase(true);
         const at=Date.now();this.expire(at);
         this.state.storage.transactionSync(()=>{
@@ -159,6 +159,12 @@ export class ReservationStore {
           }else if(action==='cancel'){
             if(!active(r.status))throw fail('이미 종료된 문의입니다.',409);
             this.sql.exec("UPDATE inquiries SET status='cancelled',cancelled_at=?,read_at=COALESCE(read_at,?) WHERE id=?",at,at,id)
+          }else if(action==='delete'){
+            if(r.status==='deleted')return; // Safe to retry an acknowledged deletion.
+            if(r.status!=='cancelled')throw fail('예약 취소된 문의만 삭제할 수 있습니다.',409);
+            // Erase inquiry details permanently; retain only an internal tombstone to prevent
+            // reused inquiry numbers, resurrection by stale retries, and rate-limit bypass.
+            this.sql.exec("UPDATE inquiries SET status='deleted',nickname='',types='[]',content='',date='',memo='',expires_at=NULL,confirmed_at=NULL,cancelled_at=NULL,expired_at=NULL,read_at=NULL WHERE id=? AND status='cancelled'",id)
           }else if(action==='extend'){
             if(r.status!=='pending'||!Number.isInteger(b.hours)||b.hours<1||b.hours>168)throw fail('활성 임시 예약만 1~168시간 연장할 수 있습니다.');
             this.sql.exec('UPDATE inquiries SET expires_at=?,read_at=COALESCE(read_at,?) WHERE id=?',Math.max(at,r.expires_at)+b.hours*HOUR,at,id)

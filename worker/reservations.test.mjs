@@ -72,3 +72,32 @@ test('unauthenticated clients cannot access admin inquiry routes; public origin 
   }
   const r=await worker.fetch(new Request('https://example.test/api/public/inquiries',{method:'POST',headers:{Origin:'https://other.example','Content-Type':'application/json'},body:'{}'}),env);assert.equal(r.status,403)
 });
+test('admin deletion erases only cancelled inquiries and preserves other reservations and numbers',async()=>{
+  const h=harness(),a=form();
+  const first=await h.request('/submit',a);assert.equal(first.status,201);
+  assert.equal((await h.action(a.id,'delete')).status,409);
+  await h.action(a.id,'confirm');assert.equal((await h.action(a.id,'delete')).status,409);
+  await h.action(a.id,'memo',{memo:'private memo'});await h.action(a.id,'cancel');
+  const b=form(),second=await h.request('/submit',b);assert.equal(second.status,201);
+  const before=await h.request('/availability');
+  assert.equal((await h.action(a.id,'delete')).status,200);
+  assert.equal((await h.action(a.id,'delete')).status,200);
+  assert.deepEqual((await h.request('/availability')).overlay,before.overlay);
+  assert.deepEqual((await h.list()).map(r=>r.id),[b.id]);
+  const tombstone=h.db.prepare('SELECT * FROM inquiries WHERE id=?').get(a.id);
+  assert.equal(tombstone.status,'deleted');assert.equal(tombstone.nickname,'');assert.equal(tombstone.content,'');assert.equal(tombstone.memo,'');assert.equal(tombstone.date,'');assert.equal(tombstone.types,'[]');
+  assert.equal((await h.action(a.id,'memo',{memo:'stale'})).status,404);
+  assert.equal((await h.request('/submit',a)).status,409);
+  const c=form(other),third=await h.request('/submit',c);assert.equal(third.status,201);
+  assert.notEqual(third.receipt.number,first.receipt.number);assert.notEqual(third.receipt.number,second.receipt.number);
+  assert.match(third.receipt.number,/-003$/);
+  assert.equal((await h.request('/submit',form(addDays(other,1)))).status,429);
+  h.restart();assert.deepEqual((await h.list()).map(r=>r.id).sort(),[b.id,c.id].sort());
+  assert.equal((await h.request('/availability')).overlay[date],'pending');
+});
+test('expired inquiries cannot be deleted by the cancelled-only action',async()=>{
+  const h=harness(),a=form();await h.request('/submit',a);
+  h.db.prepare('UPDATE inquiries SET expires_at=? WHERE id=?').run(Date.now()-1,a.id);
+  await h.store.alarm();assert.equal((await h.action(a.id,'delete')).status,409);
+  assert.equal((await h.list())[0].status,'expired');
+});

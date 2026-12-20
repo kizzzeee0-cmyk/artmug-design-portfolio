@@ -9,6 +9,7 @@ function adminBookingBadge(row){return '<span class="booking-admin-badge '+booki
 function adminBookingActions(row,detail=false){
   return (row.status==='pending'||row.status==='expired'?'<button type="button" class="primary-button admin-compact" data-booking-action="confirm">예약 확정</button>':'')+
     (row.status==='pending'||row.status==='confirmed'?'<button type="button" class="danger admin-compact" data-booking-action="cancel">예약 취소</button>':'')+
+    (row.status==='cancelled'?'<button type="button" class="danger admin-compact" data-booking-action="delete">삭제</button>':'')+
     (!detail?'<button type="button" class="ghost admin-compact" data-booking-action="detail">상세 보기</button>':'')
 }
 function adminBookingCounts(){
@@ -52,13 +53,22 @@ async function runManagedAction(id,action,extra={},button){
   const row=managedInquiries.find(r=>r.id===id);if(!row)return;
   if(action==='confirm'&&!confirm(adminBookingDate(row.date)+' 작업 예약을 확정할까요?'))return;
   if(action==='cancel'&&!confirm('예약을 취소하고 연결된 날짜를 해제할까요? 문의 이력은 보관됩니다.'))return;
+  if(action==='delete'){
+    if(row.status!=='cancelled')return;
+    if(!confirm('취소된 문의를 삭제할까요? 문의 내용과 관리자 메모는 복구할 수 없습니다.'))return
+  }
   if(button)button.disabled=true;
   try{
     const d=await api('/api/admin/inquiries/action',{method:'POST',body:JSON.stringify({id,action,...extra})});
     bookingAdminOverlay=d.overlay||bookingAdminOverlay;
     if(S&&!availabilityAdminDirty)renderAvailabilityCalendarAdmin();
-    if(managedLoading)await managedLoading;await loadManagedInquiries();
-    if(action!=='read')showToast({confirm:'예약이 확정되었습니다.',cancel:'예약이 취소되었습니다.',memo:'메모를 저장했습니다.',extend:'임시 예약 시간이 연장되었습니다.',move:'작업 시작일을 변경했습니다.'}[action]||'저장되었습니다.');
+    if(managedLoading)await managedLoading;
+    if(action==='delete'){
+      managedInquiries=managedInquiries.filter(r=>r.id!==id);renderManagedInquiries();
+      if(managedDialogId===id&&$('bookingAdminDialog').open)$('bookingAdminDialog').close()
+    }
+    await loadManagedInquiries();
+    if(action!=='read')showToast({confirm:'예약이 확정되었습니다.',cancel:'예약이 취소되었습니다.',delete:'문의가 삭제되었습니다.',memo:'메모를 저장했습니다.',extend:'임시 예약 시간이 연장되었습니다.',move:'작업 시작일을 변경했습니다.'}[action]||'저장되었습니다.');
     if(managedDialogId===id&&action!=='read'&&$('bookingAdminDialog').open)renderManagedDialog(id)
   }catch(e){showToast(e.message,'error');if($('bookingAdminDialog').open)$('bookingDialogStatus').textContent=e.message;else $('bookingAdminStatus').textContent=e.message}
   finally{if(button)button.disabled=false}
