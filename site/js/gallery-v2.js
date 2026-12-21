@@ -618,6 +618,8 @@ async function loadRemotePortfolioPage(data){
 async function renderPortfolioCategory(id,scroll,loadRemote=true){
  const data=state.portfolio.get(id);if(!data)return;
  const {cat}=data,k=layoutKey(cat),cfg=catConfig(cat);
+ const groupedSection=['bottom-split','bottom-three','bottom-banner'].includes(k)||['4cutframe','4cutframe-small'].includes(id);
+ const sectionHeading=(controls='')=>groupedSection?'<div class="v2-cat-head v2-bottom-heading"><h3>'+esc(cat.displayLabel||cat.label)+'</h3>'+controls+'</div>':controls?'<div class="v2-cat-head v2-filter-only">'+controls+'</div>':'';
  const sec=document.querySelector('[data-v2-cat="'+CSS.escape(id)+'"]');if(!sec)return;
  sec.dataset.v2Hydrated='1';
  sec.classList.remove('is-pending');
@@ -656,7 +658,7 @@ async function renderPortfolioCategory(id,scroll,loadRemote=true){
  if(typeOn&&data.filter!=='ALL'&&!filterValues.includes(data.filter)){data.filter='ALL';data.page=1;return renderPortfolioCategory(id,false,data.remote)}
  if((data.filter||'ALL')==='ALL'&&Number(data.total??items.length)===0){
   sec.hidden=cat.showEmpty!==true;
-  sec.innerHTML=cat.showEmpty===true?'<p class="v2-loading">'+esc(cat.emptyText||'현재 포트폴리오 준비 중입니다!')+'</p>':'';
+  sec.innerHTML=cat.showEmpty===true?sectionHeading()+'<p class="v2-loading">'+esc(cat.emptyText||'현재 포트폴리오 준비 중입니다!')+'</p>':'';
   sec.removeAttribute('aria-busy');
   refreshVisiblePortfolioCategoryEdges();
   sendDetailedSectionMap();requestHeight();
@@ -668,9 +670,8 @@ async function renderPortfolioCategory(id,scroll,loadRemote=true){
  const typeButtonLabel=v=>v==='ALL'?'전체':(k==='profile'?'움짤프사 '+v+' · '+String(guide[v]?.title||v):'TYPE '+v+' · '+String(guide[v]?.title||v));
  const controls=typeOn?'<div class="v2-type-filter">'+filterValues.map(v=>'<button type="button" data-v2-filter="'+id+':'+v+'" class="'+((data.filter||'ALL')===v?'is-active':'')+'">'+esc(typeButtonLabel(v))+'</button>').join('')+'</div>':'';
  sec.hidden=false;
- const isBottom=['bottom-split','bottom-three','bottom-banner'].includes(k);
  const frameRatio=k==='four-cut-small'?';--v2-frame-ratio:'+Math.max(1,Number(cat.displayWidth)||1200)+' / '+Math.max(1,Number(cat.displayHeight)||4000):'';
- const heading=isBottom?'<div class="v2-cat-head v2-bottom-heading"><h3>'+esc(cat.displayLabel||cat.label)+'</h3>'+controls+'</div>':controls?'<div class="v2-cat-head v2-filter-only">'+controls+'</div>':'';
+ const heading=sectionHeading(controls);
  sec.innerHTML=heading+guideHtml(cat)+
   '<div class="v2-cat-grid v2-layout-'+k+' '+(k==='bottom-split'?'is-bottom-split':'')+'" style="--v2-cols:'+cfg.columns+frameRatio+'">'+items.map((x,i)=>itemCard(x,cat,i<cfg.columns,i===0)).join('')+'</div>'+
   pagination(id,pages,data.page);
@@ -701,9 +702,9 @@ function refreshVisiblePortfolioCategoryEdges(){
 let selectedPortfolioGroup='',portfolioGroups=[],portfolioRenderVersion=0;
 let portfolioSnapshotAt=0,portfolioSnapshotSignature='',portfolioRefreshPromise=null,portfolioRefreshAttemptAt=0;
 const PORTFOLIO_RECHECK_MS=30000;
-const publicGroupOrder=[['profile','움짤프사'],['top-banner','상단배너'],['floating-banner','플로팅배너'],['bottom','하단배너'],['signature','시그풍'],['4cutframe','인생네컷 대형 (2×2)'],['4cutframe-small','인생네컷 소형 (1×4)'],['cheki','체키틀']];
+const publicGroupOrder=[['profile','움짤프사'],['top-banner','상단배너'],['floating-banner','플로팅배너'],['bottom','하단배너'],['signature','시그풍'],['4cutframe','인생네컷'],['cheki','체키틀']];
 function logicalPublicPortfolioId(x){const id=String(x?.category||'');return /^profile(?:-|$)/.test(id)?'profile':id==='bottom-split'&&Number(x.width)===720&&Number(x.height)===450?'bottom-three':id}
-function groupForPortfolioId(id){return ['bottom-split','bottom-three','bottom-banner'].includes(id)?'bottom':/^profile(?:-|$)/.test(id)?'profile':id}
+function groupForPortfolioId(id){return ['bottom-split','bottom-three','bottom-banner'].includes(id)?'bottom':['4cutframe','4cutframe-small'].includes(id)?'4cutframe':/^profile(?:-|$)/.test(id)?'profile':id}
 function drawPortfolioMenu(){
  const el=$('#portfolioCategoryMenu');if(!el)return;
  el.innerHTML=portfolioGroups.map(x=>'<button type="button" data-portfolio-group="'+esc(x.id)+'" aria-pressed="'+String(x.id===selectedPortfolioGroup)+'" class="'+(x.id===selectedPortfolioGroup?'is-active':'')+'">'+esc(x.label)+'</button>').join('');
@@ -739,7 +740,8 @@ function applyPortfolioSnapshot(live,index){
   state.portfolio.set(cat.id,{cat:{...cat,displayLabel:labels[cat.id]||cat.label},items,page:old?.page||1,filter:old?.filter||'ALL',remote:false})
  }
  const bottomIds=['bottom-split','bottom-three','bottom-banner'].filter(id=>state.portfolio.has(id));
- portfolioGroups=publicGroupOrder.map(([id,label])=>({id,label:id==='4cutframe'||id==='4cutframe-small'?state.portfolio.get(id)?.cat.label||label:label,ids:id==='bottom'?bottomIds:state.portfolio.has(id)?[id]:[]})).filter(x=>x.ids.length);
+ const fourCutIds=['4cutframe','4cutframe-small'].filter(id=>state.portfolio.has(id));
+ portfolioGroups=publicGroupOrder.map(([id,label])=>({id,label,ids:id==='bottom'?bottomIds:id==='4cutframe'?fourCutIds:state.portfolio.has(id)?[id]:[]})).filter(x=>x.ids.length);
  for(const [id,d] of state.portfolio)if(!portfolioGroups.some(x=>x.ids.includes(id)))portfolioGroups.push({id,label:d.cat.label,ids:[id]});
 }
 function refreshPortfolioSnapshot(force=false){
