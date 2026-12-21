@@ -100,7 +100,8 @@ const defaults={
  'floating-banner':{pcColumns:8,pcPerPage:24,mobileColumns:5,mobilePerPage:15},
  'bottom-banner':{pcColumns:2,pcPerPage:16,mobileColumns:2,mobilePerPage:16},
  'bottom-split':{pcColumns:2,pcPerPage:10,mobileColumns:2,mobilePerPage:10},
- 'four-cut':{pcColumns:5,pcPerPage:15,mobileColumns:3,mobilePerPage:9}
+ 'four-cut':{pcColumns:5,pcPerPage:15,mobileColumns:3,mobilePerPage:9},
+ 'four-cut-small':{pcColumns:8,pcPerPage:16,mobileColumns:5,mobilePerPage:10}
 };
 function layoutKey(c){
  const id=String(c?.id||''),label=String(c?.label||'').replace(/\s/g,'');
@@ -110,6 +111,7 @@ function layoutKey(c){
  if(id==='bottom-banner'||label.includes('하단배너일반'))return'bottom-banner';
  if(id==='bottom-three')return'bottom-three';
  if(id==='bottom-split'||label.includes('하단배너분할'))return'bottom-split';
+ if(id==='4cutframe-small')return'four-cut-small';
  if(/four-cut|4cut/.test(id)||label.includes('인생네컷'))return'four-cut';
  return id||'custom'
 }
@@ -653,8 +655,8 @@ async function renderPortfolioCategory(id,scroll,loadRemote=true){
  }
  if(typeOn&&data.filter!=='ALL'&&!filterValues.includes(data.filter)){data.filter='ALL';data.page=1;return renderPortfolioCategory(id,false,data.remote)}
  if((data.filter||'ALL')==='ALL'&&Number(data.total??items.length)===0){
-  sec.hidden=true;
-  sec.innerHTML='';
+  sec.hidden=cat.showEmpty!==true;
+  sec.innerHTML=cat.showEmpty===true?'<p class="v2-loading">'+esc(cat.emptyText||'현재 포트폴리오 준비 중입니다!')+'</p>':'';
   sec.removeAttribute('aria-busy');
   refreshVisiblePortfolioCategoryEdges();
   sendDetailedSectionMap();requestHeight();
@@ -667,9 +669,10 @@ async function renderPortfolioCategory(id,scroll,loadRemote=true){
  const controls=typeOn?'<div class="v2-type-filter">'+filterValues.map(v=>'<button type="button" data-v2-filter="'+id+':'+v+'" class="'+((data.filter||'ALL')===v?'is-active':'')+'">'+esc(typeButtonLabel(v))+'</button>').join('')+'</div>':'';
  sec.hidden=false;
  const isBottom=['bottom-split','bottom-three','bottom-banner'].includes(k);
+ const frameRatio=k==='four-cut-small'?';--v2-frame-ratio:'+Math.max(1,Number(cat.displayWidth)||1200)+' / '+Math.max(1,Number(cat.displayHeight)||4000):'';
  const heading=isBottom?'<div class="v2-cat-head v2-bottom-heading"><h3>'+esc(cat.displayLabel||cat.label)+'</h3>'+controls+'</div>':controls?'<div class="v2-cat-head v2-filter-only">'+controls+'</div>':'';
  sec.innerHTML=heading+guideHtml(cat)+
-  '<div class="v2-cat-grid v2-layout-'+k+' '+(k==='bottom-split'?'is-bottom-split':'')+'" style="--v2-cols:'+cfg.columns+'">'+items.map((x,i)=>itemCard(x,cat,i<cfg.columns,i===0)).join('')+'</div>'+
+  '<div class="v2-cat-grid v2-layout-'+k+' '+(k==='bottom-split'?'is-bottom-split':'')+'" style="--v2-cols:'+cfg.columns+frameRatio+'">'+items.map((x,i)=>itemCard(x,cat,i<cfg.columns,i===0)).join('')+'</div>'+
   pagination(id,pages,data.page);
  const grid=sec.querySelector('.v2-cat-grid');if(grid&&(k==='bottom-split'||k==='bottom-three')){grid.classList.remove('is-bottom-split');grid.classList.add('v2-size-separated');grid.querySelectorAll('.v2-work-card').forEach(card=>splitCardLabel(card,k==='bottom-three'?'three':'six'))}
  bindPortfolioMediaFallbacks(sec);
@@ -698,7 +701,7 @@ function refreshVisiblePortfolioCategoryEdges(){
 let selectedPortfolioGroup='',portfolioGroups=[],portfolioRenderVersion=0;
 let portfolioSnapshotAt=0,portfolioSnapshotSignature='',portfolioRefreshPromise=null,portfolioRefreshAttemptAt=0;
 const PORTFOLIO_RECHECK_MS=30000;
-const publicGroupOrder=[['profile','움짤프사'],['top-banner','상단배너'],['floating-banner','플로팅배너'],['bottom','하단배너'],['signature','시그풍'],['4cutframe','인생네컷'],['cheki','체키틀']];
+const publicGroupOrder=[['profile','움짤프사'],['top-banner','상단배너'],['floating-banner','플로팅배너'],['bottom','하단배너'],['signature','시그풍'],['4cutframe','인생네컷 대형 (2×2)'],['4cutframe-small','인생네컷 소형 (1×4)'],['cheki','체키틀']];
 function logicalPublicPortfolioId(x){const id=String(x?.category||'');return /^profile(?:-|$)/.test(id)?'profile':id==='bottom-split'&&Number(x.width)===720&&Number(x.height)===450?'bottom-three':id}
 function groupForPortfolioId(id){return ['bottom-split','bottom-three','bottom-banner'].includes(id)?'bottom':/^profile(?:-|$)/.test(id)?'profile':id}
 function drawPortfolioMenu(){
@@ -730,13 +733,13 @@ function applyPortfolioSnapshot(live,index){
  const cats=(state.settings?.portfolioCategories||[]).filter(c=>c.enabled!==false&&!c.hiddenLegacy);
  for(const cat of cats){
   const items=index.filter(x=>logicalPublicPortfolioId(x)===cat.id);
-  if(!items.length)continue;
+  if(!items.length&&cat.showEmpty!==true)continue;
   const labels={'bottom-split':'6분할','bottom-three':'3분할','bottom-banner':'1칸'};
   const old=previous.get(cat.id);
   state.portfolio.set(cat.id,{cat:{...cat,displayLabel:labels[cat.id]||cat.label},items,page:old?.page||1,filter:old?.filter||'ALL',remote:false})
  }
  const bottomIds=['bottom-split','bottom-three','bottom-banner'].filter(id=>state.portfolio.has(id));
- portfolioGroups=publicGroupOrder.map(([id,label])=>({id,label,ids:id==='bottom'?bottomIds:state.portfolio.has(id)?[id]:[]})).filter(x=>x.ids.length);
+ portfolioGroups=publicGroupOrder.map(([id,label])=>({id,label:id==='4cutframe'||id==='4cutframe-small'?state.portfolio.get(id)?.cat.label||label:label,ids:id==='bottom'?bottomIds:state.portfolio.has(id)?[id]:[]})).filter(x=>x.ids.length);
  for(const [id,d] of state.portfolio)if(!portfolioGroups.some(x=>x.ids.includes(id)))portfolioGroups.push({id,label:d.cat.label,ids:[id]});
 }
 function refreshPortfolioSnapshot(force=false){

@@ -319,7 +319,7 @@
     },
     {
       "id": "4cutframe",
-      "label": "인생 네컷",
+      "label": "인생네컷 대형 (2×2)",
       "enabled": true,
       "displayWidth": 1800,
       "displayHeight": 2400,
@@ -336,7 +336,30 @@
       "pcColumns": 4,
       "pcPerPage": 12,
       "mobileColumns": 3,
-      "mobilePerPage": 9
+      "mobilePerPage": 9,
+      "showEmpty": true
+    },
+    {
+      "id": "4cutframe-small",
+      "label": "인생네컷 소형 (1×4)",
+      "enabled": true,
+      "showEmpty": true,
+      "displayWidth": 1200,
+      "displayHeight": 4000,
+      "strictSize": false,
+      "uploadWidth": 1200,
+      "uploadHeight": 4000,
+      "formats": [
+        "png",
+        "jpeg",
+        "gif",
+        "webp"
+      ],
+      "emptyText": "등록된 인생네컷 소형 작업물이 아직 없습니다.",
+      "pcColumns": 8,
+      "pcPerPage": 16,
+      "mobileColumns": 5,
+      "mobilePerPage": 10
     },
     {
       "id": "type-guide-assets",
