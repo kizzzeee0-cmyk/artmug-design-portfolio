@@ -3,7 +3,8 @@ const API_VERSION='2026-03-10';
 const SETTINGS='site/data/settings.json',PRESETS='site/data/presets.json',INDEX='portfolio/index.json';
 const enc=new TextEncoder(),dec=new TextDecoder();
 export default {async fetch(req,env,ctx){try{if(req.method==='OPTIONS')return cors(new Response(null,{status:204}),req,env);const u=new URL(req.url),p=u.pathname;
-if(p==='/health')return cors(json({ok:true,version:'1.1.0',vars:{owner:!!env.GITHUB_OWNER,repo:!!env.GITHUB_REPO,branch:!!env.GITHUB_BRANCH,password:!!env.ADMIN_PASSWORD,session:!!env.SESSION_SECRET,token:!!env.GITHUB_TOKEN}}),req,env);
+if(p==='/health'&&u.searchParams.get('check')==='github')return cors(await githubReadHealth(env),req,env);
+if(p==='/health')return cors(json({ok:true,version:'1.1.1',vars:{owner:!!env.GITHUB_OWNER,repo:!!env.GITHUB_REPO,branch:!!env.GITHUB_BRANCH,password:!!env.ADMIN_PASSWORD,session:!!env.SESSION_SECRET,token:!!env.GITHUB_TOKEN}}),req,env);
 if(p==='/auth/login'&&req.method==='POST')return passwordLogin(req,env);if(p==='/auth/logout'&&req.method==='POST')return logout(req,env);
 if(p==='/api/public/availability'&&req.method==='GET')return cors(await bookingCall(env,'/availability'),req,env);
 if(p==='/api/public/inquiries'&&req.method==='POST'){
@@ -32,7 +33,7 @@ if(p.startsWith('/api/admin/inquiries')){
 if(p==='/api/admin/session')return cors(json({user:{login:s.login,avatar:s.avatar||''}}),req,env);
 if(p==='/api/admin/settings'&&req.method==='GET'){const token=env.GITHUB_TOKEN||s.token;if(!token)return cors(json({error:'GitHub 저장 토큰이 없습니다.'},503),req,env);const file=await ghGet(env,token,SETTINGS);const settings=JSON.parse(dec.decode(Uint8Array.from(atob(file.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));return cors(json({settings,revision:file.sha},200,{'Cache-Control':'no-store'}),req,env);}
 if(p==='/api/admin/settings'&&req.method==='PUT'){try{return cors(env.RESERVATIONS?await bookingCall(env,'/admin/settings',{method:'PUT',body:await req.text()}):await saveSettings(req,env,s),req,env)}catch(e){console.error(e);return cors(json({error:`설정 저장 실패: ${String(e.message||e)}`},500),req,env)}}
-if(p==='/api/admin/portfolio'&&req.method==='GET'){const token=env.GITHUB_TOKEN||s.token;const st=await ghJson(env,token,SETTINGS).catch(()=>publicJson(env,SETTINGS));const cats=Array.isArray(st.portfolioCategories)?st.portfolioCategories:[],catMap=new Map(cats.map(c=>[String(c.id||''),c]));const idx=await ghJson(env,token,INDEX).catch(()=>[]);const all=(Array.isArray(idx)?idx:[]).filter(x=>x&&x.file&&x.category&&['gif','png','jpg','jpeg','webp'].includes(ext(x.file))).map(x=>{const c=catMap.get(String(x.category||''))||{};return {...x,width:Number(x.width||c.displayWidth||0),height:Number(x.height||c.displayHeight||0)}});return cors(json({items:sortPortfolioBySavedOrder(all,st.portfolioOrder,idx)},200,{'Cache-Control':'no-store'}),req,env)}
+if(p==='/api/admin/portfolio'&&req.method==='GET'){const token=env.GITHUB_TOKEN||s.token;const st=await ghJson(env,token,SETTINGS).catch(()=>publicJson(env,SETTINGS));const cats=Array.isArray(st.portfolioCategories)?st.portfolioCategories:[],catMap=new Map(cats.map(c=>[String(c.id||''),c]));const idx=await livePublicRepoJson(env,INDEX);const all=(Array.isArray(idx)?idx:[]).filter(x=>x&&x.file&&x.category&&['gif','png','jpg','jpeg','webp'].includes(ext(x.file))).map(x=>{const c=catMap.get(String(x.category||''))||{};return {...x,width:Number(x.width||c.displayWidth||0),height:Number(x.height||c.displayHeight||0)}});return cors(json({items:sortPortfolioBySavedOrder(all,st.portfolioOrder,idx)},200,{'Cache-Control':'no-store'}),req,env)}
 if(p==='/api/admin/presets'&&req.method==='GET')return cors(json({items:await ghJson(env,env.GITHUB_TOKEN||s.token,PRESETS).catch(()=>[])},200,{'Cache-Control':'no-store'}),req,env);
 if(p==='/api/admin/presets'&&req.method==='PUT')return cors(await savePresetsMetadata(req,env,s),req,env);
 if(p==='/api/admin/upload'&&req.method==='POST')return cors(await upload(req,env,s,false),req,env);
@@ -82,8 +83,44 @@ function logout(req,env){return cors(new Response(JSON.stringify({ok:true}),{sta
 async function session(req,env){const v=(req.headers.get('Cookie')||'').match(/(?:^|; )artmug_session=([^;]+)/)?.[1];if(!v)return null;try{const s=await openSeal(v,env.SESSION_SECRET);if(Date.now()-s.iat>604800000)return null;return s}catch{return null}}
 function ghHeaders(token){return {'Accept':'application/vnd.github+json','Authorization':`Bearer ${token}`,'X-GitHub-Api-Version':API_VERSION,'User-Agent':'artmug-portfolio'}}
 function ghUrl(env,path){return `https://api.github.com/repos/${encodeURIComponent(env.GITHUB_OWNER)}/${encodeURIComponent(env.GITHUB_REPO)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`}
-async function ghGet(env,token,path){const r=await fetch(`${ghUrl(env,path)}?ref=${encodeURIComponent(env.GITHUB_BRANCH||'main')}`,{headers:ghHeaders(token)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(`GitHub ${r.status}: ${d.message||path}`);return d}
-async function ghJson(env,token,path){const d=await ghGet(env,token,path);return JSON.parse(dec.decode(Uint8Array.from(atob(d.content.replace(/\n/g,'')),c=>c.charCodeAt(0))))}
+function githubReadError(r,d,path){
+  return Object.assign(new Error(`GitHub ${r.status}: ${d.message||path}`),{
+    githubStatus:r.status,
+    githubRateLimited:r.status===429||(r.status===403&&(r.headers.get('X-RateLimit-Remaining')==='0'||r.headers.has('Retry-After')||/rate limit|abuse detection/i.test(String(d.message||''))))
+  })
+}
+async function ghGet(env,token,path){
+  const headers=ghHeaders(token);
+  if(!token)delete headers.Authorization;
+  const r=await fetch(`${ghUrl(env,path)}?ref=${encodeURIComponent(env.GITHUB_BRANCH||'main')}`,{headers,cache:'no-store'});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw githubReadError(r,d,path);
+  return d
+}
+function decodeGitHubJson(d){return JSON.parse(dec.decode(Uint8Array.from(atob(d.content.replace(/\n/g,'')),c=>c.charCodeAt(0))))}
+async function ghJson(env,token,path){return decodeGitHubJson(await ghGet(env,token,path))}
+// The repository is public. If its write credential is rejected, public reads can
+// still use the current GitHub Contents API response (not a stale Pages/raw copy).
+// Never fall back around a rate limit or change the authentication used for writes.
+function publicReadFallback(e){return !e?.githubRateLimited&&[401,403,404].includes(e?.githubStatus)}
+async function livePublicRepoJson(env,path){
+  const token=env.GITHUB_TOKEN||'';
+  if(!token)return ghJson(env,'',path);
+  try{return await ghJson(env,token,path)}
+  catch(e){if(!publicReadFallback(e))throw e;return ghJson(env,'',path)}
+}
+async function githubReadHealth(env){
+  let authenticatedStatus=null,publicStatus=null,rateLimited=false;
+  if(env.GITHUB_TOKEN){
+    try{await ghJson(env,env.GITHUB_TOKEN,SETTINGS);authenticatedStatus=200}
+    catch(e){authenticatedStatus=e?.githubStatus||'read_error';rateLimited=!!e?.githubRateLimited}
+  }
+  if(authenticatedStatus!==200&&!rateLimited){
+    try{await ghJson(env,'',SETTINGS);publicStatus=200}
+    catch(e){publicStatus=e?.githubStatus||'read_error'}
+  }
+  return json({ok:authenticatedStatus===200||publicStatus===200,authenticatedStatus,publicStatus,rateLimited},200,{'Cache-Control':'no-store'})
+}
 async function publicJson(env,path){const r=await fetch(`https://raw.githubusercontent.com/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/${env.GITHUB_BRANCH||'main'}/${path}`);if(!r.ok)throw new Error(`Public file ${r.status}: ${path}`);return r.json()}
 async function ghList(env,token,path){const r=await fetch(ghUrl(env,path),{headers:ghHeaders(token)});const d=await r.json();if(!r.ok)throw new Error(`GitHub ${r.status}: ${d.message||path}`);return Array.isArray(d)?d:[]}
 async function publicList(env,path){const r=await fetch(`https://api.github.com/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/${path}?ref=${env.GITHUB_BRANCH||'main'}`,{headers:{Accept:'application/vnd.github+json','User-Agent':'artmug-public'}});if(!r.ok)return [];const d=await r.json();return Array.isArray(d)?d:[]}
@@ -128,7 +165,7 @@ async function publicCatalog(env){
   const token=env.GITHUB_TOKEN||'';
   const [settings,portfolioIndex,presetIndex]=await Promise.all([
     token?ghJson(env,token,SETTINGS).catch(()=>publicJson(env,SETTINGS)):publicJson(env,SETTINGS),
-    token?ghJson(env,token,INDEX).catch(()=>[]):publicJson(env,INDEX).catch(()=>[]),
+    livePublicRepoJson(env,INDEX).catch(()=>[]),
     token?ghJson(env,token,PRESETS).catch(()=>publicJson(env,PRESETS).catch(()=>[])):publicJson(env,PRESETS).catch(()=>[])
   ]);
   return json({
@@ -138,10 +175,9 @@ async function publicCatalog(env){
   },200,{'Cache-Control':'no-store, no-cache, must-revalidate, max-age=0'})
 }
 async function publicPortfolioIndex(env,u){
-  const token=env.GITHUB_TOKEN||'';
   const [s,idx]=await Promise.all([
-    token?ghJson(env,token,SETTINGS):publicJson(env,SETTINGS),
-    token?ghJson(env,token,INDEX):publicJson(env,INDEX)
+    livePublicRepoJson(env,SETTINGS),
+    livePublicRepoJson(env,INDEX)
   ]);
   const cats=(s.portfolioCategories||[]).filter(c=>c.enabled!==false&&!c.hiddenLegacy),allowed=new Set(cats.map(c=>String(c.id||''))),meta=s.portfolioMeta&&typeof s.portfolioMeta==='object'?s.portfolioMeta:{};
   const items=(Array.isArray(idx)?idx:[]).filter(x=>{if(!x||!x.file||x.enabled===false||(meta[x.file]||{}).enabled===false||!['gif','png','jpg','jpeg','webp'].includes(ext(x.file)))return false;const id=String(x.category||'');if(/^profile(?:-|$)/.test(id))return allowed.has('profile');if(id==='bottom-split'&&Number(x.width)===720&&Number(x.height)===450)return allowed.has('bottom-three');return allowed.has(id)});
@@ -157,7 +193,7 @@ async function publicPortfolio(u,env){
   const token=env.GITHUB_TOKEN||'';
   const [s,idx]=await Promise.all([
     token?ghJson(env,token,SETTINGS).catch(()=>publicJson(env,SETTINGS)):publicJson(env,SETTINGS),
-    token?ghJson(env,token,INDEX).catch(()=>[]):publicJson(env,INDEX).catch(()=>[])
+    livePublicRepoJson(env,INDEX).catch(()=>[])
   ]);
   const c=(s.portfolioCategories||[]).find(x=>x.id===cat)||{};
   const pmeta=s.portfolioMeta&&typeof s.portfolioMeta==='object'?s.portfolioMeta:{};
@@ -210,7 +246,7 @@ async function publicNavSummary(env){
   const token=env.GITHUB_TOKEN||'';
   const [s,idx,presets]=await Promise.all([
     token?ghJson(env,token,SETTINGS).catch(()=>publicJson(env,SETTINGS)):publicJson(env,SETTINGS),
-    token?ghJson(env,token,INDEX).catch(()=>[]):publicJson(env,INDEX).catch(()=>[]),
+    livePublicRepoJson(env,INDEX).catch(()=>[]),
     token?ghJson(env,token,PRESETS).catch(()=>publicJson(env,PRESETS).catch(()=>[])):publicJson(env,PRESETS).catch(()=>[])
   ]);
   const meta=s.portfolioMeta&&typeof s.portfolioMeta==='object'?s.portfolioMeta:{};
@@ -482,7 +518,7 @@ export class ReservationCalendar extends ReservationStore {
   constructor(state,env){
     const token=env.GITHUB_TOKEN;
     super(state,env,{
-      read:async()=>{if(!token)throw new Error('Missing settings token');return ghJson(env,token,SETTINGS)},
+      read:async()=>livePublicRepoJson(env,SETTINGS),
       write:async(body)=>{
         if(!token)throw new Error('Missing settings token');
         try{return await saveSettings(new Request('https://reservation.internal/settings',{method:'PUT',body:JSON.stringify(body)}),env,{token})}
