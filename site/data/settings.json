@@ -1250,7 +1250,6 @@
     "portfolio/bottom-split/20261026091727-xxff631sjsdwd-_______.png",
     "portfolio/floating-banner/20261026091651-1173j6mzzhr7d-________.png",
     "portfolio/floating-banner/20261023011315-aguhe619r4gnt-___________2.png",
-    "portfolio/top-banner/20261021145517-9vqR9XZU-___y2k2.png",
     "portfolio/top-banner/20261021092145-r86z791c5h4hj-__.png",
     "portfolio/profile/20261024124111-9u0upoeawjav-__.gif",
     "portfolio/top-banner/20261005205804--ipQ41QJ-_______.png",
@@ -1362,10 +1361,6 @@
       "profileType": "A"
     },
     "portfolio/top-banner/20261021092145-r86z791c5h4hj-__.png": {
-      "enabled": true,
-      "bannerType": "B"
-    },
-    "portfolio/top-banner/20261021145517-9vqR9XZU-___y2k2.png": {
       "enabled": true,
       "bannerType": "B"
     },
