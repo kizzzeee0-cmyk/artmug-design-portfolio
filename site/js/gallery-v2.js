@@ -702,7 +702,7 @@ function refreshVisiblePortfolioCategoryEdges(){
 let selectedPortfolioGroup='',portfolioGroups=[],portfolioRenderVersion=0;
 let portfolioSnapshotAt=0,portfolioSnapshotSignature='',portfolioRefreshPromise=null,portfolioRefreshAttemptAt=0;
 const PORTFOLIO_RECHECK_MS=30000;
-const publicGroupOrder=[['profile','움짤프사'],['top-banner','상단배너'],['floating-banner','플로팅배너'],['bottom','하단배너'],['signature','시그풍'],['4cutframe','인생네컷'],['cheki','체키틀']];
+const publicGroupOrder=[['profile','움짤프사'],['top-banner','상단배너'],['floating-banner','플로팅배너'],['bottom','하단배너'],['signature','시그풍'],['cheki','체키틀'],['4cutframe','인생네컷']];
 function logicalPublicPortfolioId(x){const id=String(x?.category||'');return /^profile(?:-|$)/.test(id)?'profile':id==='bottom-split'&&Number(x.width)===720&&Number(x.height)===450?'bottom-three':id}
 function groupForPortfolioId(id){return ['bottom-split','bottom-three','bottom-banner'].includes(id)?'bottom':['4cutframe','4cutframe-small'].includes(id)?'4cutframe':/^profile(?:-|$)/.test(id)?'profile':id}
 function drawPortfolioMenu(){

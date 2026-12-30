@@ -1,4 +1,4 @@
-const C=window.ARTMUG_CONFIG||{};const API=C.API_BASE||'';const PER=Number(C.ITEMS_PER_PAGE||30);let S=null,portfolioState={category:'',page:1},presetState={category:'',page:1},requestSeq=0,scheduleCutoffTimer=0,publicQuoteQty={},availabilityCalendarView=null,availabilitySelectedReservationDate='';const portfolioCache=new Map(),presetCache=new Map();const $=id=>document.getElementById(id);const esc=s=>String(s??'');
+const C=window.ARTMUG_CONFIG||{};const API=C.API_BASE||'';const PER=Number(C.ITEMS_PER_PAGE||30);let S=null,portfolioState={category:'',page:1},presetState={category:'',page:1},requestSeq=0,scheduleCutoffTimer=0,publicQuoteQty={},availabilityCalendarView=null;const portfolioCache=new Map(),presetCache=new Map();const $=id=>document.getElementById(id);const esc=s=>String(s??'');
 function initArtmugEmbedMode(){
   // Report content height for both the complete public page and split embed pages.
   if(window.parent===window)return;
@@ -491,27 +491,6 @@ function availabilityStatusMeta(status){
     pending:{label:'예약중',className:'is-pending'}
   }[status]||null
 }
-function publicReservationInitials(text){
-  const initials='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
-  return Array.from(String(text||'')).map(ch=>{
-    const code=ch.charCodeAt(0);
-    if(code>=0xAC00&&code<=0xD7A3)return initials[Math.floor((code-0xAC00)/588)]||ch;
-    return ch
-  }).join('')
-}
-function publicReservationWorkLabel(value){
-  const text=String(value||'').trim();
-  if(!text)return'';
-  return text.split(/\s*\/\s*/).filter(Boolean).map(part=>{
-    const item=part.trim();
-    const m=item.match(/^(.*?)(님\s*작업.*)$/);
-    return m?publicReservationInitials(m[1].trim())+m[2]:publicReservationInitials(item)
-  }).join(' / ')
-}
-function availabilityPublicDateLabel(ymd){
-  const m=String(ymd||'').match(/^\d{4}-(\d{2})-(\d{2})$/);
-  return m?Number(m[1])+'월 '+Number(m[2])+'일':''
-}
 function renderAvailabilityCalendar(s){
   const card=document.querySelector('.availability-calendar-card');
   const root=$('availabilityCalendar');
@@ -522,43 +501,27 @@ function renderAvailabilityCalendar(s){
   const enabled=bookingAvailability?.enabled??(cfg.enabled===true);
   const combined=$('workScheduleUnified');if(combined)combined.hidden=!enabled&&s.scheduleEnabled===false;
   card.hidden=!enabled;
-  if(!enabled){root.innerHTML='';availabilitySelectedReservationDate='';return}
+  if(!enabled){root.innerHTML='';return}
   if(!bookingAvailability){root.innerHTML='<p class="booking-help">'+(bookingLoaded?'일정 연결 오류 · 잠시 후 다시 확인해주세요.':'일정 확인 중…')+'</p>';return}
   const today=koreaDate();
   if(!availabilityCalendarView)availabilityCalendarView=availabilityMonthFromYmd(today)||{year:new Date().getUTCFullYear(),month:new Date().getUTCMonth()+1};
   const view=availabilityCalendarView,days=availabilityDaysInMonth(view.year,view.month),first=availabilityFirstDay(view.year,view.month);
-  const dates=bookingAvailability?.dates||(cfg.dates&&typeof cfg.dates==='object'&&!Array.isArray(cfg.dates)?cfg.dates:{});
-  const reservationNotes=cfg.reservationNotes&&typeof cfg.reservationNotes==='object'&&!Array.isArray(cfg.reservationNotes)?cfg.reservationNotes:{};
   const weekdayLabels=['일','월','화','수','목','금','토'];
   const cells=[];
   for(let i=0;i<first;i++)cells.push('<span class="availability-day is-empty" aria-hidden="true"></span>');
   for(let day=1;day<=days;day++){
     const ymd=availabilityMonthKey(view)+'-'+String(day).padStart(2,'0');
-    const savedStatus=dates[ymd];
-    const dayOfWeek=new Date(Date.UTC(view.year,view.month-1,day)).getUTCDay();
-    const isWeekend=dayOfWeek===0||dayOfWeek===6;
-    const weekendsDefaultOff=cfg.weekendsDefaultOff!==false;
     const resolvedStatus=bookingDateStatus(ymd,cfg);
     const meta=availabilityStatusMeta(resolvedStatus);
-    const isReserved=resolvedStatus==='reserved';
-    const tag=isReserved?'button':'div';
-    const attrs=isReserved?' type="button" data-reservation-date="'+htmlAttr(ymd)+'"':'';
     cells.push(
-      '<'+tag+' class="availability-day '+meta.className+' '+(ymd===today?'is-today':'')+'"'+attrs+' aria-label="'+htmlAttr(ymd+' '+meta.label)+'">'+
+      '<div class="availability-day '+meta.className+' '+(ymd===today?'is-today':'')+'" aria-label="'+htmlAttr(ymd+' '+meta.label)+'">'+
         '<span class="availability-day-number">'+day+'</span>'+
         '<span class="availability-day-status">'+meta.label+'</span>'+
-      '</'+tag+'>'
+      '</div>'
     )
   }
   const remainder=cells.length%7;
   if(remainder)for(let i=remainder;i<7;i++)cells.push('<span class="availability-day is-empty" aria-hidden="true"></span>');
-
-  const selected=availabilitySelectedReservationDate;
-  const selectedVisible=selected&&selected.startsWith(availabilityMonthKey(view)+'-')&&dates[selected]==='reserved';
-  const selectedNote=selectedVisible?publicReservationWorkLabel(reservationNotes[selected]||''):'';
-  const detail=selectedVisible
-    ?'<div class="availability-reservation-detail" role="status"><strong>'+htmlAttr(availabilityPublicDateLabel(selected))+' 예약</strong><span>'+htmlAttr(selectedNote||'예약된 작업입니다.')+'</span></div>'
-    :'';
 
   root.innerHTML=
     '<div class="availability-calendar-inner">'+
@@ -569,18 +532,10 @@ function renderAvailabilityCalendar(s){
       '</div>'+
       '<div class="availability-weekdays">'+weekdayLabels.map((x,i)=>'<span class="'+(i===0?'is-sunday':i===6?'is-saturday':'')+'">'+x+'</span>').join('')+'</div>'+
       '<div class="availability-days">'+cells.join('')+'</div>'+
-      detail+
     '</div>';
 
   root.querySelectorAll('[data-availability-shift]').forEach(button=>button.onclick=()=>{
     availabilityCalendarView=availabilityMonthShift(availabilityCalendarView,Number(button.dataset.availabilityShift||0));
-    availabilitySelectedReservationDate='';
-    renderAvailabilityCalendar(S||s);
-    requestAnimationFrame(()=>window.dispatchEvent(new Event('artmug-sections-changed')))
-  });
-  root.querySelectorAll('[data-reservation-date]').forEach(button=>button.onclick=()=>{
-    const date=String(button.dataset.reservationDate||'');
-    availabilitySelectedReservationDate=availabilitySelectedReservationDate===date?'':date;
     renderAvailabilityCalendar(S||s);
     requestAnimationFrame(()=>window.dispatchEvent(new Event('artmug-sections-changed')))
   });

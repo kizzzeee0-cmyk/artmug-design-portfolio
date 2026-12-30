@@ -37,7 +37,7 @@ const API_ROOT='https://artmug-portfolio-api.kizzzeee0.workers.dev';
 const API=API_ROOT+'/media/';
 const INDEX=API_ROOT+'/api/public/portfolio-index';
 const logical=id=>/^profile(?:-|$)/.test(String(id||''))?'profile':['bottom-split','bottom-three','bottom-banner'].includes(id)?'bottom':String(id||'');
-SNAPSHOT.cats=[{id:'profile',label:'움짤프사'},{id:'top-banner',label:'상단배너'},{id:'floating-banner',label:'플로팅배너'},{id:'bottom',label:'하단배너'},{id:'signature',label:'시그풍'},{id:'4cutframe',label:'인생네컷'},{id:'cheki',label:'체키틀'}];
+SNAPSHOT.cats=[{id:'profile',label:'움짤프사'},{id:'top-banner',label:'상단배너'},{id:'floating-banner',label:'플로팅배너'},{id:'bottom',label:'하단배너'},{id:'signature',label:'시그풍'},{id:'cheki',label:'체키틀'},{id:'4cutframe',label:'인생네컷'}];
 const catMap=new Map(SNAPSHOT.cats.map(c=>[c.id,c]));
 let savedCat='';try{savedCat=localStorage.getItem('litePortfolioCat')||''}catch{}let items=[],active=savedCat||'top-banner';
 let observer=null,queue=[],busy=false;
