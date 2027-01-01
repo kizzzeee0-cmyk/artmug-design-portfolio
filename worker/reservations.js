@@ -108,8 +108,8 @@ export class ReservationStore {
       if(p==='/availability'&&req.method==='GET'){const settings=await this.readBase();return json(this.availability(settings,now))}
       if(p==='/submit'&&req.method==='POST'){
         const b=await req.json().catch(()=>null);if(!b||typeof b!=='object')throw fail('문의 내용을 확인해주세요.');
-        const id=clean(b.id,80),client=clean(b.client,80),date=b.date,nickname=clean(b.nickname,300),content=clean(b.content,24000);
-        if(!/^[a-f0-9-]{36}$/i.test(id)||!/^[a-f0-9-]{36}$/i.test(client)||!validDate(date)||!nickname||!content||typeof b.content!=='string'||b.content.length>24000||!Array.isArray(b.types)||!b.types.length||b.types.length>30||!b.types.every(x=>typeof x==='string'&&x.trim()&&x.length<=100))throw fail('필수 문의 항목을 확인해주세요.');
+        const id=clean(b.id,80),client=clean(b.client,80),date=b.date,nickname=typeof b.nickname==='string'?b.nickname:'',content=typeof b.content==='string'?b.content:'';
+        if(!/^[a-f0-9-]{36}$/i.test(id)||!/^[a-f0-9-]{36}$/i.test(client)||!validDate(date)||!nickname.trim()||nickname.length>300||!content.trim()||content.length>24000||!Array.isArray(b.types)||!b.types.length||b.types.length>30||!b.types.every(x=>typeof x==='string'&&x.trim()&&x.length<=100))throw fail('필수 문의 항목을 확인해주세요.');
         const types=[...new Set(b.types.map(x=>x.trim()))],fingerprint=await digest(JSON.stringify([date,nickname,types,content]));
         const existing=list(this.sql,'SELECT * FROM inquiries WHERE id=?',id)[0];
         if(existing){if(existing.client!==client||existing.fingerprint!==fingerprint)throw fail('문의 요청이 변경되었습니다. 다시 시도해주세요.',409);if(existing.status==='deleted')throw fail('삭제된 문의입니다. 새 문의를 작성해주세요.',409);await this.arm();return json({receipt:receipt(existing),overlay:this.overlay()})}

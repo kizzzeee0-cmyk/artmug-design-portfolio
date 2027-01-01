@@ -1338,7 +1338,8 @@ function v3ProfileFieldHtml(card,field,prefix){
    return '<label class="choice-pill"><input type="'+inputType+'" data-v3-field="'+esc(key)+'" '+(field.required?'data-v3-required="1" ':'')+'name="v3-profile-'+esc(card.dataset.requestId||'0')+'-'+esc(key)+'" value="'+esc(raw)+'" '+(selected.includes(raw)?'checked':'')+'><span>'+esc(text)+'</span></label>'
   }).join('')+'</div>'+helpHtml+'</fieldset>'
  }
- if(type==='textarea')return '<label class="inquiry-v3-field is-wide"><span class="inquiry-field-title">'+esc(label)+v3ProfileRequired(field.required)+'</span><textarea data-v3-field="'+esc(key)+'" '+(field.required?'data-v3-required="1" ':'')+'placeholder="'+esc(field.placeholder||'')+'">'+esc(value)+'</textarea>'+helpHtml+'</label>';
+ if(type==='textarea')return '<label class="inquiry-v3-field is-wide"><span class="inquiry-field-title">'+esc(label)+v3ProfileRequired(field.required)+'</span><textarea data-v3-field="'+esc(key)+'" '+(field.required?'data-v3-required="1" ':'')+'placeholder="'+esc(field.placeholder||'')+'">\n'+esc(value)+'</textarea>'+helpHtml+'</label>';
+ if(type==='text'&&field.id==='name')return '<label class="inquiry-v3-field is-wide"><span class="inquiry-field-title">'+esc(label)+v3ProfileRequired(field.required)+'</span><textarea class="mobile-resizable-name-input" rows="1" style="min-height:42px;height:42px;resize:vertical" data-v3-field="'+esc(key)+'" '+(field.required?'data-v3-required="1" ':'')+'placeholder="'+esc(field.placeholder||'')+'">\n'+esc(value)+'</textarea>'+helpHtml+'</label>';
  if(type==='number')return '<label class="inquiry-v3-field"><span class="inquiry-field-title">'+esc(label)+v3ProfileRequired(field.required)+'</span><input type="number" data-v3-field="'+esc(key)+'" '+(field.required?'data-v3-required="1" ':'')+'min="'+esc(field.min??0)+'" step="'+esc(field.step??1)+'" value="'+esc(value)+'" placeholder="'+esc(field.placeholder||'')+'">'+helpHtml+'</label>';
  return '<label class="inquiry-v3-field '+((field.wide||field.id==='name')?'is-wide':'')+'"><span class="inquiry-field-title">'+esc(label)+v3ProfileRequired(field.required)+'</span><input type="text" data-v3-field="'+esc(key)+'" '+(field.required?'data-v3-required="1" ':'')+'value="'+esc(value)+'" placeholder="'+esc(field.placeholder||'')+'"></label>'
 }
@@ -1391,19 +1392,6 @@ function v3ProfileChangeQtyHtml(card){
   row('profileChangeQty','profile.change.fullQty',String(full.label||'움짤프사 · 이름/움짤 변경'),n2)+
  '</div>'
 }
-function upgradeMobileProfileNameInputs(root){
- if(!root||!window.matchMedia?.('(max-width:680px)').matches)return;
- root.querySelectorAll('input[type="text"][data-v3-field$=".name"]').forEach(input=>{
-  const textarea=document.createElement('textarea');
-  textarea.className='mobile-resizable-name-input';
-  textarea.rows=1;
-  textarea.value=input.value||'';
-  ['data-v3-field','data-v3-required','placeholder','aria-required','aria-label'].forEach(name=>{
-   if(input.hasAttribute(name))textarea.setAttribute(name,input.getAttribute(name))
-  });
-  input.replaceWith(textarea)
- })
-}
 function injectInquiryV3(card){
  const slot=card.querySelector('[data-v3-profile-slot]');if(!slot)return;
  const types=selectedTypeInputs(card),hasProfile=types.some(x=>x.id==='profile'||/움짤\s*프사/.test(x.label));
@@ -1441,7 +1429,6 @@ function injectInquiryV3(card){
   }
  }
  if(slot.dataset.renderSignature!==html){slot.innerHTML=html;slot.dataset.renderSignature=html}
- upgradeMobileProfileNameInputs(slot);
  slot.querySelectorAll('[data-v2-profile-type-mode]').forEach(i=>i.onchange=()=>{
   if(window.readV3Map)card.__v3State={...(card.__v3State||{}),...window.readV3Map(card)};
   const type=String(i.dataset.v2ProfileTypeMode||i.value||'A').toUpperCase();

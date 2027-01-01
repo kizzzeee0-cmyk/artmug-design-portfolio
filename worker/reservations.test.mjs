@@ -101,3 +101,16 @@ test('expired inquiries cannot be deleted by the cancelled-only action',async()=
   await h.store.alarm();assert.equal((await h.action(a.id,'delete')).status,409);
   assert.equal((await h.list())[0].status,'expired');
 });
+
+test('inquiry Unicode, literal markup, whitespace and line breaks survive storage and idempotent receipt',async()=>{
+  const h=harness(),a=form();
+  a.nickname='  남라 ♡ 👩🏻‍🎨  ';
+  a.content='방송 닉네임 및 주소: '+a.nickname+'\n\n[체키틀]\n원하는 디자인 컨셉 및 색상: \n  ✧ (๑˃̵ᴗ˂̵)و 🩷 🇰🇷 👨‍👩‍👧‍👦  \n<하트> & "별" &amp; \'글자\'\n\n추가 요청사항:  끝♡️\n\n  ';
+  const first=await h.request('/submit',a);
+  assert.equal(first.status,201);
+  assert.equal(first.receipt.text,'문의 번호: '+first.receipt.number+'\n희망 작업 시작일: '+a.date.replaceAll('-','.')+'\n\n'+a.content);
+  const saved=(await h.list())[0];assert.equal(saved.nickname,a.nickname);assert.equal(saved.content,a.content);
+  h.restart();
+  const retry=await h.request('/submit',a);assert.equal(retry.status,200);assert.equal(retry.receipt.text,first.receipt.text);
+  assert.equal((await h.list())[0].content,a.content);
+});

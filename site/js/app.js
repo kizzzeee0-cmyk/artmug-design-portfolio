@@ -882,7 +882,7 @@ function v3FieldHtml(field,prefix,rid,state){
     }).join('')+'</div>'+helpHtml+'</fieldset>'
   }
   if(type==='textarea'){
-    return '<label class="'+cls+'"><span class="inquiry-field-title">'+htmlAttr(label)+v3RequiredMark(field.required)+'</span><textarea data-v3-field="'+htmlAttr(key)+'" '+(field.required?'data-v3-required="1" ':'')+'placeholder="'+htmlAttr(field.placeholder||'')+'">'+htmlAttr(value)+'</textarea>'+helpHtml+'</label>'
+    return '<label class="'+cls+'"><span class="inquiry-field-title">'+htmlAttr(label)+v3RequiredMark(field.required)+'</span><textarea data-v3-field="'+htmlAttr(key)+'" '+(field.required?'data-v3-required="1" ':'')+'placeholder="'+htmlAttr(field.placeholder||'')+'">\n'+htmlAttr(value)+'</textarea>'+helpHtml+'</label>'
   }
   if(type==='number'){
     return '<label class="'+cls+'"><span class="inquiry-field-title">'+htmlAttr(label)+v3RequiredMark(field.required)+'</span><input type="number" data-v3-field="'+htmlAttr(key)+'" '+(field.required?'data-v3-required="1" ':'')+'min="'+htmlAttr(field.min??0)+'" step="'+htmlAttr(field.step??1)+'" value="'+htmlAttr(value)+'" placeholder="'+htmlAttr(field.placeholder||'')+'">'+helpHtml+'</label>'
@@ -987,7 +987,7 @@ function renderInquiryCommonSections(card,prev,state){
   const checkboxOptions=optionOrder.map(k=>inquiryOption(k,k)).filter(o=>o.enabledInInquiry!==false).concat(inquiryCustomOptions().map(x=>({id:String(x.id||''),label:String(x.label||'추가 옵션'),price:inquiryPrice(x.price),custom:true,enabledInInquiry:x.enabledInInquiry!==false})));
   const extraValue=v3Value(state,'extraRequest',prev.extra||'');
   host.innerHTML='<section class="inquiry-v3-common-section inquiry-v3-extra-section"><div class="inquiry-v3-step-heading"><span class="inquiry-v3-step-number">5</span><div><strong>'+htmlAttr(common.extraLabel||'추가 요청사항')+'</strong></div></div>'+
-    '<textarea data-field="extra" data-v3-field="extraRequest" placeholder="'+htmlAttr(common.extraPlaceholder||'')+'">'+htmlAttr(extraValue)+'</textarea></section>'+
+    '<textarea data-field="extra" data-v3-field="extraRequest" placeholder="'+htmlAttr(common.extraPlaceholder||'')+'">\n'+htmlAttr(extraValue)+'</textarea></section>'+
     '<section class="inquiry-v3-common-section inquiry-v3-option-section"><div class="inquiry-v3-step-heading"><span class="inquiry-v3-step-number">6</span><div><strong>추가 옵션</strong></div></div><div class="check-grid">'+
       checkboxOptions.map(o=>'<label class="choice-pill"><input data-field="extraOption" data-quote-option-id="'+htmlAttr(o.id)+'" type="checkbox" value="'+htmlAttr(o.label)+'" '+((prev.optionIds||[]).includes(o.id)||(prev.options||[]).includes(o.label)?'checked':'')+'><span>'+htmlAttr(o.label)+'</span></label>').join('')+
     '</div></section>';
@@ -1301,7 +1301,7 @@ function initInquiryEstimate(){
 
 function v3FormatValue(value){
   if(Array.isArray(value))return value.filter(Boolean).join(', ');
-  return String(value??'').trim()
+  return String(value??'')
 }
 function v3FieldLines(fields,prefix,state){
   const out=[];
@@ -1428,7 +1428,7 @@ function requestText(card,startDate=''){
   return blocks.join('\n\n')
 }
 function buildInquiryText(startDate=''){
-  const schema=inquirySchema(),combined=String($('nicknameInput')?.value||'').trim(),card=document.querySelector('.request-card'),request=card?requestText(card,startDate):'';
+  const schema=inquirySchema(),combined=String($('nicknameInput')?.value??''),card=document.querySelector('.request-card'),request=card?requestText(card,startDate):'';
   const b=schema?.broadcast||{};
   return [
     (b.nicknameLabel||S.nicknameLabel||'방송 닉네임 및 주소')+': '+combined,
@@ -1793,8 +1793,15 @@ async function copyText(text){
   ta.select();
   ta.setSelectionRange(0,ta.value.length);
   let ok=false;
+  const plainCopy=event=>{
+    if(!event.clipboardData)return;
+    event.clipboardData.setData('text/plain',text);
+    event.preventDefault();
+    event.stopImmediatePropagation()
+  };
+  document.addEventListener('copy',plainCopy,true);
   try{ok=document.execCommand('copy')}catch{}
-  ta.remove();
+  finally{document.removeEventListener('copy',plainCopy,true);ta.remove()}
   return ok
 }
 $('lightboxClose').onclick=()=>$('lightbox').close();
@@ -2011,7 +2018,7 @@ async function bookingCopy(){
       const values=readV3Map(card);
       if(profile.profileModes)values.profileModes=profile.profileModes;
       if(profile.profileModes?.includes('preset')&&(!profile.selectedPresetFile||(profile.selectedPresetNeedsColor&&!profile.selectedPresetColorFile))){status.textContent='프리셋 및 색상을 선택해주세요.';return}
-      bookingAttempt={id:crypto.randomUUID(),client:bookingClient,date:bookingSelected,nickname:$('nicknameInput').value.trim(),types:types.map(t=>t.label||t.id),typeIds:types.map(t=>t.id),content:buildInquiryText(),clipboardText:buildInquiryText(bookingSelected),values,profile:{selectedPresetFile:profile.selectedPresetFile||'',selectedFixedProductId:profile.selectedFixedProductId||''}};
+      bookingAttempt={id:crypto.randomUUID(),client:bookingClient,date:bookingSelected,nickname:$('nicknameInput').value,types:types.map(t=>t.label||t.id),typeIds:types.map(t=>t.id),content:buildInquiryText(),clipboardText:buildInquiryText(bookingSelected),values,profile:{selectedPresetFile:profile.selectedPresetFile||'',selectedFixedProductId:profile.selectedFixedProductId||''}};
       bookingPersist()
     }
     const {clipboardText,...payload}=bookingAttempt;
